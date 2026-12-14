@@ -1,0 +1,21 @@
+{
+  "name": "玥辰汽修 · 汽车故障检修训练",
+  "short_name": "玥辰汽修",
+  "description": "迈腾B8L 汽车故障检修随机出题与自训平台：J965 无钥匙、J519、J623、J533 针脚与保险故障。",
+  "lang": "zh-CN",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "id": "yuechen-qixiu-app",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui", "browser"],
+  "orientation": "any",
+  "background_color": "#0d2b45",
+  "theme_color": "#0d2b45",
+  "categories": ["education", "productivity"],
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

@@ -1,0 +1,3735 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>玥辰汽修 · 汽车故障检修训练</title>
+<meta name="description" content="玥辰汽修：迈腾B8L 汽车故障检修随机出题与自训平台，含 J965 无钥匙进入、J519、J623、J533 针脚与保险故障。">
+<meta name="theme-color" content="#0d2b45">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="玥辰汽修">
+<meta name="application-name" content="玥辰汽修">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
+<link rel="mask-icon" href="icon-512.png" color="#e01f38">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Microsoft YaHei","PingFang SC","Segoe UI",sans-serif;background:#eef2f7;color:#1f2937;font-size:14px}
+  header{background:linear-gradient(135deg,#1f3a5f,#2d5584);color:#fff;padding:20px 0}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+  h1{margin:0;font-size:22px;letter-spacing:1px}
+  .h1sub{font-size:13px;font-weight:600;letter-spacing:2px;opacity:.78;margin-left:12px;
+    padding-left:12px;border-left:1px solid rgba(255,255,255,.32);vertical-align:2px}
+  .sub{opacity:.85;font-size:13px;margin-top:6px}
+  .panel{background:#fff;border-radius:12px;box-shadow:0 2px 10px rgba(20,40,80,.06);padding:16px;margin:16px 0}
+  .controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  .group{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .label{font-size:12px;color:#6b7280;margin-right:4px}
+  .chip{display:inline-flex;align-items:center;gap:6px;background:#f3f6fb;border:1px solid #d8e0ec;border-radius:20px;padding:5px 12px;font-size:13px;cursor:pointer;user-select:none}
+  .chip input{accent-color:#1f3a5f;margin:0}
+  .chip.on{background:#e8f0fb;border-color:#9db8dc}
+  button{font-family:inherit}
+  .primary{background:#1f3a5f;color:#fff;border:0;border-radius:8px;padding:10px 20px;font-size:14px;cursor:pointer}
+  .primary:hover{background:#2d5584}
+  .ghost{background:#fff;border:1px solid #c9d4e3;border-radius:8px;padding:8px 14px;font-size:13px;cursor:pointer;color:#1f2937}
+  .ghost:hover{border-color:#1f3a5f;color:#1f3a5f}
+  .ghost.ok{border-color:#9ec5a5;color:#1e7b34}
+  .ghost.bad{border-color:#e0b4b4;color:#a12a2a}
+  .main{display:grid;grid-template-columns:1fr 320px;gap:16px}
+  @media(max-width:920px){.main{grid-template-columns:1fr}}
+  .qhead{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+  .qno{font-weight:700;color:#1f3a5f}
+  .tag{background:#eef3fa;color:#33507a;border-radius:6px;padding:3px 9px;font-size:12px}
+  .tag.type{background:#fff4e5;color:#a05a00}
+  .tag.score{margin-left:auto;background:#eaf6ee;color:#1e7b34;font-weight:700}
+  #qTitle{margin:4px 0 12px;font-size:17px;color:#111827}
+  .sym{margin:0;padding-left:20px;line-height:1.9}
+  .sym li{margin:4px 0}
+  .task{margin-top:14px;background:#f7f9fc;border:1px dashed #cfd9e8;border-radius:8px;padding:10px 12px;font-size:13px;color:#44546a}
+  .judge{display:none;margin-top:14px;background:#fffbea;border-left:4px solid #e0a800;border-radius:8px;padding:12px 14px;line-height:1.9;font-size:13.5px}
+  .judge.show{display:block}
+  .judge b{color:#7a5b00}
+  .btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+  .timerbox{text-align:center}
+  .timer{font-size:40px;font-weight:700;font-variant-numeric:tabular-nums;color:#1f3a5f;letter-spacing:2px}
+  .timer.warn{color:#c0392b}
+  .smallbtns{display:flex;gap:8px;justify-content:center;margin-top:8px}
+  .smallbtns button{padding:6px 12px;font-size:12px}
+  .errs{margin-top:12px;font-size:13px;color:#6b7280}
+  .errDots{letter-spacing:4px;color:#c0392b;font-size:16px}
+  .errDots.empty{color:#d1d5db}
+  h3{font-size:14px;margin:0 0 10px;color:#1f3a5f}
+  #stats div{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px dashed #eef0f4;font-size:13px}
+  .hist{max-height:300px;overflow:auto}
+  .hist .item{font-size:12.5px;padding:7px 0;border-bottom:1px dashed #eef0f4;line-height:1.6}
+  .hist .ok{color:#1e7b34}
+  .hist .bad{color:#a12a2a}
+  .empty{color:#9aa4b2;text-align:center;padding:30px 10px;line-height:1.9}
+.emptycar{width:min(420px,86%);height:auto;display:block;margin:6px auto 10px;opacity:.9}
+.emptytt{font-size:16px;font-weight:700;color:#17466f;letter-spacing:.3px}
+.emptysub{font-size:12.5px;line-height:1.8;color:#7a8fa6;max-width:520px;margin:6px auto 0}
+.emptysub b{color:#33507a}
+.qsrow{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.qsrow button{font-size:13px}
+@media (max-width:520px){ .qsrow button{flex:1 1 100%} }
+  .modal{display:none;position:fixed;inset:0;background:rgba(15,25,40,.55);z-index:50;align-items:flex-start;justify-content:center;overflow:auto;padding:30px 12px}
+  .modal.show{display:flex}
+  .modal .box{background:#fff;border-radius:12px;max-width:720px;width:100%;padding:20px}
+  .modal h2{margin:0 0 12px;font-size:17px;color:#1f3a5f}
+  .field{margin:10px 0}
+  .field label{display:block;font-size:12.5px;color:#4b5563;margin-bottom:4px}
+  .field input,.field select,.field textarea{width:100%;border:1px solid #d5dce7;border-radius:8px;padding:8px 10px;font-size:13px;font-family:inherit}
+  .field textarea{min-height:90px;resize:vertical}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .customList{margin-top:14px;border-top:1px solid #eef0f4;padding-top:10px}
+  .customList .ci{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:7px 0;border-bottom:1px dashed #eef0f4;font-size:13px}
+  .customList button{padding:4px 10px;font-size:12px}
+  .bkblock{margin-top:14px;border-top:1px solid #eef0f4;padding-top:10px}
+  .bkhead{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+  .bkhead b{font-size:13.5px;color:#12283f}
+  .bkcount{font-size:12px;color:#7a8fa6}
+  .bksearch{flex:1 1 190px;min-width:120px;font-size:12.5px;padding:5px 9px;border:1px solid #d6e0ea;border-radius:8px;background:#fff;color:#12283f}
+  .bksel{font-size:12.5px;padding:5px 8px;border:1px solid #d6e0ea;border-radius:8px;background:#fff;color:#12283f}
+  .customList .biid{font-family:ui-monospace,Consolas,monospace;font-size:11.5px;color:#8a9bb0;margin-right:4px}
+  .customList .bimod{color:#3b6fa0}
+  .bimeta{display:block;font-size:11.5px;color:#8a9bb0;margin-top:2px;line-height:1.5}
+  .bkmore{width:100%;margin-top:6px;padding:6px;font-size:12.5px}
+  #toast{position:fixed;left:50%;bottom:30px;transform:translateX(-50%);background:#1f2937;color:#fff;padding:10px 18px;border-radius:8px;font-size:13px;opacity:0;pointer-events:none;transition:.3s;z-index:99}
+  #toast.show{opacity:1}
+  .legend{font-size:12px;color:#6b7280;margin-top:6px}
+  .upgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0 14px}
+.upcard{border:1px solid #dde7f2;border-radius:10px;padding:8px 10px;background:#fbfdff}
+.upt{font-size:12px;color:#3d5872;line-height:1.5;margin-bottom:6px;height:36px;overflow:hidden}
+.upbtn{display:inline-block;border:1px dashed #7aa6cc;color:#1f5b86;border-radius:999px;padding:4px 12px;font-size:12px;cursor:pointer}
+.upprev{margin-top:6px;min-height:34px;font-size:12px;color:#9aabbb}
+.upprev img{max-width:100%;max-height:150px;border-radius:6px;border:1px solid #e2ecf6}
+.stable{display:table;width:100%;border-collapse:collapse;margin:8px 0 14px;font-size:12px}
+.stable th,.stable td{border:1px solid #dfe9f3;padding:5px 6px;text-align:center}
+.stable th{background:#f1f6fb;color:#34536f;font-weight:600}
+.stable th small{color:#8fa3b6;font-weight:400}
+.stable td.pt{text-align:left;line-height:1.45;max-width:280px}
+.stable td.qn{font-weight:700;color:#1f5b86}
+.stable input[type=number]{width:52px;border:1px solid #d7e3ef;border-radius:5px;padding:3px 4px;text-align:center;font-size:12px}
+.stable input.note{width:130px;border:1px solid #d7e3ef;border-radius:5px;padding:3px 5px;font-size:12px}
+.stable td.tot{font-weight:700;color:#17466f}
+.stable tr.sfoot td{background:#f7fafd;font-weight:700;color:#17466f}
+.scorer{border:1px dashed #cfe0ef;border-radius:10px;padding:10px 12px;background:#fbfdff;font-size:13px}
+.scorer select{border:1px solid #d7e3ef;border-radius:6px;padding:3px 6px}
+@media print{
+  #scoreView{display:none}
+  body.scoreprint #scoreView{display:block!important}
+  body.scoreprint #traineeView,body.scoreprint #examinerView{display:none!important}
+  body.scoreprint .upgrid,body.scoreprint .scorer,body.scoreprint .setbar,body.scoreprint .ptabs,body.scoreprint .phead,body.scoreprint .task{display:none!important}
+  body.scoreprint #scoreView .printhead{display:block!important}
+  body.scoreprint .stable{display:table!important;width:100%}
+  body.scoreprint .stable th,body.scoreprint .stable td{border:1px solid #999}
+}@media print{
+    body{background:#fff}
+    header,.controls,.controls+.panel,aside,.btns,.task,#toast{display:none!important}
+    .main{display:block}
+    .panel{box-shadow:none;margin:0;padding:0}
+    .judge{border:1px solid #999;background:#fff}
+    .qhead{margin-bottom:6px}
+  }
+
+.pcard{border:1px solid var(--line,#e3e8ef);border-radius:10px;padding:10px 12px;margin:8px 0;background:#fff}
+.pcard h3{font-size:14px;margin:4px 0 6px}
+.pcard .judge{display:none}
+.pcard.show .judge{display:block}
+.pcard .printonly{display:none}
+@media print{
+  #paperList .pcard{break-inside:avoid;page-break-inside:avoid;box-shadow:none;border:1px solid #999}
+  #paperList .pcard .judge{display:none!important}
+  body.keyprint #paperList .pcard .judge{display:block!important;border:1px solid #999;background:#fff}
+  body.keyprint #paperList .pcard .judge::after{content:"（答案版 · 供讲评）";display:block;color:#888;font-size:11px;margin-top:6px}
+  #paperList .pcard .printonly{display:block;margin-top:6px;color:#333}
+  #paperPanel .group,#paperPanel .task,#paperPanel .qhead .tag.score{display:none!important}
+  body{background:#fff}
+}
+
+/* ---- 工单书写 ---- */
+.sheet{margin:10px 0;border:1px solid #d5dce7;border-radius:8px;overflow:hidden;background:#fff}
+.sheet .sh{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#f6f8fb;padding:6px 10px;font-size:12.5px;color:#1f3a5f;font-weight:600}
+.sheet .sh button{padding:2px 8px;font-size:11.5px;font-weight:400}
+.sheet table{width:100%;border-collapse:collapse}
+.sheet td{border-top:1px solid #e6ebf2;padding:3px 6px;vertical-align:top}
+.sheet td.k{width:112px;font-size:12px;color:#4b5563;background:#fbfcfe}
+.sheet td.p{width:42px;text-align:center;font-size:11.5px;color:#9aa6b6}
+.sheet textarea{width:100%;border:0;background:transparent;resize:vertical;min-height:32px;font-size:12.5px;line-height:1.5;font-family:inherit;outline:none;display:block}
+.sheet .pf{display:none}
+.printhead{display:none}
+@media print{
+  .sheet textarea{display:none}
+  .sheet .pf{display:block;min-height:18px;font-size:12.5px;line-height:1.6;white-space:pre-wrap;word-break:break-all}
+  .sheet td.k{background:#fff}
+  .printhead{display:block;margin:0 0 10px}
+  .printhead .ph1{font-size:15px;font-weight:700;text-align:center;letter-spacing:.5px}
+  .printhead .ph2{font-size:11.5px;margin-top:6px;border-bottom:1px solid #333;padding-bottom:6px}
+}
+
+/* ================= 高级视觉 ================= */
+header{background:linear-gradient(135deg,#0f2f52 0%,#17466f 55%,#1f5b86 100%)!important}
+header h1{letter-spacing:.5px}
+.panel{box-shadow:0 6px 24px rgba(15,42,74,.07);border:1px solid #e7edf5;border-radius:14px}
+button{border-radius:9px;transition:.18s}
+button.primary{background:linear-gradient(135deg,#1f5b86,#2a76ad);border:0;box-shadow:0 4px 12px rgba(31,91,134,.25)}
+button.primary:hover{filter:brightness(1.07);transform:translateY(-1px)}
+button.ghost:hover{border-color:#9fc0d8;color:#17466f}
+.phead{background:linear-gradient(120deg,#f3f8fd,#e9f2fa);border:1px solid #dbe8f5;border-radius:12px;padding:14px 16px}
+.phtop{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.phtitle{font-size:20px;font-weight:800;color:#12395c;margin-top:8px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.phtitle span{font-size:12px;font-weight:500;color:#5b7a96;letter-spacing:.5px}
+.ptabs{display:flex;align-items:center;gap:8px;flex-wrap:wrap;border-bottom:1px solid #e7edf5;padding-bottom:8px;margin:4px 0 10px}
+.ptab{border:1px solid #d9e4f0;background:#fff;color:#4b6580;padding:7px 16px;font-size:13px;border-radius:999px;cursor:pointer}
+.ptab.active{background:linear-gradient(135deg,#17466f,#2a76ad);color:#fff;border-color:transparent;box-shadow:0 4px 12px rgba(31,91,134,.28)}
+.pprog{margin-left:auto;font-size:12.5px;color:#5b7a96;display:flex;align-items:center;gap:8px}
+.pprog b{color:#17466f;font-size:16px}
+.pbar{width:120px;height:8px;background:#e6eef7;border-radius:99px;overflow:hidden}
+.pbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#2a76ad,#38b48c);border-radius:99px;transition:width .3s}
+.setbar{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#f7fafd;border:1px dashed #cddff0;border-radius:10px;padding:9px 12px;margin:6px 0 10px}
+.setbar .tip{font-size:12.5px;color:#5b7a96}
+.scard{background:#fff;border:1px solid #e3ebf5;border-left:5px solid #2a76ad;border-radius:12px;padding:14px 16px;margin:10px 0;box-shadow:0 4px 16px rgba(15,42,74,.06);transition:.18s;position:relative}
+.scard:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(15,42,74,.1)}
+.scard[data-mod="车身电气"]{border-left-color:#c78a2c}
+.scard[data-mod="J965无钥匙"]{border-left-color:#38b48c}
+.scard[data-mod="新能源"]{border-left-color:#7a5af8}
+.scard.done{background:#f6fbf8;border-left-color:#38b48c}
+.scard.done:after{content:"已设置";position:absolute;right:14px;bottom:10px;font-size:11px;color:#2f9e74;background:#e4f6ee;border-radius:99px;padding:2px 9px}
+.stop{display:flex;align-items:center;gap:12px}
+.snum{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#17466f,#2a76ad);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:16px;box-shadow:0 4px 10px rgba(31,91,134,.3);flex-shrink:0}
+.stext{flex:1;min-width:0}
+.stitle{font-size:15.5px;font-weight:800;color:#12395c;line-height:1.35}
+.ssub{font-size:12px;color:#6b86a0;margin-top:3px}
+.sdone{font-size:12.5px;color:#31536f;display:flex;align-items:center;gap:6px;background:#f2f8fd;border:1px solid #d9e8f5;border-radius:99px;padding:5px 12px;cursor:pointer;user-select:none}
+.sdone input{accent-color:#2a9d78;width:15px;height:15px}
+.sgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 8px}
+.srow{background:#f8fafd;border:1px solid #e8eff7;border-radius:10px;padding:9px 12px}
+.srow span{display:block;font-size:11.5px;color:#7d94ab;letter-spacing:.6px;margin-bottom:4px}
+.srow p{margin:0;font-size:13.5px;color:#1c3a55;font-weight:600;line-height:1.55}
+.sref{margin-top:6px}
+.sref>span{display:block;font-size:11.5px;color:#7d94ab;letter-spacing:.6px;margin-bottom:4px}
+.sref ul{margin:0;padding-left:18px;font-size:13px;color:#2b4a66;line-height:1.7}
+.stip{font-size:12.5px;color:#8a6d3b;background:#fdf7ea;border:1px dashed #efd9a8;border-radius:9px;padding:7px 10px;margin-top:8px}
+.setph{display:none}
+@media print{
+  .phead,.ptabs,.setbar{display:none}
+  #paperPanel > .printhead{display:none}
+  #examinerView .setph{display:block;margin-bottom:10px}
+  .scard{break-inside:avoid;page-break-inside:avoid;box-shadow:none;margin:8px 0}
+  .sdone{display:none}
+  .scard:after{display:none}
+  #traineeView .printhead{display:block}
+}
+
+
+/* 参考工单 */
+.refsheet{margin-top:10px;border:1px dashed #c9d2e3;border-radius:10px;padding:8px 10px;background:#fbfdff}
+.refsheet .rh{font-weight:700;color:#0b3e6b;margin-bottom:6px;font-size:13px}
+.refsheet table{width:100%;border-collapse:collapse;font-size:12.5px}
+.refsheet td{border:1px solid #e2e8f0;padding:5px 6px;vertical-align:top;line-height:1.5}
+.refsheet td.k{width:96px;background:#f4f8ff;color:#334155;white-space:nowrap;font-weight:600}
+.refsheet td.p{width:40px;text-align:center;color:#64748b}
+@media print{ .refsheet{background:#fff} }
+/* 工单电路图 */
+.drawbox{margin-top:6px;height:108px;border:1px dashed #9fb3c8;border-radius:6px;background-image:linear-gradient(#eef3f8 1px,transparent 1px),linear-gradient(90deg,#eef3f8 1px,transparent 1px);background-size:16px 16px;position:relative}
+.drawbox span{position:absolute;left:8px;top:6px;font-size:11px;color:#8aa0b6}
+.circuit{margin-top:8px}
+.circuit svg{width:100%;height:auto;border:1px solid #e2e8f0;border-radius:8px;background:#fbfdff}
+@media print{ .drawbox{background-image:none;border:1px solid #666} }
+.pstart{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:10px;padding:10px 14px;border:1px solid #dbe6f3;border-radius:10px;background:#f6faff}
+.pstart .ptime{font:700 24px/1.2 Consolas,monospace;color:#0b3e6b;letter-spacing:1px;min-width:96px}
+.pstart .pstat{flex:1;font-size:12.5px;color:#5a7699}
+.pstart .pstat.on{color:#0f8a4a;font-weight:600}
+@media print{.pstart{display:none!important}}
+
+/* ================= v3 收口：统一变量 / 组合标签 / 移动端 / 打印 ================= */
+:root{
+  --ink:#12324f; --ink2:#41576d; --line:#e2eaf3; --brand:#17466f; --brand2:#2a76ad;
+  --ok:#1e7b34; --bad:#a12a2a; --warn:#a05a00; --bg:#eef2f7;
+  --r-s:8px; --r-m:12px; --r-l:16px;
+  --sh-1:0 2px 10px rgba(15,42,74,.06); --sh-2:0 8px 26px rgba(15,42,74,.10);
+}
+body{color:#1f2937}
+html,body{max-width:100%;overflow-x:hidden}
+.controls,.controls .group,.btns,.qhead,.ptabs{min-width:0}
+.chip{max-width:100%}
+.phtop,.stop{min-width:0}
+.tag.pin{background:#eef7ff;color:#155e8a;border:1px solid #cfe6f6;cursor:help}
+.qhead .tag.score{margin-left:auto}
+.sym li::marker{color:var(--brand2)}
+button:focus-visible,.chip:focus-within{outline:2px solid var(--brand2);outline-offset:2px}
+.chip{transition:background .15s,border-color .15s}
+.chip:hover{background:#eaf1fa;border-color:#bcd0e6}
+.tablewrap{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tablewrap .stable{min-width:760px}
+.sheet td.k{width:132px;line-height:1.45}
+.panel h3{display:flex;align-items:center;gap:6px}
+#bankInfo div{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:4px 0;border-bottom:1px dashed #eef0f4;font-size:13px}
+#bankInfo div span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#4b5563}
+#bankInfo div b{color:#17466f;font-variant-numeric:tabular-nums}
+#bankInfo .bknote{display:block;border:0;padding:8px 0 2px;color:#93a3b5;font-size:11.5px}
+#bankInfo .bknote:first-of-type{border-top:1px solid #f0f4f9}
+
+/* 笔记本电脑 / 窄屏 */
+@media (max-width:1080px){
+  .main{grid-template-columns:1fr 280px}
+  .upgrid{grid-template-columns:repeat(2,1fr)}
+}
+/* 平板与手机 */
+@media (max-width:760px){
+  body{font-size:14px}
+  header{padding:16px 0}
+  .wrap{padding:0 12px}
+  h1{font-size:18px;line-height:1.35}
+  .sub{font-size:12px;line-height:1.6}
+  .panel{padding:12px;margin:10px 0;border-radius:var(--r-m)}
+  .controls{gap:6px}
+  .group{gap:6px;width:100%}
+  .group[style*="margin-left:auto"]{margin-left:0!important;margin-top:4px}
+  .group[style*="margin-left:auto"] button{flex:1 1 46%}
+  .label{font-size:11.5px;width:100%;margin-bottom:2px}
+  .chip{font-size:12px;padding:5px 9px;border-radius:999px}
+  .main{grid-template-columns:1fr;gap:10px}
+  .timer{font-size:34px}
+  .qhead{gap:6px}
+  #qTitle{font-size:16px}
+  .btns{gap:8px}
+  .btns button{flex:1 1 44%;padding:10px 12px;font-size:13.5px}
+  .modal{padding:12px 8px}
+  .modal .box{padding:14px}
+  .row2,.sgrid{grid-template-columns:1fr}
+  .upgrid{grid-template-columns:1fr}
+  .sheet td.k{width:88px;font-size:11.5px}
+  .sheet td.p{width:36px}
+  .ptabs{gap:6px}
+  .ptab{padding:6px 10px;font-size:12px;flex:1 1 30%}
+  .pprog{margin-left:0;width:100%;justify-content:flex-end}
+  .setbar{flex-direction:column;align-items:flex-start;gap:8px}
+  .setbar .btns button{flex:1 1 44%}
+  .phtitle{font-size:17px}
+  .sstart,.pstart{gap:8px}
+  .pstart .ptime{font-size:20px;min-width:74px}
+  .hist{max-height:220px}
+  .scard{padding:12px}
+  .stitle{font-size:14.5px}
+  .sdone{padding:4px 9px;font-size:11.5px}
+  .refsheet table{font-size:12px}
+  .circuit svg{max-height:190px}
+  #toast{left:12px;right:12px;transform:none;text-align:center}
+}
+@media (max-width:420px){
+  .btns button{flex:1 1 100%}
+  .qhead .tag.score{margin-left:0}
+}
+
+/* 打印：统一 A4、留出书写行、避免题目被截断 */
+@media print{
+  @page{size:A4 portrait;margin:14mm 12mm}
+  body{background:#fff!important;font-size:10.5pt;color:#000}
+  .wrap{max-width:none;padding:0}
+  .panel{box-shadow:none!important;border:0!important;margin:0 0 8px!important;padding:0!important;border-radius:0}
+  .tablewrap{overflow:visible!important}
+  .tablewrap .stable{min-width:0}
+  .tag{border:1px solid #999;background:#fff!important;color:#000!important}
+  .printhead .ph1{font-size:14pt}
+  .printhead .ph2{font-size:9pt}
+  .pcard,.scard{break-inside:avoid;page-break-inside:avoid}
+  .sheet{break-inside:avoid;page-break-inside:avoid}
+  .sheet .pf{min-height:64px;line-height:2;font-size:12.5pt}
+  .sheet .sh button,.sheet .sh span{display:none!important}
+  .sheet .sh{justify-content:flex-start}
+  #traineeView .printhead{display:block}
+  #traineeView .printhead + .pcard{margin-top:6px}
+  .sym li{margin:2px 0}
+  .circuit svg{max-height:52mm}
+  .stable{font-size:9pt}
+  .stable thead{display:table-header-group}
+  .stable tr{break-inside:avoid}
+  .stable input,.stable select{display:none!important}
+  #scoreView .scorer{display:none!important}
+  /* 评分表：照片区只在线用，打印时隐藏，整表压到一页 */
+  #scoreView .upgrid{display:none!important}
+  #scoreView .setbar{display:none!important}
+  /* 设障单：压缩卡片高度，一页放 2 题 */
+  #examinerView .scard{padding:8px 10px;margin:6px 0}
+  #examinerView .circuit svg{max-height:34mm}
+  #examinerView .sgrid{gap:6px;margin:7px 0 5px}
+  #examinerView .srow{padding:6px 8px}
+  #examinerView .sref ul{line-height:1.5}
+  #examinerView .stip{padding:4px 8px;margin-top:6px}
+  #examinerView .snum{width:30px;height:30px;font-size:14px}
+  .qhead{page-break-after:avoid}
+}
+
+/* ================= v4 视觉：汽车元素 / 质感 ================= */
+:root{ --accent:#c8102e; --steel:#0d2438; --glass:rgba(255,255,255,.06); }
+body{
+  background:
+    radial-gradient(1200px 480px at 12% -8%, #ffffff 0%, rgba(255,255,255,0) 62%),
+    linear-gradient(180deg,#eef2f7,#e9eef6 55%,#e7ecf4);
+  background-attachment:fixed;
+}
+/* 顶栏 */
+header{
+  position:relative;overflow:hidden;
+  background:
+    radial-gradient(900px 220px at 82% 0%, rgba(60,140,200,.34), rgba(60,140,200,0) 70%),
+    linear-gradient(120deg,#08192a 0%,#0d2b45 46%,#12395c 100%)!important;
+  padding:22px 0 26px;
+  border-bottom:2px solid var(--accent);
+  box-shadow:0 14px 40px rgba(6,22,38,.30);
+}
+header::before{ /* 细网格纹理 */
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);
+  background-size:34px 34px;
+  mask-image:linear-gradient(180deg,rgba(0,0,0,.9),rgba(0,0,0,.15));
+  -webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.9),rgba(0,0,0,.15));
+}
+.hdwrap{display:flex;align-items:center;gap:20px;position:relative;z-index:1}
+.hdmain{flex:1;min-width:0}
+.brandline{display:flex;align-items:center;gap:8px;font:600 11.5px/1 ui-monospace,Consolas,monospace;letter-spacing:1.6px;color:#8fc0e6;text-transform:uppercase}
+.brandline .bdot{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 3px rgba(200,16,46,.22);animation:pulse 2.4s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+header h1{font-size:23px;letter-spacing:.5px;margin:8px 0 0;color:#fff}
+header h1 em{font-style:normal;color:#ffd9df}
+.sub{opacity:.78;font-size:12.5px;margin-top:8px;line-height:1.7;max-width:760px;color:#d6e6f4}
+.hdpills{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.hpill{font-size:11.5px;color:#cfe3f3;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:4px 11px;backdrop-filter:blur(2px)}
+.hpill b{color:#fff;font-size:12.5px}
+.hpillbtn{cursor:pointer;font-family:inherit;color:#fff;background:linear-gradient(135deg,#e01f38,#b3122a);border:1px solid rgba(255,255,255,.3);font-weight:700}
+.hpillbtn:active{transform:scale(.97)}
+.hdart{flex:0 0 380px;max-width:38%;opacity:.9}
+.hdart svg{width:100%;height:auto;display:block}
+.hdart .glowline{filter:drop-shadow(0 0 6px rgba(200,16,46,.75))}
+@media (max-width:900px){ .hdart{display:none} }
+
+/* 车身模块定位图 */
+.carmap{padding:12px 14px}
+.cmhead{display:flex;align-items:baseline;gap:8px;margin-bottom:4px}
+.cmhead h3{margin:0}
+.cmhint{font-size:11px;color:#93a3b5}
+.carmap svg{width:100%;height:auto;display:block;margin:2px 0 4px}
+.cmhot{cursor:pointer}
+.cmhot circle.ring{transition:.18s}
+.cmhot:hover circle.ring{stroke-width:3;r:13}
+.cmlab{font:600 9px ui-monospace,Consolas,monospace;fill:#3d5872}
+.cmlegend{display:flex;flex-wrap:wrap;gap:6px}
+.cml{font-size:11px;color:#4b6580;border:1px solid #e0e9f3;border-radius:999px;padding:2px 8px;background:#fafcff}
+.cml i{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:4px;vertical-align:middle}
+.cml.on{border-color:#0d2b45;color:#0d2b45;font-weight:600}
+
+/* 计时卡：仪表味 */
+.timerbox{position:relative;overflow:hidden;background:radial-gradient(120% 120% at 50% 0%,#fff,#f4f8fd)}
+.timerbox::after{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,#12395c,#2a76ad 55%,var(--accent))}
+.timer{letter-spacing:3px;text-shadow:0 1px 0 #fff,0 6px 16px rgba(18,57,92,.14)}
+.tbarc{height:6px;background:#e6eef7;border-radius:99px;overflow:hidden;margin:10px 2px 2px}
+.tbarc i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#2a76ad,#38b48c);transition:width .4s}
+.tbarc i.warn{background:linear-gradient(90deg,#e0a800,#c8102e)}
+
+/* 模块标签配色 */
+.tag.mod-0{background:#e6f7f0;color:#0f7a54;border:1px solid #bde8d6}
+.tag.mod-1{background:#fff3e3;color:#9a5b00;border:1px solid #f2dcc0}
+.tag.mod-2{background:#e8f0fb;color:#17466f;border:1px solid #cbdff3}
+.tag.mod-3{background:#f0ecff;color:#5b3fd0;border:1px solid #dcd3fb}
+.panel h3::before{content:"";display:inline-block;width:3px;height:13px;border-radius:2px;background:linear-gradient(180deg,#2a76ad,var(--accent));margin-right:7px}
+.bprobe{color:#6b86a0}
+@media (max-width:760px){
+  header{padding:16px 0 18px}
+  header h1{font-size:18px}
+  .sub{font-size:11.5px}
+  .hpill{font-size:11px;padding:3px 9px}
+  .carmap svg{max-height:150px}
+}
+@media print{ .carmap,.hdart,.hdpills,.brandline,.empty,.qsrow{display:none!important} }
+
+/* ================= 动态效果 ================= */
+/* 车轮转动 */
+.hdart .wheel{transform-box:view-box;animation:wheelSpin 1.5s linear infinite}
+@keyframes wheelSpin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+/* 路面流动 */
+.hdart .road{animation:roadRun 1.1s linear infinite}
+.hdart .road2{animation:roadRun2 .7s linear infinite}
+@keyframes roadRun{to{stroke-dashoffset:-46}}
+@keyframes roadRun2{to{stroke-dashoffset:-16}}
+/* 车身扫光 */
+.hdart .sweep{animation:carSweep 4.6s cubic-bezier(.45,0,.55,1) infinite}
+@keyframes carSweep{0%{transform:translateX(0)}58%{transform:translateX(570px)}100%{transform:translateX(570px)}}
+/* 故障点呼吸 */
+.hdart .blip{animation:blip 2.4s ease-in-out infinite}
+@keyframes blip{0%,100%{opacity:.25;transform:scale(.85)}50%{opacity:1;transform:scale(1.15)}}
+.hdart .blip{transform-box:fill-box;transform-origin:center}
+/* 模块图：热点雷达波 + 纵向扫描线 */
+.cmap-ping{animation:pingOut 2.6s ease-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes pingOut{0%{r:9;opacity:.55}70%{r:23;opacity:0}100%{r:23;opacity:0}}
+.cmap-scan{animation:scanDown 5s linear infinite}
+@keyframes scanDown{0%{transform:translateY(0);opacity:0}8%{opacity:.85}92%{opacity:.6}100%{transform:translateY(146px);opacity:0}}
+/* 车图轻微“待机”呼吸，避免整屏死板 */
+.carmap .carbodyline{animation:bodyBreath 5s ease-in-out infinite}
+@keyframes bodyBreath{0%,100%{stroke-opacity:1}50%{stroke-opacity:.62}}
+@media (prefers-reduced-motion: reduce){
+  .hdart .wheel,.hdart .road,.hdart .road2,.hdart .sweep,.hdart .blip,.cmap-ping,.cmap-scan,.carmap .carbodyline,.brandline .bdot{animation:none!important}
+}
+
+/* ================= 手机端（<=760px）适配 ================= */
+.fbody{display:flex;flex-wrap:wrap;gap:10px;width:100%}
+.mfilterbar{display:none}
+.mobar{display:none}
+@media (max-width:760px){
+  /* 点按手感：去掉双击缩放等待、按钮不低于 42px */
+  button,.chip,.ptab,.cml,.cmhot{touch-action:manipulation}
+  button{min-height:42px;font-size:14px}
+  .chip{min-height:36px;display:inline-flex;align-items:center}
+  input[type=text],input[type=number],textarea,select{font-size:16px!important} /* 防 iOS 聚焦自动放大 */
+
+  /* 顶部精简：说明文字收起，只留标题与关键指标 */
+  header{padding:14px 0 16px}
+  .sub{display:none}
+  .hdpills{margin-top:10px;gap:6px}
+  .hpill{padding:3px 8px;font-size:10.5px}
+  .hpill b{font-size:11.5px}
+  .brandline{font-size:10px;letter-spacing:1.1px}
+
+  /* 筛选：默认折叠成一行，点开再展开，省一屏 */
+  .mfilterbar{display:flex;width:100%;margin-bottom:8px}
+  #btnFilterToggle{width:100%;justify-content:space-between;min-height:40px;font-size:13.5px}
+  #btnFilterToggle b{color:#17466f}
+  .fbody{display:none;gap:8px}
+  body.fopen .fbody{display:flex}
+  .controls .group[style*="margin-left:auto"]{width:100%;gap:8px}
+  .controls .group[style*="margin-left:auto"] button{flex:1 1 46%}
+
+  /* 底部拇指操作条 */
+  body{padding-bottom:72px}
+  .mobar{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:6px;
+    position:fixed;left:0;right:0;bottom:0;z-index:40;
+    padding:8px 8px calc(8px + env(safe-area-inset-bottom));
+    background:rgba(255,255,255,.96);
+    border-top:1px solid #e2eaf3;
+    box-shadow:0 -6px 20px rgba(15,42,74,.10);
+    backdrop-filter:blur(6px);
+  }
+  .mobar button{min-height:46px;padding:0 6px;font-size:13px;border-radius:10px}
+  .mobar button b{font-variant-numeric:tabular-nums}
+
+  /* 题目区与工单 */
+  .qhead{flex-wrap:wrap;gap:6px}
+  #qTitle{font-size:17px;line-height:1.45}
+  .tablewrap .stable{min-width:520px}
+  #scoreTable{min-width:760px}          /* 评分表列多，保留横滚 */
+  .drawbox{height:150px}
+
+  /* 工单：三列表格在手机上改成「标题+分值 / 输入区」竖排，不用左右拖 */
+  .sheet table{display:block;width:100%}
+  .sheet tbody{display:block}
+  .sheet tr{
+    display:grid;grid-template-columns:1fr auto;grid-template-areas:"k p" "q q";
+    column-gap:10px;row-gap:6px;align-items:center;
+    padding:10px 2px;border-bottom:1px solid #eef1f5
+  }
+  .sheet td.k{grid-area:k;width:auto;border:0;padding:0;font-size:12.5px;font-weight:600;color:#33507a;line-height:1.4}
+  .sheet td.p{grid-area:p;border:0;padding:0;text-align:right;font-size:11.5px;color:#8ba0b6;white-space:nowrap}
+  .sheet td:last-child{grid-area:q;border:0;padding:0}
+  .sheet textarea{min-height:72px;line-height:1.7}
+  .sheet .circuit{grid-area:q}
+
+  /* 题库弹窗全屏，列表更好滚 */
+  .modal{padding:0;align-items:stretch}
+  .modal .box{max-width:none;width:100%;border-radius:0;max-height:100vh;padding:16px 14px 24px}
+  #builtinList{max-height:none}
+  .ci{align-items:flex-start}
+  .ci .ghost{min-height:34px;font-size:12.5px}
+
+  /* 套卷与统计 */
+  .pprog{width:100%}
+  .circuit svg{max-height:210px}
+}
+@media (max-width:420px){
+  .mobar button{font-size:12px}
+  #qTitle{font-size:16px}
+  .hdpills .hpill:nth-child(n+4):not(#btnInstall){display:none}
+}
+#btnInstall[hidden]{display:none!important}
+.bkstat{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:4px 0 14px}
+.bkstat div{background:#f5f8fc;border:1px solid #e3ebf5;border-radius:10px;padding:9px 11px}
+.bkstat b{display:block;font-size:14px;color:#12283f;margin-top:3px;font-weight:800}
+.bkstat span{font-size:11.5px;color:#6b7280}
+.bbsnap{display:flex;align-items:center;gap:9px;padding:8px 0;border-bottom:1px dashed #eef0f4;font-size:13px;flex-wrap:wrap}
+.bbsnap .t{font-weight:800;color:#12283f}
+.bbsnap .m{color:#6b7280;font-size:12px}
+.bbsnap .sp{margin-left:auto;display:flex;gap:6px}
+.bbsnap button{padding:4px 10px;font-size:12px}
+.bbsafe{margin-top:14px;background:#f1f8f3;border:1px solid #d6e8db;border-radius:10px;padding:10px 12px;font-size:12px;color:#25603a;line-height:1.8}
+.bbsafe b{color:#1b4a2c}
+@media (max-width:520px){
+  .bkstat{grid-template-columns:1fr 1fr}
+  .bkstat div:last-child{grid-column:span 2}
+  .bksnap .sp,.bbsnap .sp{margin-left:0;width:100%;justify-content:flex-end}
+}
+
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap hdwrap">
+    <div class="hdmain">
+      <div class="brandline"><span class="bdot"></span>YUECHEN AUTO SERVICE · MAGOTAN B8L · MODULE B</div>
+      <h1>玥辰汽修<span class="h1sub">汽车故障检修训练</span></h1>
+      <div class="sub">随机故障 + 现象呈现 + 裁判答案 ｜ 车型基准：迈腾B8L 380TSI 国VI ｜ 出题与电路依据：B8L整车电路图（国赛试点版）+ ECU针脚定义表（新能源模块为纯电车型资料） ｜ 题库可扩展、可导出</div>
+      <div class="hdpills">
+        <span class="hpill"><b id="hpTotal">—</b> 题在库</span>
+        <span class="hpill">4 个系统 · 7 个针脚组</span>
+        <span class="hpill">单题 <b>15:00</b></span>
+        <span class="hpill">套卷 <b>60:00</b> / 6 题</span>
+        <span class="hpill">每题 3 次报错</span>
+        <button id="btnInstall" class="hpill hpillbtn" type="button" hidden>安装到桌面/手机</button>
+      </div>
+    </div>
+    <div class="hdart" aria-hidden="true">
+      <svg viewBox="0 0 420 134" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="carbody" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#ffffff" stop-opacity=".17"/>
+            <stop offset="1" stop-color="#ffffff" stop-opacity=".03"/>
+          </linearGradient>
+          <linearGradient id="sweepg" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#7fd0ff" stop-opacity="0"/>
+            <stop offset=".5" stop-color="#d8f2ff" stop-opacity=".5"/>
+            <stop offset="1" stop-color="#7fd0ff" stop-opacity="0"/>
+          </linearGradient>
+          <clipPath id="carclip">
+            <path d="M14 98 C14 86 26 80 44 78 L94 71 C104 55 120 43 142 37 L232 33 C258 34 276 43 292 57 L332 65 C364 69 398 75 404 86 L406 98 Z"/>
+          </clipPath>
+        </defs>
+        <path class="carbody" d="M14 98 C14 86 26 80 44 78 L94 71 C104 55 120 43 142 37 L232 33 C258 34 276 43 292 57 L332 65 C364 69 398 75 404 86 L406 98 Z"
+              fill="url(#carbody)" stroke="#bfe0f7" stroke-width="1.6" stroke-opacity=".85"/>
+        <path d="M104 70 L144 44 L222 42 L262 56" fill="none" stroke="#bfe0f7" stroke-width="1.1" stroke-opacity=".55"/>
+        <path d="M120 44 L118 69" stroke="#bfe0f7" stroke-width="1" stroke-opacity=".35"/>
+        <path d="M226 42 L230 62" stroke="#bfe0f7" stroke-width="1" stroke-opacity=".35"/>
+        <g clip-path="url(#carclip)">
+          <rect class="sweep" x="-150" y="24" width="130" height="86" fill="url(#sweepg)"/>
+        </g>
+        <g class="wheel" style="transform-origin:106px 100px">
+          <circle cx="106" cy="100" r="14" fill="#08192a" stroke="#bfe0f7" stroke-width="1.5" stroke-opacity=".82"/>
+          <line x1="106" y1="88" x2="106" y2="112" stroke="#bfe0f7" stroke-width="1.1" stroke-opacity=".45"/>
+          <line x1="95.6" y1="94" x2="116.4" y2="106" stroke="#bfe0f7" stroke-width="1.1" stroke-opacity=".45"/>
+          <line x1="95.6" y1="106" x2="116.4" y2="94" stroke="#bfe0f7" stroke-width="1.1" stroke-opacity=".45"/>
+          <circle cx="106" cy="100" r="3.4" fill="#bfe0f7" fill-opacity=".6"/>
+        </g>
+        <g class="wheel" style="transform-origin:330px 100px">
+          <circle cx="330" cy="100" r="14" fill="#08192a" stroke="#bfe0f7" stroke-width="1.5" stroke-opacity=".82"/>
+          <line x1="330" y1="88" x2="330" y2="112" stroke="#bfe0f7" stroke-width="1.1" stroke-opacity=".45"/>
+          <line x1="319.6" y1="94" x2="340.4" y2="106" stroke="#bfe0f7" stroke-width="1.1" stroke-opacity=".45"/>
+          <line x1="319.6" y1="106" x2="340.4" y2="94" stroke="#bfe0f7" stroke-width="1.1" stroke-opacity=".45"/>
+          <circle cx="330" cy="100" r="3.4" fill="#bfe0f7" fill-opacity=".6"/>
+        </g>
+        <line class="road" x1="30" y1="121" x2="392" y2="121" stroke="#c8102e" stroke-width="2" stroke-linecap="round" stroke-dasharray="30 16"/>
+        <line class="road2" x1="30" y1="129" x2="392" y2="129" stroke="#8fb8d6" stroke-width="1" stroke-opacity=".45" stroke-dasharray="5 11"/>
+        <circle class="blip" cx="150" cy="72" r="2.8" fill="#ff5a72"/>
+        <circle class="blip" cx="196" cy="68" r="2.8" fill="#ff5a72" style="animation-delay:.8s"/>
+        <circle class="blip" cx="244" cy="72" r="2.8" fill="#ff5a72" style="animation-delay:1.6s"/>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="panel controls">
+    <div class="mfilterbar">
+      <button class="ghost" id="btnFilterToggle" aria-expanded="false">筛选条件 · <b id="filterSum">全部</b> <i id="fArrow" style="font-style:normal">▾</i></button>
+    </div>
+    <div class="fbody" id="filterBody">
+    <div class="group">
+      <span class="label">模块</span>
+      <label class="chip on"><input type="checkbox" class="mcheck" value="J965无钥匙" checked>J965无钥匙</label>
+      <label class="chip on"><input type="checkbox" class="mcheck" value="车身电气" checked>车身电气</label>
+      <label class="chip on"><input type="checkbox" class="mcheck" value="发动机" checked>发动机</label>
+      <label class="chip on"><input type="checkbox" class="mcheck" value="新能源" checked>新能源</label>
+    </div>
+    <div class="group">
+      <span class="label">类型</span>
+      <label class="chip on"><input type="checkbox" class="tcheck" value="断路" checked>断路</label>
+      <label class="chip on"><input type="checkbox" class="tcheck" value="虚接" checked>虚接</label>
+      <label class="chip on"><input type="checkbox" class="tcheck" value="短路" checked>短路</label>
+      <label class="chip on"><input type="checkbox" class="tcheck" value="对地" checked>对地</label>
+      <label class="chip on"><input type="checkbox" class="tcheck" value="电源" checked>对电源</label>
+      <label class="chip on"><input type="checkbox" class="tcheck" value="保险" checked>保险</label>
+      <label class="chip on"><input type="checkbox" class="tcheck" value="器件" checked>器件</label>
+    </div>
+    <div class="group">
+      <span class="label">针脚组</span>
+      <label class="chip on"><input type="checkbox" class="ccheck" value="T40" checked>J965 T40</label>
+      <label class="chip on"><input type="checkbox" class="ccheck" value="T20e" checked>J533 T20e</label>
+      <label class="chip on"><input type="checkbox" class="ccheck" value="T91" checked>J623 T91</label>
+      <label class="chip on"><input type="checkbox" class="ccheck" value="T105" checked>J623 T105</label>
+      <label class="chip on"><input type="checkbox" class="ccheck" value="T73a" checked>J519 T73a</label>
+      <label class="chip on"><input type="checkbox" class="ccheck" value="T73c" checked>J519 T73c</label>
+      <label class="chip on"><input type="checkbox" class="ccheck" value="T46b" checked>T46b 灯组</label>
+    </div>
+    <div class="group">
+      <span class="label" title="依据《针脚常量变量分类与出题映射》：常量×常量不出题">出题组合</span>
+      <label class="chip on" title="用常电/15电/搭铁把变量拉死"><input type="checkbox" class="kcheck" value="常量×变量" checked>常量×变量</label>
+      <label class="chip on" title="两路信号互接，动作互串"><input type="checkbox" class="kcheck" value="变量×变量" checked>变量×变量</label>
+      <label class="chip on" title="变量针脚的对地/对电源短路、断路、虚接等单脚故障"><input type="checkbox" class="kcheck" value="变量单脚" checked>变量单脚</label>
+      <label class="chip on" title="供电、搭铁、基准电压的断路/虚接"><input type="checkbox" class="kcheck" value="常量单脚" checked>常量单脚</label>
+      <label class="chip on" title="保险、继电器、传感器等器件故障"><input type="checkbox" class="kcheck" value="元器件/保险" checked>元器件</label>
+    </div>
+    </div>
+    <div class="group" style="margin-left:auto">
+      <button class="primary" id="btnPaperMode">套卷模式（6题）</button>
+      <button class="primary" id="btnGen">随机出题</button>
+      <button class="ghost" id="btnBank">题库管理</button>
+      <button class="ghost" id="btnBackup">数据备份</button>
+      <button class="ghost" id="btnResetFilter">重置筛选</button>
+    </div>
+  </div>
+
+  <div class="main">
+    <div>
+      <div class="panel" id="paperPanel" style="display:none">
+        <div class="phead">
+          <div class="phtop"><span class="qno">模块B · 故障设置</span><span class="tag">一次 6 个故障</span><span class="tag score">60 分钟</span></div>
+          <div class="pstart" id="paperStartBar" style="display:none">
+            <div class="ptime" id="paperTime">60:00</div>
+            <div class="pstat" id="paperStat">套卷已生成 · 选手就位后点击「开始考试」</div>
+            <button class="primary" id="btnPaperStart">开始考试</button>
+          </div>
+          <div class="phtitle">迈腾B8L 故障设置单<span>模拟考场 · 教练/裁判专用</span></div>
+        </div>
+        <div class="group" style="margin:10px 0 8px">
+          <span class="label">模块</span>
+          <select id="paperModule"><option value="发动机">发动机 6 题</option><option value="车身电气">车身 6 题</option><option value="mix">混合 6 题</option></select>
+          <span class="label">题源</span>
+          <select id="paperSet"><option value="">随机题库</option><option value="1">题库套1</option><option value="2">题库套2</option><option value="3">题库套3</option><option value="4">题库套4</option><option value="5">题库套5（网关）</option><option value="6">题库套6（补漏变式）</option><option value="短">端子互短专项</option></select>
+          <button class="primary" id="btnPaperGen">生成套卷</button>
+          <button class="ghost" id="btnPaperPrint">打印选手卷</button>
+          <button class="ghost" id="btnPaperKey">打印答案版（讲评）</button>
+        </div>
+        <div class="ptabs">
+          <button class="ptab active" data-tab="trainee">选手卷 · 现象＋工单</button>
+          <button class="ptab" data-tab="examiner">设障单 · 裁判设置</button>
+          <button class="ptab" data-tab="score">上传评分 · 选手工单</button>
+          <div class="pprog">已设置 <b id="setCount">0</b> / 6
+            <div class="pbar"><i id="setBar" style="width:0%"></i></div>
+          </div>
+        </div>
+        <div class="task" style="margin:0 0 8px">设置点逐字取自《故障题库.docx》（4套×12条）+ 本轮按电路图补的“单线/对地变式”（套6）；现象按《B8电器/发动机案例集》同类案例与系统逻辑整理。每套 6 题、总时长 60 分钟（平均 10 分钟/题），每故障 3 次报错机会。</div>
+        <div class="printhead"><div class="ph1">《模块B 发动机及车身电控系统故障检修》选手报告单（模拟）</div><div class="ph2">选手参赛号：____________　裁判签字：__________　比赛时长：60分钟　实际用时：________　得分：________</div></div>
+        <div id="traineeView"><div class="printhead"><div class="ph1">《模块B 发动机及车身电控系统故障检修》选手报告单（模拟）</div><div class="ph2">选手参赛号：____________　裁判签字：__________　比赛时长：60分钟　实际用时：________　得分：________ / 60</div></div><div id="paperList"></div></div>
+        <div id="examinerView" style="display:none">
+          <div class="setbar">
+            <div class="tip">按“设置方法”逐台操作，每设完一个勾选左侧“已设置”；六个全部勾选后可打印设障单交裁判长。</div>
+            <div class="btns" style="margin:0">
+              <button class="ghost" id="btnSetCopy">复制设障清单</button>
+              <button class="primary" id="btnSetPrint">打印设障单</button>
+            </div>
+          </div>
+          <div class="printhead setph"><div class="ph1">迈腾B8L 故障设置单（裁判专用）</div><div class="ph2">场次：__________　日期：__________　设置裁判：__________　车辆VIN：________________</div></div>
+          <div id="setList"></div>
+        </div>
+        <div id="scoreView" style="display:none">
+          <div class="setbar">
+            <div class="tip">选手把纸质工单拍照（或扫描）后逐题上传；裁判对照“参考工单”按六项打分，满分 10 分/题、六题合计 60 分。照片只保存在本页内存，刷新后需重传。</div>
+            <div class="btns" style="margin:0">
+              <button class="ghost" id="btnScoreSave">保存评分</button>
+              <button class="ghost" id="btnScoreCsv">导出评分 CSV</button>
+              <button class="primary" id="btnScorePrint">打印评分表</button>
+            </div>
+          </div>
+          <div class="printhead"><div class="ph1">迈腾B8L 选手工单评分表（线上）</div><div class="ph2">选手参赛号：____________　裁判：__________　日期：____________　总分：________ / 60</div></div>
+          <div class="upgrid" id="upGrid"></div>
+          <div class="tablewrap"><table class="stable" id="scoreTable"></table></div>
+          <div class="scorer">
+            <label>参考工单：<select id="refSel"></select></label>
+            <div id="scoreRef"></div>
+          </div>
+        </div>
+      </div>
+      <div class="panel" id="questionCard">
+        <div id="emptyState" class="empty">
+          <svg class="emptycar" viewBox="0 0 460 120" aria-hidden="true">
+            <path d="M20 96 C20 84 34 78 54 76 L108 69 C118 53 136 41 160 35 L256 31 C284 32 304 41 322 55 L364 63 C398 68 434 74 440 86 L442 96 Z"
+                  fill="none" stroke="#cddff0" stroke-width="2"/>
+            <path d="M118 68 L162 42 L246 40 L288 54" fill="none" stroke="#dbe8f3" stroke-width="1.6"/>
+            <circle cx="122" cy="96" r="15" fill="none" stroke="#cddff0" stroke-width="2"/>
+            <circle cx="368" cy="96" r="15" fill="none" stroke="#cddff0" stroke-width="2"/>
+            <line x1="42" y1="112" x2="420" y2="112" stroke="#e3ecf6" stroke-width="2" stroke-dasharray="10 8"/>
+          </svg>
+          <div class="emptytt">点击「随机出题」开始</div>
+          <div class="emptysub">平台会随机抽取一个故障，<b>只呈现故障现象</b>；故障点、首测点、设置方法与机理答案藏在「显示答案」里，适合选手自测或裁判设障。</div>
+          <div class="qsrow">
+            <button class="primary" id="qsGen">随机出一题</button>
+            <button class="ghost" id="qsPaper">生成 6 题套卷</button>
+            <button class="ghost" id="qsBank">翻题库（164 题）</button>
+          </div>
+        </div>
+        <div id="qBox" style="display:none">
+        <div class="printhead"><div class="ph1">《模块B 发动机及车身电控系统故障检修》选手报告单（模拟）</div><div class="ph2">选手参赛号：____________　裁判签字：__________　比赛时长：60分钟　实际用时：________　得分：________</div></div>
+          <div class="qhead">
+            <span class="qno" id="qNo">#0</span>
+            <span class="tag" id="qModule">—</span>
+            <span class="tag type" id="qType">—</span>
+            <span class="tag pin" id="qCombo">—</span>
+            <span class="tag score" id="qScore">10分</span>
+          </div>
+          <h2 id="qTitle">故障现象</h2>
+          <ul class="sym" id="qSym"></ul>
+          <div id="qSheet"></div>
+          <div class="task">
+            任务：在 15 分钟内完成诊断，并写出 ①故障现象 ②可能原因 ③需查阅资料 ④测量数据（端子号+实测值+标准值） ⑤故障点/类型 ⑥机理分析（与下方工单一一对应）。
+            <br>每故障 3 次报错机会，报错一次扣 3 分。
+          </div>
+          <div class="judge" id="judge">
+            <div><b>故障点：</b><span id="jPoint"></span></div>
+            <div><b>首测点：</b><span id="jFirst"></span></div>
+            <div><b>判据：</b><span id="jStd"></span></div>
+            <div><b>设置方法：</b><span id="jSetup"></span></div>
+            <div><b>恢复方法：</b><span id="jRestore"></span></div>
+            <div><b>机理/答案：</b><span id="jAnswer"></span></div>
+            <div><b>电路依据：</b><span id="jBasis"></span></div>
+            <div><b>易错点：</b><span id="jTip"></span></div>
+            <div id="jSheet"></div>
+            <div><b>评分参考：</b>现象 2 + 原因 2 + 资料 1 + 数据 3 + 故障点 1 + 机理 1 = 10 分</div>
+            <div><b>出题组合：</b><span id="jCombo"></span></div>
+          </div>
+          <div class="btns">
+            <button class="primary" id="btnAnswer">显示答案</button>
+            <button class="ghost" id="btnError">报错（-3分）</button>
+            <button class="ghost ok" id="btnOk">答对</button>
+            <button class="ghost bad" id="btnBad">答错</button>
+            <button class="ghost" id="btnNext">下一题（N）</button>
+            <button class="ghost" id="btnCopy">复制设置</button>
+            <button class="ghost" id="btnPrint">打印本题</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <aside>
+      <div class="panel carmap">
+        <div class="cmhead"><h3>B8L 模块分布</h3><span class="cmhint">点热点→只看该系统</span></div>
+        <svg viewBox="0 0 300 182" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="迈腾B8L 车身模块分布俯视图">
+          <defs>
+            <clipPath id="carbodyclip"><rect x="62" y="20" width="176" height="150" rx="30"/></clipPath>
+            <linearGradient id="scangrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#2a76ad" stop-opacity="0"/>
+              <stop offset=".5" stop-color="#2a76ad" stop-opacity=".42"/>
+              <stop offset="1" stop-color="#2a76ad" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <text x="150" y="12" text-anchor="middle" class="cmlab">车头 ↑</text>
+          <rect class="carbodyline" x="62" y="20" width="176" height="150" rx="30" fill="#f7fbff" stroke="#b9cfe4" stroke-width="1.6"/>
+          <g clip-path="url(#carbodyclip)">
+            <rect class="cmap-scan" x="62" y="14" width="176" height="26" fill="url(#scangrad)"/>
+          </g>
+          <path d="M74 62 C104 54 196 54 226 62" fill="none" stroke="#cfdeec" stroke-width="1.4"/>
+          <path d="M80 118 C110 126 190 126 220 118" fill="none" stroke="#cfdeec" stroke-width="1.4"/>
+          <rect x="96" y="68" width="108" height="44" rx="10" fill="#fff" stroke="#dbe8f3" stroke-width="1.2"/>
+          <rect x="46" y="46" width="11" height="24" rx="5" fill="#dfe9f2"/>
+          <rect x="46" y="118" width="11" height="24" rx="5" fill="#dfe9f2"/>
+          <rect x="243" y="46" width="11" height="24" rx="5" fill="#dfe9f2"/>
+          <rect x="243" y="118" width="11" height="24" rx="5" fill="#dfe9f2"/>
+          <g class="cmhot" data-mod="发动机" role="button" tabindex="0">
+            <circle class="cmap-ping" cx="150" cy="46" r="9" fill="none" stroke="#17466f" stroke-width="1.4"/>
+            <circle class="ring" cx="150" cy="46" r="9" fill="#fff" stroke="#17466f" stroke-width="2"/>
+            <circle cx="150" cy="46" r="3.6" fill="#17466f"/>
+            <text x="166" y="42" class="cmlab">J623 发动机</text>
+          </g>
+          <g class="cmhot" data-mod="车身电气" role="button" tabindex="0">
+            <circle class="cmap-ping" cx="100" cy="84" r="9" fill="none" stroke="#c78a2c" stroke-width="1.4" style="animation-delay:.6s"/>
+            <circle class="ring" cx="100" cy="84" r="9" fill="#fff" stroke="#c78a2c" stroke-width="2"/>
+            <circle cx="100" cy="84" r="3.6" fill="#c78a2c"/>
+            <text x="86" y="74" text-anchor="end" class="cmlab">J519 车身</text>
+          </g>
+          <g class="cmhot" data-mod="J965无钥匙" role="button" tabindex="0">
+            <circle class="cmap-ping" cx="200" cy="84" r="9" fill="none" stroke="#0f8a63" stroke-width="1.4" style="animation-delay:1.2s"/>
+            <circle class="ring" cx="200" cy="84" r="9" fill="#fff" stroke="#0f8a63" stroke-width="2"/>
+            <circle cx="200" cy="84" r="3.6" fill="#0f8a63"/>
+            <text x="214" y="74" class="cmlab">J965 无钥匙</text>
+          </g>
+          <g class="cmhot" data-mod="车身电气" role="button" tabindex="0">
+            <circle class="cmap-ping" cx="150" cy="112" r="9" fill="none" stroke="#2a76ad" stroke-width="1.4" style="animation-delay:1.8s"/>
+            <circle class="ring" cx="150" cy="112" r="9" fill="#fff" stroke="#2a76ad" stroke-width="2"/>
+            <circle cx="150" cy="112" r="3.6" fill="#2a76ad"/>
+            <text x="150" y="140" text-anchor="middle" class="cmlab">J533 网关</text>
+          </g>
+        </svg>
+        <div class="cmlegend" id="cmLegend">
+          <span class="cml" data-mod="J965无钥匙"><i style="background:#0f8a63"></i>J965 无钥匙</span>
+          <span class="cml" data-mod="车身电气"><i style="background:#c78a2c"></i>车身电气</span>
+          <span class="cml" data-mod="发动机"><i style="background:#17466f"></i>发动机</span>
+          <span class="cml" data-mod="新能源"><i style="background:#7a5af8"></i>新能源</span>
+        </div>
+      </div>
+      <div class="panel timerbox">
+        <div class="timer" id="timer">15:00</div>
+        <div class="smallbtns">
+          <button class="ghost" id="btnStart">开始</button>
+          <button class="ghost" id="btnPause">暂停</button>
+          <button class="ghost" id="btnTimerReset">重置</button>
+        </div>
+        <div class="tbarc"><i id="timerBar"></i></div>
+        <div class="errs">报错机会：<span class="errDots" id="errDots">●●●</span></div>
+      </div>
+      <div class="panel">
+        <h3>统计</h3>
+        <div id="stats"></div>
+      </div>
+      <div class="panel">
+        <h3>历史记录</h3>
+        <div class="hist" id="history"><div class="empty" style="padding:10px 0">暂无记录</div></div>
+      </div>
+      <div class="panel">
+        <h3>题库规模</h3>
+        <div id="bankInfo"></div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<div class="modal" id="modal">
+  <div class="box">
+    <h2>题库管理</h2>
+    <div class="field">
+      <label>新增自定义故障</label>
+      <div class="row2">
+        <select id="cModule"><option>J965无钥匙</option><option>车身电气</option><option>发动机</option><option>新能源</option><option>自定义</option></select>
+        <select id="cType"><option>断路</option><option>虚接</option><option>短路</option><option>对地</option><option>电源</option><option>保险</option><option>器件</option></select>
+      </div>
+    </div>
+    <div class="field"><label>故障点（裁判可见）</label><input id="cTitle" placeholder="例：J965 唤醒线 T40/27 断路"></div>
+    <div class="row2">
+      <div class="field"><label>设置方法</label><input id="cSetup" placeholder="例：退出T40/27端子并悬空"></div>
+      <div class="field"><label>恢复方法</label><input id="cRestore" placeholder="例：恢复T40/27端子"></div>
+    </div>
+    <div class="field"><label>故障现象（每行一条）</label><textarea id="cSym" placeholder="按启动按钮无反应&#10;仪表提示未识别到钥匙"></textarea></div>
+    <div class="row2">
+      <div class="field"><label>机理/答案</label><input id="cAnswer" placeholder="例：唤醒信号断路，J965不被唤醒"></div>
+      <div class="field"><label>易错点</label><input id="cTip" placeholder="例：易误判为钥匙电池没电"></div>
+    </div>
+    <div class="btns" style="margin-top:4px">
+      <button class="primary" id="btnSaveCustom">保存到题库</button>
+      <button class="ghost" id="btnExport">导出全部题库</button>
+      <label class="ghost" style="display:inline-flex;align-items:center;cursor:pointer">导入题库<input type="file" id="importFile" accept=".json" style="display:none"></label>
+      <button class="ghost" id="btnCloseModal" style="margin-left:auto">关闭</button>
+    </div>
+    <div class="bkblock">
+      <div class="bkhead">
+        <b>内置题库</b><span class="bkcount" id="biCount">—</span>
+        <input id="biSearch" class="bksearch" placeholder="搜端子号 / 故障点 / 模块，如 T40/27">
+        <select id="biModule" class="bksel"><option value="">全部模块</option></select>
+      </div>
+      <div class="customList" id="builtinList"></div>
+    </div>
+    <div class="bkblock">
+      <div class="bkhead"><b>自定义题库</b><span class="bkcount" id="cuCount"></span></div>
+      <div class="customList" id="customList"></div>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<!-- 数据备份中心 -->
+<div class="modal" id="bkModal">
+  <div class="box">
+    <h2>数据备份与恢复</h2>
+    <div class="bkstat">
+      <div><span>上次备份</span><b id="bkLast">—</b></div>
+      <div><span>本机快照</span><b id="bkCount">—</b></div>
+      <div><span>数据量</span><b id="bkSize">—</b></div>
+    </div>
+    <div class="btns">
+      <button class="primary" id="bkNow">立即备份</button>
+      <button class="ghost" id="bkExport">导出备份文件</button>
+      <label class="ghost" style="display:inline-flex;align-items:center;cursor:pointer">导入备份<input type="file" id="bkImport" accept=".json,application/json" style="display:none"></label>
+    </div>
+    <div class="bkblock">
+      <div class="bkhead"><b>本机快照（自动留最近 8 份）</b><button class="ghost" id="bkSnapAll" style="margin-left:auto;padding:4px 10px;font-size:12px">全部导出</button></div>
+      <div id="bkList"></div>
+    </div>
+    <div class="bbsafe">
+      <b>安全说明</b><br>
+      · 本程序是单个网页文件，不含安装包、不申请手机任何权限，也不联网上传任何内容；所有题库、工单、评分只存在你自己的浏览器里。<br>
+      · 备份文件是纯文本 JSON，可用记事本打开查看，内容一目了然，不会被植入可执行代码。<br>
+      · 想把备份带走，导出后用微信/网盘存一份即可；换手机或清缓存后，用「导入备份」恢复。
+    </div>
+    <div class="btns" style="margin-top:14px">
+      <button class="ghost" id="bkClose" style="margin-left:auto">关闭</button>
+    </div>
+  </div>
+</div>
+
+<!-- 手机端底部操作条（桌面隐藏） -->
+<div class="mobar" id="mobar">
+  <button class="primary" id="moGen"><span>随机出题</span></button>
+  <button class="ghost" id="moAns"><span>显示答案</span></button>
+  <button class="ghost" id="moNext"><span>下一题</span></button>
+  <button class="ghost" id="moErr"><span>报错 <b id="moErrN">0</b>/3</span></button>
+</div>
+
+
+<script>
+/* ================= 题库 ================= */
+const R_LIST = [5,10,20,50,100,200,500,1000];
+function F(id,module,type,title,setup,restore,sym,ans,tip,rList){
+  return {id,module,type,title,setup,restore,symptoms:sym,answer:ans,tip,rList:rList||null};
+}
+
+const BANK = [
+  /* ---------- J965 无钥匙 ---------- */
+  F('j01','J965无钥匙','断路','J965 正电 T40/30 断路',
+    '拔下J965插头，退出T40/30端子并悬空','恢复T40/30端子，插回插头',
+    ['按启动按钮无反应，仪表不点亮/提示“未识别到钥匙”','遥控解锁、无钥匙进入全部失效，只能机械钥匙开门','诊断仪无法与J965通讯，其他模块报“与J965无通讯”','全车不能上电'],
+    'T40/30 无12V，J965 完全不工作，进入/启动全失效','易误判为钥匙电池没电或启动按钮损坏'),
+  F('j02','J965无钥匙','虚接','J965 正电 T40/30 虚接',
+    '退出T40/30端子，串接 {R}Ω 电阻后复原','拆除电阻，恢复T40/30端子',
+    ['偶发无法启动，按压按钮时好时坏','遥控/无钥匙进入偶发失效，遥控距离变短','带载测T40/30电压明显下降（空载正常）','诊断仪偶发无法进入J965'],
+    'T40/30 串接 {R}Ω，带载压降过大，J965 供电不足','空载测量会“正常”，必须带载测试'),
+  F('j03','J965无钥匙','断路','J965 唤醒线 T40/26 断路（→J519 T73c/14）',
+    '退出T40/26端子并悬空','恢复T40/26端子',
+    ['拉门把手无反应，无钥匙进入失效','按启动按钮无法唤醒车辆，仪表不亮','15#1、15#2 请求仍在，但 J519 不被唤醒','遥控可解锁，上车后无法启动'],
+    '唤醒信号断路，J519 收不到唤醒脉冲，整车不上电',
+    'T40/26 是唤醒（→T73c/14），T40/27 才是 15#1（→T73a/44），别混'),
+  F('j04','J965无钥匙','虚接','J965 唤醒线 T40/26 虚接',
+    '退出T40/26端子，串接 {R}Ω 电阻后复原','拆除电阻，恢复T40/26端子',
+    ['无钥匙进入偶发失效，拉手时好时坏','按启动按钮偶发不能唤醒','唤醒瞬间 T40/26 电压偏低'],
+    '唤醒线串接 {R}Ω，J519 偶发不被唤醒','偶发故障，需多次触发并带载测量'),
+  F('j05','J965无钥匙','断路','J965 15#2 T40/35 断路',
+    '退出T40/35端子并悬空','恢复T40/35端子',
+    ['15#2供电缺失，相关功能偶发失效','无钥匙进入/启动可能正常，现象不稳定','T40/35 无 15 电，T40/27（15#1）正常——与“15#1+15#2双断”要分清','诊断仪报15#2相关故障码'],
+    '15#2 断路，J965 第二路15电缺失','现象不稳定，需结合数据流与电路图'),
+  F('j06','J965无钥匙','对地','舒适CAN-L T40/5 对地短路',
+    '将T40/5端子对搭铁短接','拆除短接线，恢复端子',
+    ['舒适CAN瘫痪：车门、车窗、后视镜、中控锁等大面积失效','仪表多个故障灯，多个模块报U码','遥控/无钥匙进入失效，车辆可能无法上电','诊断仪进入舒适系统困难'],
+    'CAN-L 对地，差分信号破坏，舒适系统通讯瘫痪','不要逐个换模块，先测总线'),
+  F('j07','J965无钥匙','短路','舒适CAN-H/L互短 T40/5—T40/6',
+    '用短接线连接T40/5与T40/6','拆除短接线',
+    ['舒适系统大面积失效，多模块报U码','两线电压均约2.5V，CAN-H/L间电阻≈0Ω','无钥匙进入/遥控失效'],
+    'CAN-H/L 互短，差分电压为0','与单线对地现象相似，靠电阻/电压区分'),
+  F('j08','J965无钥匙','短路','舒适CAN-L与15#1互短 T40/5—T40/27',
+    '用短接线连接T40/5与T40/27','拆除短接线',
+    ['15#1 被 CAN-L 拉低/干扰，15 电请求失效','仪表报舒适总线故障，可能无法上电','CAN-L 静态电压偏离 2.5V 左右'],
+    'CAN-L 与 15#1 请求线互短，总线与 15 电请求互相干扰','容易只查CAN或只查15电，忽略线间短路'),
+  F('j09','J965无钥匙','短路','室内天线1 T40/36—T40/38 互短',
+    '用短接线连接T40/36与T40/38','拆除短接线',
+    ['车内钥匙识别范围变小，一键启动偶发“未识别到钥匙”','需将钥匙靠近感应区/杯架才能启动','遥控解锁、门把手进入基本正常','诊断仪报天线短路/开路故障码'],
+    '室内天线1 短路，钥匙定位失败','易误判为钥匙电池弱'),
+  F('j10','J965无钥匙','断路','室内天线2 T40/37—T40/39 断路',
+    '退出T40/37端子并悬空','恢复T40/37端子',
+    ['车内识别范围变小，偶发未识别钥匙','遥控/进入基本正常','诊断仪报天线故障'],
+    '室内天线2 断路，钥匙定位精度下降','与其他天线故障现象相似，靠数据流区分'),
+  F('j11','J965无钥匙','断路','驾驶员门把手天线 T40/22 断路',
+    '退出T40/22端子并悬空','恢复T40/22端子',
+    ['驾驶员门无钥匙进入失效，其他三门正常','遥控解锁正常','拉手时车辆无反应（不唤醒）'],
+    '门把手天线断路，该门感应进入失效','与门把手传感器故障相似，靠数据流区分'),
+  F('j12','J965无钥匙','断路','驾驶员门把手传感器 T40/11 断路',
+    '退出T40/11端子并悬空','恢复T40/11端子',
+    ['驾驶员门拉手感应解锁失效','其他门正常，遥控正常','诊断仪报把手传感器故障'],
+    '把手传感器信号断路，该门无钥匙进入失效','先确认传感器还是天线，避免换错件'),
+  F('j13','J965无钥匙','对地','副驾驶门把手传感器 T40/12 对地短路',
+    '将T40/12对搭铁短接','拆除短接线',
+    ['副驾门把手误触发/常触发，可能反复解锁','门锁异常动作，可能触发防盗报警','诊断仪报传感器对地短路'],
+    '把手传感器对地，信号常触发','注意区分“一直触发”与“完全不触发”'),
+  F('j14','J965无钥匙','断路','E378 信号1 T40/7 断路',
+    '退出T40/7端子并悬空','恢复T40/7端子',
+    ['按启动按钮无反应或需多次按压','按钮背景灯正常','遥控/无钥匙进入正常','数据流按钮信号1不变化'],
+    '按钮信号1断路，J965 收不到按钮请求','双信号冗余，单路断路可能偶发'),
+  F('j15','J965无钥匙','虚接','E378 信号2 T40/19 虚接',
+    '退出T40/19端子，串接 {R}Ω 电阻后复原','拆除电阻，恢复T40/19端子',
+    ['按启动按钮偶发无反应','按钮灯正常，进入功能正常','诊断仪无故障码，数据流按钮信号2不稳定'],
+    '按钮信号2 虚接，按钮请求偶发丢失','与信号1断路现象相似，靠端子测量区分'),
+  F('j16','J965无钥匙','断路','E378 按钮灯信号 T40/8 断路',
+    '退出T40/8端子并悬空','恢复T40/8端子',
+    ['按钮背景灯不亮','启动/上电功能完全正常','诊断仪无功能故障'],
+    '仅灯信号断路，按钮功能正常','功能正常但灯不亮，不要换按钮总成'),
+  F('j17','J965无钥匙','断路','起动请求信号 T40/15 断路',
+    '退出T40/15端子并悬空','恢复T40/15端子',
+    ['按按钮可上电，但起动机不转','诊断仪无J623起动请求，可能无故障码','起动机、蓄电池正常'],
+    '起动请求断路，J623 不执行起动','能上电不能起动，容易误查起动机/蓄电池'),
+  F('j18','J965无钥匙','对地','起动请求信号 T40/15 对地短路',
+    '将T40/15对搭铁短接','拆除短接线',
+    ['起动请求被拉低，J623 不执行起动','按按钮可能无起动反应','数据流起动请求始终为低'],
+    '起动请求对地，J623 收不到有效信号','与断路现象相似，靠对地电阻区分'),
+  F('j19','J965无钥匙','断路','J938 30正电 T40/2 断路',
+    '退出T40/2端子并悬空','恢复T40/2端子',
+    ['行李箱电开（遥控/车内开关）失效','机械钥匙开启正常','J938可能无通讯/报故障'],
+    'J938 无30电，电开失效','机械能开、电开不能，先查30电'),
+  F('j20','J965无钥匙','虚接','J938 LIN T40/16 虚接',
+    '退出T40/16端子，串接 {R}Ω 电阻后复原','拆除电阻，恢复T40/16端子',
+    ['行李箱电开偶发失效','机械钥匙开启正常','诊断仪报J938通讯偶发故障'],
+    'LIN 虚接，J938 偶发收不到开启指令','与30电断路现象相同，靠LIN波形区分'),
+  F('j21','J965无钥匙','断路','后保险杠天线 R136+ T40/34 断路',
+    '退出T40/34端子并悬空','恢复T40/34端子',
+    ['脚踢感应开启行李箱失效','遥控/车内按钮开启正常','诊断仪报R136故障'],
+    'R136+ 断路，脚踢感应失效','易误判为J938或行李箱锁块故障'),
+  F('j22','J965无钥匙','虚接','室内天线1 T40/36 虚接',
+    '退出T40/36端子，串接 {R}Ω 电阻后复原','拆除电阻，恢复T40/36端子',
+    ['一键启动偶发未识别钥匙','遥控解锁正常；无钥匙进入偶发失效，需靠近门把手','天线电阻对比异常，诊断仪报天线故障'],
+    '天线串接 {R}Ω，识别距离变短','天线故障优先看电阻与数据流'),
+
+  /* ---------- 车身电气 ---------- */
+  F('b01','车身电气','断路','SA4 80A 保险断路（保险丝架C供电）',
+    '断开SA4（或拔出保险）','恢复SA4保险',
+    ['保险丝架C多路负载失电','车门、车窗、中控锁等功能失效','多个模块报供电/通讯故障'],
+    'SA4 断路，保险丝架C主供电缺失','先查大保险，再查下游分支'),
+  F('b02','车身电气','保险','SC15 10A 保险断路（J764）',
+    '拔出SC15保险','恢复SC15保险',
+    ['转向柱锁不能解锁','车辆无法上电/启动','诊断仪报J764供电故障'],
+    'SC15 断路，J764 供电缺失，转向柱不能解锁','查保险同时要测后级是否对地短路'),
+  F('b03','车身电气','虚接','J386 T20/19 供电虚接',
+    '退出T20/19端子，串接 {R}Ω 电阻后复原','拆除电阻，恢复T20/19端子',
+    ['左前门功能偶发失效','车窗/后视镜偶发不工作','带载测供电电压下降'],
+    'J386 供电虚接，左前门偶发掉电','空载正常、带载异常，需加载测试'),
+  F('b04','车身电气','短路','J386 CAN-H与CAN-L交叉/互短',
+    '将T20/15与T20/14短接（或交叉）','拆除短接线',
+    ['左前门功能异常，其他门正常','诊断仪报左前门通讯故障','示波器看差分波形异常'],
+    '车门CAN互短，左前门模块通讯异常','单门故障先查该门CAN与供电'),
+  F('b05','车身电气','短路','J387 T20a/5 与 T20a/15 互短',
+    '用短接线连接T20a/5与T20a/15','拆除短接线',
+    ['副驾门功能异常','诊断仪报副驾门故障','门触信号/CAN信号相互干扰'],
+    '副驾门线路互短，门触信号与CAN-H相互干扰','先对比同侧车门数据流'),
+  F('b06','车身电气','对地','J519 T73a/44 与 T73a/47 对地短路',
+    '将T73a/44或T73a/47对搭铁短接','拆除短接线',
+    ['15电异常，多个系统报警','车辆可能无法上电','诊断仪报15电故障'],
+    '15#端子对地，15电建立异常','先测15电，再分段查线束'),
+  F('b07','车身电气','断路','J519 唤醒线 T73c/14 断路',
+    '退出T73c/14端子并悬空','恢复T73c/14端子',
+    ['舒适系统不唤醒，车门功能失效','遥控/无钥匙进入失效','J519收不到J965唤醒信号'],
+    '唤醒线断路，J519 收不到 J965 唤醒信号','唤醒线与15电要分开测'),
+  F('b08','车身电气','断路','左后转向灯 M6 T73a/60—T8au/8 断路',
+    '退出T8au/8端子并悬空','恢复T8au/8端子',
+    ['左后转向灯不亮，打转向时该侧不闪或闪烁频率变快','仪表转向指示灯异常/报灯光故障','其他灯光、危险报警灯正常'],
+    '转向灯输出线断路，灯泡无供电（先测灯座对搭铁电压，再查灯座搭铁）','先测灯座供电与搭铁，别直接换灯泡'),
+  F('b09','车身电气','虚接','右倒车灯 T73a/64—T8be/7 虚接',
+    '退出T8be/7端子，串接 {R}Ω 电阻后复原','拆除电阻，恢复T8be/7端子',
+    ['右倒车灯偶发不亮','倒车影像/雷达正常','带载测灯座电压下降'],
+    '倒车灯线路虚接，偶发不亮','灯泡与线路要分别验证'),
+  F('b10','车身电气','短路','手套箱灯 W6 T2gc/1—2 互短',
+    '用短接线连接T2gc/1与T2gc/2','拆除短接线',
+    ['手套箱灯常亮','可能烧保险','其他功能正常'],
+    '手套箱灯开关短路，灯常亮','先查开关与灯座'),
+  F('b11','车身电气','保险','SC23 30A 保险断路',
+    '拔出SC23保险','恢复SC23保险',
+    ['多路舒适功能失效','相关模块报供电故障','保险两端电压异常'],
+    'SC23 断路，多路负载失电','大保险熔断要查后级短路'),
+
+  /* ---------- 发动机 ---------- */
+  F('e01','发动机','对地','驱动CAN-H 对地虚接',
+    '将CAN-H对搭铁串接 {R}Ω','拆除电阻，恢复线路',
+    ['无法起动，多个控制单元报警','CAN-H电压偏低','诊断仪多个U码'],
+    'CAN-H 对地，驱动CAN通讯异常','先测CAN电压，再分段断开'),
+  F('e02','发动机','短路','T91/79 与 T91/80 互短',
+    '用短接线连接T91/79与T91/80','拆除短接线',
+    ['无法起动','两线电压均约2.5V','CAN-H/L间电阻≈0Ω'],
+    '驱动CAN互短，通讯瘫痪','与对地故障靠电阻区分'),
+  F('e03','发动机','器件','启动继电器 J906 触点不吸合',
+    '更换/模拟J906触点不吸合','恢复J906',
+    ['起动机不转，15电正常','J906线圈有供电但触点不导通','诊断仪无起动请求'],
+    'J906 触点不吸合，起动机无50电','先测线圈再测触点'),
+  F('e04','发动机','器件','J757 次级断路',
+    '模拟J757次级断路','恢复J757',
+    ['起动机不转','J757 30有电、87无电','线圈正常'],
+    'J757 次级断路，起动机不转','继电器要测触点压降'),
+  F('e05','发动机','保险','SB16 熔断（点火线圈短路）',
+    '拔出SB16保险','恢复SB16',
+    ['缺缸、抖动','保险熔断','点火线圈供电异常'],
+    '点火线圈短路导致SB16熔断','换保险前先查线圈'),
+  F('e06','发动机','断路','节气门 G187 T105/34 断路',
+    '退出T105/34端子并悬空','恢复T105/34端子',
+    ['EPC灯亮、加速无力','节气门信号异常','诊断仪报节气门故障'],
+    '节气门信号断路，加速无力','先测5V参考与信号'),
+  F('e07','发动机','虚接','二缸喷油 T105/23 虚接',
+    '退出T105/23端子，串接 {R}Ω 电阻后复原','拆除电阻，恢复T105/23端子',
+    ['二缸失火、抖动','喷油波形异常','其他缸正常'],
+    '二缸喷油器线路虚接','对比各缸喷油波形'),
+  F('e08','发动机','虚接','节气门供电虚接',
+    '退出节气门供电端子，串接 {R}Ω 电阻后复原','拆除电阻，恢复端子',
+    ['偶发加速不良','EPC灯偶发点亮','带载测供电下降'],
+    '节气门供电虚接，偶发失效','加载测试才能暴露'),
+  F('e09','发动机','虚接','油泵 SB10 虚接',
+    '退出SB10后串接 {R}Ω 电阻','拆除电阻，恢复SB10',
+    ['无法起动/偶发熄火','油泵工作异常','带载测油泵电压下降'],
+    '油泵供电虚接，偶发不工作','先测油泵供电与继电器'),
+  F('e10','发动机','对地','G163 信号线对地',
+    '将G163信号线对搭铁短接','拆除短接线',
+    ['加速不良、抖动','凸轮轴信号异常','示波器波形异常'],
+    '凸轮轴信号对地，配气相位异常','示波器看凸轮轴/曲轴关系'),
+  F('e11','发动机','虚接','T91/5、6 与 SB3 之间虚接',
+    '串接 {R}Ω 电阻','拆除电阻',
+    ['点火/喷油供电异常','偶发无法起动','带载电压下降'],
+    '点火/喷油供电虚接','ECU供电与保险都要查'),
+
+  /* ---------- 新能源 ---------- */
+  F('n01','新能源','虚接','高压互锁 KG25 虚接',
+    '退出KG25端子，串接 {R}Ω 电阻后复原','拆除电阻，恢复端子',
+    ['高压不上电','仪表报互锁故障','诊断仪报高压互锁回路异常'],
+    '高压互锁虚接，VCU 禁止上高压','互锁回路要分段测通断'),
+  F('n02','新能源','对地','HV- 对搭铁绝缘低',
+    '将HV-对搭铁接低阻','拆除，恢复绝缘',
+    ['绝缘报警','高压不上电','绝缘测试仪数值低于标准'],
+    '高压负对搭铁绝缘低','绝缘测试要分段、戴防护'),
+  F('n03','新能源','虚接','交流充电口 BK46 虚接',
+    '退出BK46端子，串接 {R}Ω 电阻后复原','拆除电阻，恢复端子',
+    ['交流充电失败/偶发中断','充电口指示灯异常','诊断仪报充电故障'],
+    '充电口线路虚接，交流充电异常','查充电口CC/CP信号'),
+  F('n04','新能源','虚接','左前轮速传感器虚接',
+    '退出轮速信号端子，串接 {R}Ω 电阻后复原','拆除电阻，恢复端子',
+    ['ESP/ABS报警','轮速数据偶发丢失','其他轮速正常'],
+    '轮速传感器虚接，ESP报警','对比四轮轮速数据流')
+];
+
+/* ========== B8 题库（故障题库.docx 4套×12条，已归一化） ========== */
+const B8_BANK = [
+ {
+  "id": "b81",
+  "module": "发动机",
+  "type": "虚接",
+  "title": "J623 T91/86（30电）虚接200Ω",
+  "setup": "退出J623 T91/86端子，串接200Ω电阻后复原",
+  "restore": "拆除电阻，恢复T91/86端子",
+  "symptoms": [
+   "按E378起动机不转，仪表可点亮，但发动机故障灯不自检",
+   "J623 T91/86空载约12V，起动瞬间跌至9V以下",
+   "诊断仪无法进入发动机控制单元，其他模块通讯正常"
+  ],
+  "answer": "J623 30电串200Ω，起动瞬间压降过大，控制单元不工作",
+  "tip": "空载测12V会“正常”，必须带载测",
+  "set": 1,
+  "ref": "《B8发动机案例集》任务归类 + 故障题库套1"
+ },
+ {
+  "id": "b82",
+  "module": "发动机",
+  "type": "虚接",
+  "title": "J623 T91/80（CAN-L）虚接500Ω",
+  "setup": "退出T91/80端子，串接500Ω电阻后复原",
+  "restore": "拆除电阻，恢复T91/80端子",
+  "symptoms": [
+   "起动机可转但无法着车",
+   "仪表EPC、发动机、ABS、转向多个故障灯点亮",
+   "诊断仪无法进入发动机、ABS、J764等驱动CAN模块",
+   "舒适CAN功能（车窗、门锁）正常"
+  ],
+  "answer": "驱动CAN-L虚接，差分信号异常，J623无法通讯",
+  "tip": "先测CAN电压/电阻，再分段断线",
+  "set": 1,
+  "ref": "《B8发动机案例集》任务归类 + 故障题库套1"
+ },
+ {
+  "id": "b83",
+  "module": "发动机",
+  "type": "虚接",
+  "title": "J623 T91/88（J907线圈）虚接500Ω",
+  "setup": "退出T91/88端子，串接500Ω电阻后复原",
+  "restore": "拆除电阻，恢复T91/88端子",
+  "symptoms": [
+   "按E378起动机不转，继电器盒只有轻微“嗒”声",
+   "J623已收到起动请求，但50端子无输出",
+   "诊断仪无故障码，数据流显示起动请求已激活"
+  ],
+  "answer": "J907线圈控制虚接，起动继电器2不吸合",
+  "tip": "J906/J907双继电器要分别测",
+  "set": 1,
+  "ref": "《B8发动机案例集》任务归类 + 故障题库套1"
+ },
+ {
+  "id": "b84",
+  "module": "发动机",
+  "type": "虚接",
+  "title": "SB3（87输出）虚接200Ω",
+  "setup": "拔出SB3，串接200Ω电阻后复原",
+  "restore": "拆除电阻，恢复SB3",
+  "symptoms": [
+   "起动机运转正常，但无法着车",
+   "EPC灯点亮，点火、喷油无供电",
+   "诊断仪报J271供电故障，节气门无自检动作声"
+  ],
+  "answer": "SB3虚接，J623 87输出供电不足，点火喷油弱",
+  "tip": "起动机转≠点火正常，要测87输出带载",
+  "set": 1,
+  "ref": "《B8发动机案例集》任务归类 + 故障题库套1"
+ },
+ {
+  "id": "b85",
+  "module": "发动机",
+  "type": "断路",
+  "title": "J623 T91/9（J538控制）断路",
+  "setup": "退出T91/9端子并悬空",
+  "restore": "恢复T91/9端子",
+  "symptoms": [
+   "起动机能转，着车后立即熄火，无法持续运转",
+   "低压油泵不工作，数据流油泵占空比为0",
+   "诊断仪报燃油泵控制电路故障"
+  ],
+  "answer": "油泵控制信号断路，J538不工作",
+  "tip": "先听油泵是否工作，再测PWM",
+  "set": 1,
+  "ref": "《B8发动机案例集》任务归类 + 故障题库套1"
+ },
+ {
+  "id": "b86",
+  "module": "发动机",
+  "type": "短路",
+  "title": "T105/34与T105/55互短（节气门信号）",
+  "setup": "用短接线连接T105/34与T105/55",
+  "restore": "拆除短接线",
+  "symptoms": [
+   "EPC灯亮，怠速不稳、加速无力",
+   "诊断仪报节气门位置传感器信号不可信",
+   "数据流两路节气门信号数值相同"
+  ],
+  "answer": "节气门两路信号互短，控制单元判信号不可信",
+  "tip": "信号互短常伴随EPC灯和怠速异常",
+  "set": 1,
+  "ref": "《B8发动机案例集》任务归类 + 故障题库套1"
+ },
+ {
+  "id": "b87",
+  "module": "发动机",
+  "type": "虚接",
+  "title": "J623 T91/50（15a）虚接6000Ω",
+  "setup": "退出T91/50端子，串接6000Ω电阻后复原",
+  "restore": "拆除电阻，恢复T91/50端子",
+  "symptoms": [
+   "按E378起动机不转或偶发转动",
+   "仪表15电指示、挡位显示偶发熄灭",
+   "J623 T91/50带载电压明显下降",
+   "诊断仪报15号电端子故障"
+  ],
+  "answer": "15a虚接6000Ω，15电建立不稳",
+  "tip": "15电与30电要分开测",
+  "set": 2,
+  "ref": "《B8发动机案例集》任务归类 + 故障题库套2"
+ },
+ {
+  "id": "b88",
+  "module": "发动机",
+  "type": "短路",
+  "title": "J623 T91/79与T91/80交叉",
+  "setup": "将T91/79与T91/80两线互换",
+  "restore": "恢复原线序",
+  "symptoms": [
+   "起动机可转但无法着车，或偶发不转",
+   "多个控制单元互报U码，仪表多个故障灯",
+   "诊断仪部分模块无法通讯，振动时故障变化"
+  ],
+  "answer": "CAN-H/L交叉，差分信号反相，通讯瘫痪",
+  "tip": "交叉与互短现象相近，靠电压/波形区分",
+  "set": 2,
+  "ref": "《B8发动机案例集》任务归类 + 故障题库套2"
+ },
+ {
+  "id": "b89",
+  "module": "发动机",
+  "type": "虚接",
+  "title": "J623 T91/87（J906线圈）虚接500Ω",
+  "setup": "退出T91/87端子，串接500Ω电阻后复原",
+  "restore": "拆除电阻，恢复T91/87端子",
+  "symptoms": [
+   "按E378无反应，起动机不转",
+   "J906线圈有12V但不吸合，50端子无输出",
+   "诊断仪无故障码"
+  ],
+  "answer": "J906线圈控制虚接，起动继电器1不吸合",
+  "tip": "J906/J907任一失效都不能起动",
+  "set": 2,
+  "ref": "《B8发动机案例集》任务归类 + 故障题库套2"
+ },
+ {
+  "id": "b810",
+  "module": "发动机",
+  "type": "虚接",
+  "title": "J538 SB10虚接1000Ω",
+  "setup": "拔出SB10，串接1000Ω电阻后复原",
+  "restore": "拆除电阻，恢复SB10",
+  "symptoms": [
+   "起动机转但不着车",
+   "油泵不工作，燃油压力不足",
+   "诊断仪报燃油泵供电故障"
+  ],
+  "answer": "油泵供电虚接，J538工作异常",
+  "tip": "带载测油泵供电",
+  "set": 2,
+  "ref": "《B8发动机案例集》任务归类 + 故障题库套2"
+ },
+ {
+  "id": "b811",
+  "module": "发动机",
+  "type": "断路",
+  "title": "T105/28断（G163）+ T105/70与T105/35/77搭铁互短",
+  "setup": "断开T105/28；将T105/70与T105/35或T105/77短接搭铁",
+  "restore": "恢复T105/28，拆除短接线",
+  "symptoms": [
+   "起动机转但无法着车/启动困难",
+   "转速表不动，仪表无转速显示",
+   "诊断仪报P0335/P0340，数据流无转速信号"
+  ],
+  "answer": "凸轮轴信号断+转速信号被搭铁，控制单元无转速",
+  "tip": "按针脚表：28 是 G163 信号（G40 在 T105/30），G28/G40 要看波形与数据流；真题原表述标作 G40",
+  "set": 2,
+  "ref": "《B8发动机案例集》任务归类 + 故障题库套2"
+ },
+ {
+  "id": "b812",
+  "module": "发动机",
+  "type": "虚接",
+  "title": "T105/53（N180）虚接100Ω",
+  "setup": "退出T105/53端子，串接100Ω电阻后复原",
+  "restore": "拆除电阻，恢复T105/53端子",
+  "symptoms": [
+   "冷启动后发动机故障灯亮",
+   "二次空气/转换阀无动作，冷启动排放超标",
+   "动力基本正常，诊断仪报转换阀电路故障"
+  ],
+  "answer": "N180控制虚接，进气转换阀失效",
+  "tip": "怠速抖动先查进气转换阀",
+  "set": 2,
+  "ref": "《B8发动机案例集》任务归类 + 故障题库套2"
+ },
+ {
+  "id": "b813",
+  "module": "发动机",
+  "type": "虚接",
+  "title": "J743保险虚接200Ω（变速箱供电）",
+  "setup": "拔出J743供电保险，串接200Ω电阻后复原",
+  "restore": "拆除电阻，恢复保险",
+  "symptoms": [
+   "挡位显示闪烁或缺失，无法挂挡",
+   "起动机不转，车辆无法启动",
+   "诊断仪无法进入变速箱，其他模块报U码"
+  ],
+  "answer": "变速箱供电虚接，J743不工作，起动机许可缺失",
+  "tip": "起动机不转也要查变速箱",
+  "set": 3,
+  "ref": "《B8发动机案例集》任务归类 + 故障题库套3"
+ },
+ {
+  "id": "b814",
+  "module": "发动机",
+  "type": "虚接",
+  "title": "J623 T91/79（CAN-H）虚接500Ω",
+  "setup": "退出T91/79端子，串接500Ω电阻后复原",
+  "restore": "拆除电阻，恢复T91/79端子",
+  "symptoms": [
+   "偶发无法启动，颠簸/振动时出现",
+   "多个U码，仪表故障灯间歇点亮",
+   "诊断仪通讯间歇中断"
+  ],
+  "answer": "CAN-H虚接，驱动CAN通讯异常",
+  "tip": "CAN-H与CAN-L要分别对地/互测",
+  "set": 3,
+  "ref": "《B8发动机案例集》任务归类 + 故障题库套3"
+ },
+ {
+  "id": "b815",
+  "module": "发动机",
+  "type": "虚接",
+  "title": "SC49虚接1000Ω（J906/J907线圈供电）",
+  "setup": "拔出SC49，串接1000Ω电阻后复原",
+  "restore": "拆除电阻，恢复SC49",
+  "symptoms": [
+   "起动机转但无法着车/着车后熄火",
+   "EPC灯亮，点火线圈无供电",
+   "诊断仪报J757供电故障"
+  ],
+  "answer": "起动继电器线圈供电虚接，双继电器都不吸合",
+  "tip": "先测继电器线圈供电再换继电器",
+  "set": 3,
+  "ref": "《B8发动机案例集》任务归类 + 故障题库套3"
+ },
+ {
+  "id": "b816",
+  "module": "发动机",
+  "type": "虚接",
+  "title": "J623 T91/9（J538控制）虚接1000Ω",
+  "setup": "退出T91/9端子，串接1000Ω电阻后复原",
+  "restore": "拆除电阻，恢复T91/9端子",
+  "symptoms": [
+   "起动机转，着车后熄火",
+   "油泵间歇工作，数据流占空比异常",
+   "诊断仪报燃油泵控制信号不可信"
+  ],
+  "answer": "油泵PWM控制虚接，J538输出异常",
+  "tip": "PWM信号要用示波器/占空比看",
+  "set": 3,
+  "ref": "《B8发动机案例集》任务一 案例7（15#1/15#2断路）+ 题库套3"
+ },
+ {
+  "id": "b817",
+  "module": "发动机",
+  "type": "器件",
+  "title": "J757继电器损坏",
+  "setup": "更换为损坏的J757（线圈断路/触点烧蚀）",
+  "restore": "换回原继电器",
+  "symptoms": [
+   "起动机转但不着车",
+   "点火线圈、喷油器无供电，无火无油",
+   "EPC灯亮，诊断仪报J757触点故障"
+  ],
+  "answer": "主继电器J757损坏，点火喷油无供电",
+  "tip": "起动机转但无火无油，先查主继电器",
+  "set": 3,
+  "ref": "《B8发动机案例集》任务归类 + 故障题库套3"
+ },
+ {
+  "id": "b818",
+  "module": "发动机",
+  "type": "断路",
+  "title": "SB9断 + T105/64虚接10Ω（1缸直喷）",
+  "setup": "拔出/断开SB9；退出T105/64端子串接10Ω电阻",
+  "restore": "恢复SB9与T105/64端子",
+  "symptoms": [
+   "怠速抖动、缺缸，加速无力",
+   "排气异味，发动机故障灯闪烁",
+   "诊断仪报P0201，数据流1缸喷油异常"
+  ],
+  "answer": "1缸直喷供电断+控制虚接，1缸不工作",
+  "tip": "缺缸要对比各缸喷油/点火",
+  "set": 3,
+  "ref": "《B8发动机案例集》任务归类 + 故障题库套3"
+ },
+ {
+  "id": "b819",
+  "module": "发动机",
+  "type": "虚接",
+  "title": "T91/1与T91/2（J623搭铁）都虚接200Ω",
+  "setup": "退出T91/1、T91/2端子，各串接200Ω电阻后复原",
+  "restore": "拆除电阻，恢复端子",
+  "symptoms": [
+   "起动机不转/无法启动，仪表多个故障灯",
+   "J623供电正常，但搭铁端压降大",
+   "诊断仪偶发掉线，其他模块报发动机无通讯"
+  ],
+  "answer": "控制单元搭铁虚接，工作基准漂移",
+  "tip": "搭铁压降要带载测(<0.5V)",
+  "set": 4,
+  "ref": "《B8发动机案例集》任务归类 + 故障题库套4"
+ },
+ {
+  "id": "b820",
+  "module": "发动机",
+  "type": "断路",
+  "title": "T91/79与T91/80都断路",
+  "setup": "同时退出T91/79、T91/80端子并悬空",
+  "restore": "恢复两端子",
+  "symptoms": [
+   "起动机不转，无法启动",
+   "仪表多个故障灯，发动机转速表不动",
+   "诊断仪无法进入发动机，驱动CAN瘫痪"
+  ],
+  "answer": "驱动CAN双线断路，发动机节点失联",
+  "tip": "双线断与互短都表现为通讯瘫痪",
+  "set": 4,
+  "ref": "《B8发动机案例集》任务归类 + 故障题库套4"
+ },
+ {
+  "id": "b821",
+  "module": "发动机",
+  "type": "虚接",
+  "title": "SB23虚接200Ω（起动机50供电）",
+  "setup": "拔出SB23，串接200Ω电阻后复原",
+  "restore": "拆除电阻，恢复SB23",
+  "symptoms": [
+   "按E378起动机不转，J623不上电",
+   "诊断仪无法进入发动机",
+   "30电端子带载电压低"
+  ],
+  "answer": "起动机50供电虚接，起动机不转",
+  "tip": "继电器响但起动机不转，查50端",
+  "set": 4,
+  "ref": "《B8发动机案例集》任务归类 + 故障题库套4"
+ },
+ {
+  "id": "b822",
+  "module": "发动机",
+  "type": "断路",
+  "title": "T105/35断（G28）+ T105/28与T105/29/38搭铁互短",
+  "setup": "断开T105/35；将T105/28与T105/29或T105/38短接搭铁",
+  "restore": "恢复T105/35，拆除短接线",
+  "symptoms": [
+   "起动机转但无法着车",
+   "转速表不动，诊断仪报P0335/P0340",
+   "喷油、点火被切断，数据流无转速信号"
+  ],
+  "answer": "曲轴信号断+凸轮轴信号搭铁，控制单元无法判相位",
+  "tip": "无转速先查G28供电/信号",
+  "set": 4,
+  "ref": "《B8发动机案例集》任务归类 + 故障题库套4"
+ },
+ {
+  "id": "b823",
+  "module": "发动机",
+  "type": "对地",
+  "title": "J623 T91/9与地短路（J538控制）",
+  "setup": "将T91/9对搭铁短接",
+  "restore": "拆除短接线",
+  "symptoms": [
+   "无法启动，或启动后混合气过浓",
+   "KOEO时可听到油泵常转",
+   "保险丝可能熔断，诊断仪报油泵电路对地"
+  ],
+  "answer": "油泵控制线对地，J538被拉死",
+  "tip": "对地短路与断路现象相近，测对地电阻",
+  "set": 4,
+  "ref": "《B8发动机案例集》任务归类 + 故障题库套4"
+ },
+ {
+  "id": "b824",
+  "module": "发动机",
+  "type": "虚接",
+  "title": "T105/79虚接1000Ω（2缸点火）",
+  "setup": "退出T105/79端子，串接1000Ω电阻后复原",
+  "restore": "拆除电阻，恢复T105/79端子",
+  "symptoms": [
+   "怠速抖动、加速无力，故障灯闪烁",
+   "诊断仪报P0302",
+   "数据流2缸失火计数增加"
+  ],
+  "answer": "2缸点火控制虚接，2缸不点火",
+  "tip": "对比各缸点火波形",
+  "set": 4,
+  "ref": "《B8发动机案例集》任务归类 + 故障题库套4"
+ },
+ {
+  "id": "b8101",
+  "module": "发动机",
+  "type": "断路",
+  "title": "J519 T73a/16与T73a/17都断路（舒适CAN）",
+  "setup": "同时退出T73a/16、T73a/17端子并悬空",
+  "restore": "恢复两端子",
+  "symptoms": [
+   "遥控、无钥匙进入全部失效，只能机械钥匙开门",
+   "按E378仪表提示“未识别到钥匙”",
+   "车窗、门锁、后视镜等舒适功能失效",
+   "诊断仪无法进入J519，多个模块报U码"
+  ],
+  "answer": "BCM舒适CAN双线断，舒适系统整体失联",
+  "tip": "双线断先查BCM插头",
+  "set": 1,
+  "ref": "《B8发动机案例集》任务归类 + 故障题库套1"
+ },
+ {
+  "id": "b8104",
+  "module": "发动机",
+  "type": "虚接",
+  "title": "J764 T4dg/1（舒适CAN-H）虚接",
+  "setup": "退出J764 T4dg/1端子，串接500Ω电阻后复原",
+  "restore": "拆除电阻，恢复端子",
+  "symptoms": [
+   "转向柱锁偶发不解锁，仪表提示“转向柱锁故障”",
+   "车辆无法上电/启动，需反复操作",
+   "诊断仪J764通讯间歇中断"
+  ],
+  "answer": "转向柱锁CAN-H虚接，J764不解锁",
+  "tip": "无法上电先查转向柱锁",
+  "set": 1,
+  "ref": "《B8发动机案例集》任务归类 + 故障题库套1"
+ },
+ {
+  "id": "b8105",
+  "module": "发动机",
+  "type": "虚接",
+  "title": "J386 T32/30虚接（车内玻璃升降开关）",
+  "setup": "退出J386 T32/30端子，串接500Ω电阻后复原",
+  "restore": "拆除电阻，恢复端子",
+  "symptoms": [
+   "左后车窗开关偶发不工作，其他门正常",
+   "主驾开关可控制该窗（视配置）",
+   "诊断仪报车窗开关信号不可信"
+  ],
+  "answer": "车窗开关信号虚接，左后窗控制失效",
+  "tip": "T32/30是开关信号，不是供电",
+  "set": 1,
+  "ref": "《B8发动机案例集》任务归类 + 故障题库套1"
+ },
+ {
+  "id": "b8106",
+  "module": "发动机",
+  "type": "虚接",
+  "title": "J519 T46b/2虚接（右前远光）",
+  "setup": "退出T46b/2端子，串接500Ω电阻后复原",
+  "restore": "拆除电阻，恢复端子",
+  "symptoms": [
+   "右远光不亮/偶发不亮",
+   "仪表灯光故障报警",
+   "近光、超车灯正常"
+  ],
+  "answer": "右远光控制虚接，右前远光失效",
+  "tip": "单侧灯光故障先分左右",
+  "set": 1,
+  "ref": "《B8发动机案例集》任务归类 + 故障题库套1"
+ },
+ {
+  "id": "b8107",
+  "module": "发动机",
+  "type": "虚接",
+  "title": "J519 T73a/16与T73a/17都虚接（舒适CAN）",
+  "setup": "两线各串接1000Ω电阻后复原",
+  "restore": "拆除电阻，恢复端子",
+  "symptoms": [
+   "舒适功能间歇失效（车窗/门锁/后视镜）",
+   "多个模块报U码，颠簸时出现",
+   "诊断仪J519通讯间歇中断"
+  ],
+  "answer": "舒适CAN双线虚接，通讯偶发中断",
+  "tip": "振动/温度变化时复现",
+  "set": 2,
+  "ref": "《B8发动机案例集》任务归类 + 故障题库套2"
+ },
+ {
+  "id": "b8109",
+  "module": "发动机",
+  "type": "虚接",
+  "title": "J965 T40/7虚接（E378信号1）",
+  "setup": "退出T40/7端子，串接500Ω电阻后复原",
+  "restore": "拆除电阻，恢复端子",
+  "symptoms": [
+   "一键启动无反应，按钮指示灯正常",
+   "遥控/无钥匙进入正常",
+   "诊断仪无故障码，J965无按钮信号"
+  ],
+  "answer": "启动按钮信号1虚接，启动请求丢失",
+  "tip": "信号1失效时信号2通常可冗余",
+  "set": 2,
+  "ref": "《B8发动机案例集》任务归类 + 故障题库套2"
+ },
+ {
+  "id": "b8110",
+  "module": "发动机",
+  "type": "虚接",
+  "title": "J764 T4dg/2（舒适CAN-L）虚接",
+  "setup": "退出T4dg/2端子，串接500Ω电阻后复原",
+  "restore": "拆除电阻，恢复端子",
+  "symptoms": [
+   "转向柱锁偶发不解锁，无法上电",
+   "仪表报“转向柱锁故障”",
+   "诊断仪J764通讯间歇"
+  ],
+  "answer": "转向柱锁CAN-L虚接，J764不响应",
+  "tip": "CAN-L对地/互测区分",
+  "set": 2,
+  "ref": "《B8发动机案例集》任务归类 + 故障题库套2"
+ },
+ {
+  "id": "b8111",
+  "module": "发动机",
+  "type": "虚接",
+  "title": "J386 T32/28虚接（车内上锁按钮）",
+  "setup": "退出T32/28端子，串接500Ω电阻后复原",
+  "restore": "拆除电阻，恢复端子",
+  "symptoms": [
+   "车内上锁按钮偶发失效",
+   "遥控/门把手锁车正常",
+   "诊断仪报上锁按钮信号不可信"
+  ],
+  "answer": "上锁按钮信号虚接，中控锁不响应",
+  "tip": "按钮信号与电机供电分开测",
+  "set": 2,
+  "ref": "《B8发动机案例集》任务归类 + 故障题库套2"
+ },
+ {
+  "id": "b8112",
+  "module": "发动机",
+  "type": "虚接",
+  "title": "J519 T46b/20虚接（右前转向灯）",
+  "setup": "退出T46b/20端子，串接500Ω电阻后复原",
+  "restore": "拆除电阻，恢复端子",
+  "symptoms": [
+   "右转向灯不亮/闪烁频率变快",
+   "仪表灯光故障报警",
+   "危险报警开关可点亮全部转向灯"
+  ],
+  "answer": "右前转向灯控制虚接，单侧转向失效",
+  "tip": "《故障题库》原文写“左转向灯控制 T46b/20”；按 T46b 属右前灯组插头推断为右前转向，实车以灯组插头/前门线束图为准——判故障只认“该转向灯不亮”，左右以实车为准",
+  "set": 2,
+  "ref": "《B8发动机案例集》任务归类 + 故障题库套2"
+ },
+ {
+  "id": "b8113",
+  "module": "发动机",
+  "type": "短路",
+  "title": "J386 T20/14与T20/15互短（舒适CAN）",
+  "setup": "用短接线连接J386 T20/14与T20/15",
+  "restore": "拆除短接线",
+  "symptoms": [
+   "左前门车窗、中控锁、后视镜不工作",
+   "其他车门功能正常",
+   "诊断仪报车门CAN短路，J386无通讯"
+  ],
+  "answer": "车门节点CAN-H/L互短，舒适系统通讯异常",
+  "tip": "先断开车门模块再测总线",
+  "set": 3,
+  "ref": "《B8发动机案例集》任务归类 + 故障题库套3"
+ },
+ {
+  "id": "b8114",
+  "module": "发动机",
+  "type": "器件",
+  "title": "J965插头松断",
+  "setup": "松开J965插头至接触不良/部分针脚退出",
+  "restore": "插紧插头",
+  "symptoms": [
+   "无钥匙进入/启动全部失效，遥控失效",
+   "仪表提示“未识别到钥匙”",
+   "诊断仪J965无通讯"
+  ],
+  "answer": "J965插头接触不良，供电/通讯间歇中断",
+  "tip": "插头松断常表现为偶发全失效",
+  "set": 3,
+  "ref": "《B8发动机案例集》任务归类 + 故障题库套3"
+ },
+ {
+  "id": "b8116",
+  "module": "发动机",
+  "type": "断路",
+  "title": "15#1与15#2断路（J965→J519）",
+  "setup": "断开J965至J519的15#1、15#2线",
+  "restore": "恢复两线",
+  "symptoms": [
+   "无钥匙进入功能正常，车门状态显示正常",
+   "打开E378钥匙指示灯正常闪烁、方向盘解锁",
+   "仪表不能正常点亮，起动机不转"
+  ],
+  "answer": "15号电请求线断，J519不建立15电",
+  "tip": "15#1/15#2/S触点要一起查",
+  "set": 3,
+  "ref": "《B8发动机案例集》任务归类 + 故障题库套3"
+ },
+ {
+  "id": "b8117",
+  "module": "发动机",
+  "type": "断路",
+  "title": "J387 T16s/5断路（车外后视镜电机）",
+  "setup": "退出J387 T16s/5端子并悬空",
+  "restore": "恢复端子",
+  "symptoms": [
+   "右侧后视镜调节失效",
+   "折叠、加热功能正常",
+   "诊断仪报后视镜调节电机电路故障"
+  ],
+  "answer": "后视镜调整电机断线，镜片不动作",
+  "tip": "电机与开关信号分开测",
+  "set": 3,
+  "ref": "《B8发动机案例集》任务归类 + 故障题库套3"
+ },
+ {
+  "id": "b8118",
+  "module": "发动机",
+  "type": "虚接",
+  "title": "J519 T73c/5虚接（左前近光）",
+  "setup": "退出T73c/5端子，串接500Ω电阻后复原",
+  "restore": "拆除电阻，恢复端子",
+  "symptoms": [
+   "左近光不亮",
+   "仪表灯光故障报警",
+   "远光、转向灯正常"
+  ],
+  "answer": "左近光控制虚接，单侧近光失效",
+  "tip": "近光/远光分路查",
+  "set": 3,
+  "ref": "《B8发动机案例集》任务归类 + 故障题库套3"
+ },
+ {
+  "id": "b8119",
+  "module": "发动机",
+  "type": "短路",
+  "title": "J533 T20e/5与T20e/15互短（网关舒适CAN）",
+  "setup": "用短接线连接J533 T20e/5与T20e/15",
+  "restore": "拆除短接线",
+  "symptoms": [
+   "仪表多个故障灯，无法启动",
+   "多个网段瘫痪，诊断仪多个模块无通讯",
+   "车窗/门锁等舒适功能失效"
+  ],
+  "answer": "网关处CAN-H/L互短，舒适总线瘫痪",
+  "tip": "网关节点短路影响全车",
+  "set": 4,
+  "ref": "《B8发动机案例集》任务归类 + 故障题库套4"
+ },
+ {
+  "id": "b8120",
+  "module": "发动机",
+  "type": "断路",
+  "title": "J965 T40/6断路（舒适CAN-H）",
+  "setup": "退出T40/6端子并悬空",
+  "restore": "恢复T40/6端子",
+  "symptoms": [
+   "无钥匙进入失效，遥控失效",
+   "诊断仪J965无通讯",
+   "其他舒适功能正常"
+  ],
+  "answer": "J965 CAN-H断，进入系统节点失联",
+  "tip": "单线断与双线断现象不同",
+  "set": 4,
+  "ref": "《B8发动机案例集》任务归类 + 故障题库套4"
+ },
+ {
+  "id": "b8121",
+  "module": "发动机",
+  "type": "虚接",
+  "title": "J965 T40/33虚接（行李箱天线）",
+  "setup": "退出T40/33端子，串接500Ω电阻后复原",
+  "restore": "拆除电阻，恢复端子",
+  "symptoms": [
+   "行李箱无钥匙开启偶发失效",
+   "遥控开启正常",
+   "诊断仪报行李箱天线故障"
+  ],
+  "answer": "行李箱天线虚接，后备箱感应失效",
+  "tip": "R137天线在行李箱内",
+  "set": 4,
+  "ref": "《B8发动机案例集》任务归类 + 故障题库套4"
+ },
+ {
+  "id": "b8122",
+  "module": "发动机",
+  "type": "断路",
+  "title": "15#2与S触点断路（J965→J519）",
+  "setup": "断开15#2与S触点线",
+  "restore": "恢复两线",
+  "symptoms": [
+   "无钥匙进入正常，方向盘可解锁",
+   "仪表不能点亮，起动机不转",
+   "15#2缺失，S触点信号正常"
+  ],
+  "answer": "S触点与15#2断，J519不建立15电",
+  "tip": "S触点关联钥匙插入识别",
+  "set": 4,
+  "ref": "《B8发动机案例集》任务归类 + 故障题库套4"
+ },
+ {
+  "id": "b8123",
+  "module": "发动机",
+  "type": "虚接",
+  "title": "J387 T20a/13虚接（门锁电机）",
+  "setup": "退出J387 T20a/13端子，串接500Ω电阻后复原",
+  "restore": "拆除电阻，恢复端子",
+  "symptoms": [
+   "中控锁单门不解锁/解锁无力",
+   "机械钥匙正常",
+   "诊断仪报门锁电机电路故障"
+  ],
+  "answer": "副驾门锁电机控制虚接，单门闭锁失效",
+  "tip": "中控锁电机正/负控制线区分",
+  "set": 4,
+  "ref": "《B8发动机案例集》任务归类 + 故障题库套4"
+ },
+ {
+  "id": "b8124",
+  "module": "发动机",
+  "type": "断路",
+  "title": "J519 T73c/42断路（危险报警开关）",
+  "setup": "退出T73c/42端子并悬空",
+  "restore": "恢复T73c/42端子",
+  "symptoms": [
+   "危险报警灯不亮",
+   "转向灯正常",
+   "仪表无提示，诊断仪报危险报警开关信号"
+  ],
+  "answer": "危险报警开关信号断，双闪不工作",
+  "tip": "双闪与转向共用灯泡，注意区分",
+  "set": 4,
+  "ref": "《B8发动机案例集》任务归类 + 故障题库套4"
+ }
+];
+BANK.push(...B8_BANK);
+
+/* ================= 状态 ================= */
+const CUSTOM_KEY = 'fault_quiz_custom_v2';
+let custom = [];
+try { custom = JSON.parse(localStorage.getItem(CUSTOM_KEY) || '[]'); } catch(e) { custom = []; }
+let state = { no:0, current:null, errors:0, answered:0, correct:0, history:[] };
+let timer = { left: 900, total: 900, id: null, running: false };
+
+const $ = id => document.getElementById(id);
+/* 按标题 J 代码校正模块归属（历史数据的模块标签可能不准） */
+/* 按针脚与器件号校正模块归属（依据 B8L 针脚表；数据已改正，此处为兜底） */
+function moduleByPin(f){
+  const t = (f.title||'') + ' ' + (f.setup||'') + ' ' + (f.answer||'');
+  if(/新能源|高压|HV[+-]|KG25|BK46|绝缘|VCU/.test(t)) return '新能源';
+  if(/J965|J938|E378|R136|T40\//.test(t)) return 'J965无钥匙';
+  if(/J519|J533|J386|J387|J764|T73a|T73c|T46b|T20a|T20e|T16s|T32|T8au|T8be|T2gc/.test(t)) return '车身电气';
+  if(/J623|J906|J907|J271|J538|J757|N70|N127|N30|N180|T91\/|T105\/|G\d{3}/.test(t)) return '发动机';
+  return f.module || '其他';
+}
+function normalizeItem(f){
+  const m = moduleByPin(f);
+  return m === f.module ? f : Object.assign({}, f, {module: m});
+}
+const allBank = () => BANK.concat(custom);
+
+BANK.push(
+  {"id": "x01", "module": "发动机", "type": "短路", "title": "端子互短：T91/8 与 T91/67（J757 线圈控制与 J907 的 87a 起动反馈）", "setup": "用短接线跨接 T91/8 与 T91/67", "restore": "拆除短接线", "symptoms": ["起动机常转或无法起动", "87a 起动反馈异常，起动控制逻辑错乱", "报起动机/继电器相关故障码"], "answer": "J757 线圈控制接地与 J907 的 87a 起动反馈互短，起动控制逻辑互扰", "tip": "按针脚表：T91/8=J757 线圈控制，T91/67=J907 的 87a 反馈；先拔 J906/J907 再分段测", "ref": "B8L J623 T91 针脚表·端子互短专项", "set": 1},
+  {"id": "x02", "module": "发动机", "type": "短路", "title": "端子互短：T105/1 与 T105/23（2缸喷油器 N31 两端）", "setup": "用短接线跨接 T105/1（N31-）与 T105/23（N31+）", "restore": "拆除短接线", "symptoms": ["2缸不喷油或常喷", "怠速抖动、加速无力、排气管燃油味", "报2缸喷油器故障"], "answer": "2缸喷油器线圈两端被短接，驱动端短路", "tip": "T105/1 是2缸 N31-，T105/23 是 N31+；两端子短接可能烧驱动管，先测线圈电阻", "ref": "B8L J623 T105 针脚表·端子互短专项", "set": 2},
+  {"id": "x03", "module": "发动机", "type": "短路", "title": "端子互短：T105/64（1缸喷油 N30+）与 T105/79（2缸点火 N127）", "setup": "用短接线跨接 T105/64 与 T105/79", "restore": "拆除短接线", "symptoms": ["1缸喷油与2缸点火互相干扰：1缸失火、2缸工作异常", "发动机抖动、故障灯闪烁", "报1缸失火/2缸失火或喷油器故障码"], "answer": "1缸喷油正极线与2缸点火控制线互短，喷油与点火时序互相串扰", "tip": "按针脚表：T105/64=N30(1缸喷油+)，T105/79=N127(2缸点火)；别按“1/4缸”想当然", "ref": "B8L J623 T105 针脚表·端子互短专项", "set": 3},
+  {"id": "x04", "module": "发动机", "type": "短路", "title": "端子互短：T91/86 与 T91/87（30电与J906线圈供电）", "setup": "用短接线跨接 T91/86 与 T91/87", "restore": "拆除短接线", "symptoms": ["起动机常转不停", "关闭点火开关仍转动", "30电与继电器线圈互串"], "answer": "30电与J906线圈供电互短，起动机不受控", "tip": "先拔J906继电器，再测30电与87端", "ref": "B8L线路逻辑·端子互短专项", "set": 4},
+  {"id": "x05", "module": "发动机", "type": "短路", "title": "端子互短：T91/5 与 T91/9（J271输出与J538供电）", "setup": "用短接线跨接 T91/5 与 T91/9", "restore": "拆除短接线", "symptoms": ["油泵常转或无法建立油压", "J538供电异常", "起动困难"], "answer": "J271输出与J538供电互短，油泵控制失序", "tip": "先量J538供电端是否有常电", "ref": "B8L线路逻辑·端子互短专项", "set": 1},
+  {"id": "x06", "module": "车身电气", "type": "短路", "title": "端子互短：T73a/44 与 T73a/47（15#1与15#2）", "setup": "用短接线跨接 T73a/44 与 T73a/47", "restore": "拆除短接线", "symptoms": ["两路15电互串，仪表/启动异常", "关钥匙后部分15负载仍工作", "报15电相关故障"], "answer": "J519两路15电输出互短，15电互串", "tip": "15#1与15#2必须分路验证", "ref": "B8L线路逻辑·端子互短专项", "set": 2},
+  {"id": "x07", "module": "车身电气", "type": "短路", "title": "端子互短：T46b/2 与 T46b/20（右远光与转向灯控制）", "setup": "用短接线跨接 T46b/2 与 T46b/20", "restore": "拆除短接线", "symptoms": ["开远光时该侧转向灯微亮", "打转向时该侧远光闪", "灯光互串，仪表可能报灯光故障"], "answer": "同一灯组内远光与转向控制线互短，动作互串", "tip": "灯组插头进水易造成互短；T46b/2 确为右前远光，T46b/20 的左右以实车灯组插头为准", "ref": "B8L线路逻辑·端子互短专项", "set": 3},
+  {"id": "x08", "module": "车身电气", "type": "短路", "title": "端子互短：T20/10 与 T20/19（中控锁信号与30电）", "setup": "用短接线跨接 J386 T20/10 与 T20/19", "restore": "拆除短接线", "symptoms": ["车门锁乱动作、常解锁", "锁车后自动弹开", "30电串入信号"], "answer": "J386中控锁信号被30电拉高", "tip": "先测信号端是否有12V", "ref": "B8L线路逻辑·端子互短专项", "set": 4},
+  {"id": "x09", "module": "J965无钥匙", "type": "短路", "title": "端子互短：T40/27 与 T40/30（15#1与30电）", "setup": "用短接线跨接 T40/27 与 T40/30", "restore": "拆除短接线", "symptoms": ["15#1 被拉成常电，仪表常亮", "关钥匙不断电，蓄电池亏电", "无钥匙系统异常，遥控偶发失效"], "answer": "J965的15#1请求线与30电互短，15电请求常为高电平，15电断不开", "tip": "15#1 是 T40/27（→T73a/44），唤醒才是 T40/26（→T73c/14）", "ref": "2019款J965电路连接图（T40）·端子互短专项", "set": 1},
+  {"id": "x10", "module": "车身电气", "type": "短路", "title": "端子互短：T73c/5 与 T73c/6（左近光与左远光）", "setup": "用短接线跨接 T73c/5 与 T73c/6", "restore": "拆除短接线", "symptoms": ["近光/远光互串", "开近光时远光也亮", "灯光开关信号异常"], "answer": "左前灯近光与远光输出互短", "tip": "灯光互串先查灯组插头", "ref": "B8L线路逻辑·端子互短专项", "set": 2}
+);
+
+BANK.push(
+  {"id": "g01", "module": "车身电气", "type": "断路", "title": "网关供电：J533 T20e/1（30正电）断路", "setup": "退出 T20e/1 端子并悬空，或断开网关 30 电保险", "restore": "恢复 T20e/1 端子", "symptoms": ["诊断仪无法进入网关，多个控制单元报 U 码", "仪表多个故障灯，车辆可能无法上电", "各 CAN 总线部分失联"], "answer": "网关 30 电缺失，J533 不工作，全车网络群龙无首", "tip": "先量 T20e/1 对搭铁 12V，再查保险与线束", "ref": "B8L电路图·19 网关 J533 T20e 针脚表", "set": 5},
+  {"id": "g02", "module": "车身电气", "type": "虚接", "title": "网关搭铁：J533 T20e/11（接地）虚接 100Ω", "setup": "在 T20e/11 与搭铁点之间串接 100Ω 电阻", "restore": "拆除串接电阻，恢复搭铁", "symptoms": ["网关偶发掉线，U 码时有时无", "诊断仪通讯偶发中断", "多个系统偶发同时报障"], "answer": "网关搭铁虚接，工作电流大时电位漂移，通讯不稳定", "tip": "带载测 T20e/11 与车身搭铁压降，>0.5V 即异常", "ref": "B8L电路图·19 网关 J533 T20e 针脚表", "rList": [100, 50, 200], "set": 5},
+  {"id": "g03", "module": "车身电气", "type": "短路", "title": "动力 CAN：J533 T20e/6 与 T20e/16 互短", "setup": "用短接线跨接 T20e/6（动力 CAN-L）与 T20e/16（动力 CAN-H）", "restore": "拆除短接线", "symptoms": ["动力 CAN 瘫痪：发动机、ABS、转向等同时失联", "EPC/多个故障灯点亮，车辆可能无法起动", "两线电压均约 2.5V"], "answer": "网关动力 CAN 高低线互短，差分电压为 0，动力总线瘫痪", "tip": "先断网关与各模块，分段测 T20e/6-16 间电阻", "ref": "B8L电路图·19 网关 J533 T20e 针脚表", "set": 5},
+  {"id": "g04", "module": "车身电气", "type": "断路", "title": "网关 15 电：J533 T20e/14（15号电信号）断路", "setup": "退出 T20e/14 端子并悬空", "restore": "恢复 T20e/14 端子", "symptoms": ["网关可被诊断仪唤醒，但部分总线/功能不工作", "仪表偶发提示，多个模块报 15 电相关故障", "车辆可上电但个别功能缺失"], "answer": "网关 15 电信号缺失，J533 不能完全进入工作状态", "tip": "区分 30 电与 15 电：30 电在、15 电无时重点查 T20e/14", "ref": "B8L电路图·19 网关 J533 T20e 针脚表", "set": 5},
+  {"id": "g05", "module": "车身电气", "type": "短路", "title": "扩展 CAN：J533 T20e/7 与 T20e/17 互短", "setup": "用短接线跨接 T20e/7（扩展 CAN-L）与 T20e/17（扩展 CAN-H）", "restore": "拆除短接线", "symptoms": ["扩展总线瘫痪：泊车辅助、车道保持、环视等失联", "多个辅助系统同时报 U 码", "动力/舒适总线可能仍正常"], "answer": "网关扩展 CAN 高低线互短，辅助驾驶类模块集体掉线", "tip": "按总线分支分段断开，别误换摄像头/雷达", "ref": "B8L电路图·19 网关 J533 T20e 针脚表", "set": 5}
+);
+
+/* 补漏题：真题/资料里有、题库原先缺的"另一种失效方式"（单线断 vs 双断、对地 vs 对电源等），
+   全部按 J965 电路图 + J519/J533/J623 针脚表口径编写 */
+BANK.push(
+  {"id":"n301","module":"J965无钥匙","type":"断路","title":"J965 舒适CAN-L T40/5 断路（单线断）","setup":"退出T40/5端子并悬空（或剪断该线后复原接头）","restore":"恢复T40/5端子","symptoms":["舒适CAN 单线故障：车门、车窗、后视镜偶发不响应","遥控/无钥匙进入时好时坏，重新上电偶发恢复","多个舒适模块报 U 码，但多数为“单线故障”而非“总线关闭”","整车仍可上电，仪表偶发提示"],"answer":"CAN-L 断路，舒适网络进入单线容错运行，差分信号劣化，偶发丢帧","tip":"单线断≠互短：单线断还能通讯但抗扰差；先测 T40/5、T40/6 静态电压（各约2.5V）再断线验证","ref":"2019款J965电路连接图（T40）+ 2019—2023真题故障表","set":6},
+  {"id":"n302","module":"J965无钥匙","type":"对地","title":"J965 舒适CAN-H T40/6 对地短路","setup":"将T40/6端子对搭铁短接","restore":"拆除短接线，恢复T40/6端子","symptoms":["舒适系统大面积失效，多个模块报 U 码","T40/6 对搭铁电压≈0V，T40/5 仍约 2.5V","遥控/无钥匙进入失效，可能无法上电","诊断仪进入舒适系统困难"],"answer":"CAN-H 被拉到 0V，差分电压消失，舒适网络瘫痪","tip":"CAN-H 对地与 CAN-L 对地现象几乎一样，靠“哪根线是 0V”区分；断电测 T40/6 对地电阻≈0Ω","ref":"2019款J965电路连接图（T40）+ 2019—2023真题故障表","set":6},
+  {"id":"n303","module":"J965无钥匙","type":"对地","title":"J965 15#2 T40/35 对地短路","setup":"将T40/35端子对搭铁短接","restore":"拆除短接线，恢复T40/35端子","symptoms":["15#2 支路负载全部失电，仪表部分不亮","15#2 相关保险可能已熔断","断开 T40/35 后 15#2 电压恢复","诊断仪报 15 电相关故障"],"answer":"15#2 请求线被拉低，J519 无法建立 15#2 输出；若保险熔断需先查短路点","tip":"先断开 T40/35 再测电压：恢复说明线束对地；同时查 15#2 保险是否熔断","ref":"2019款J965电路连接图（T40）+ J519 T73 针脚表","set":6},
+  {"id":"n304","module":"J965无钥匙","type":"虚接","title":"J965 搭铁 T40/17 虚接","setup":"退出T40/17端子，串接 {R}Ω 电阻后复原","restore":"拆除电阻，恢复T40/17端子","symptoms":["偶发无法启动/无法唤醒，颠簸时明显","带载测 T40/17 与车身搭铁压降 >0.5V","遥控距离变短，无钥匙进入偶发失效","诊断仪偶发与 J965 失联"],"answer":"搭铁回路串入电阻，大电流时地电位漂移，模块复位或失联","tip":"空载电压正常不代表搭铁良好，必须带载测压降","ref":"2019款J965电路连接图（T40/17 直接搭铁）","rList":[100,200,50],"set":6},
+  {"id":"n305","module":"J965无钥匙","type":"对地","title":"J965 S触点 T40/40 对地短路","setup":"将T40/40端子对搭铁短接","restore":"拆除短接线，恢复T40/40端子","symptoms":["S 触点信号常为低，J519 判定“钥匙未就位”","一键启动无反应，或需多次按压","15 电建立异常，仪表偶发不亮","诊断仪报 S 触点信号不可信"],"answer":"S 触点被拉低，起动许可条件不成立，J519 不发出 15 电与起动许可","tip":"同时测 T40/40 与 T73a/54 两点电压，区分 J965 侧还是 J519 侧","ref":"2019款J965电路连接图（T40/40→T73a/54）+ 真题故障表","set":6},
+  {"id":"n306","module":"J965无钥匙","type":"对地","title":"J965 30电 T40/30 对地短路（SC19 反复熔断）","setup":"将T40/30端子对搭铁短接（先拔 SC19，避免烧线）","restore":"拆除短接线，换回 SC19","symptoms":["SC19（7.5A）熔断，换新后立即再熔断","J965 完全不工作，无钥匙/遥控/按钮全失效","测 T40/30 对搭铁电阻≈0Ω","诊断仪无法进入 J965"],"answer":"30 电供电线路对地，J965 无供电，且保险持续熔断","tip":"换保险前必须先测 T40/30 对地电阻，否则新保险一上就熔","ref":"2019款J965电路连接图（SC19 7.5A→T40/30）","set":6},
+  {"id":"n307","module":"车身电气","type":"断路","title":"J519 舒适CAN-H T73a/16 单根断路","setup":"退出T73a/16端子并悬空（只断一根）","restore":"恢复T73a/16端子","symptoms":["舒适功能偶发不响应，非全瘫","多个模块报 U 码，多为单线故障","遥控/无钥匙进入时好时坏","T73a/17 侧仍约 2.5V，T73a/16 无电压"],"answer":"舒适 CAN-H 单线断，网络容错运行但偶发丢帧","tip":"真题是 T73a/16、17 双断（全瘫）；单断只偶发，先分清全瘫还是偶发","ref":"J519 T73a 针脚表 + 2019—2023真题故障表","set":6},
+  {"id":"n308","module":"车身电气","type":"断路","title":"J519 舒适CAN-L T73a/17 单根断路","setup":"退出T73a/17端子并悬空（只断一根）","restore":"恢复T73a/17端子","symptoms":["舒适系统偶发失效，多个模块报 U 码","T73a/17 无电压，T73a/16 仍约 2.5V","中控锁/车窗偶发不响应","车辆通常仍可上电"],"answer":"舒适 CAN-L 单线断，差分信号劣化，偶发通讯失败","tip":"与 T73a/16 单断对照练：只看“哪根线没电压”","ref":"J519 T73a 针脚表 + 2019—2023真题故障表","set":6},
+  {"id":"n309","module":"车身电气","type":"断路","title":"J519 15#2 T73a/47 单路断路","setup":"退出T73a/47端子并悬空","restore":"恢复T73a/47端子","symptoms":["15#1 正常、15#2 支路负载无电","仪表/部分 15 电负载不工作","诊断仪报 15 电相关故障","车辆可上电但个别功能缺失"],"answer":"J519 的 15#2 输出断路，15#2 支路负载失电","tip":"15#1=T73a/44、15#2=T73a/47 分路供电，别用一路有电判断两路都正常","ref":"J519 T73a 针脚表 + 2019款J965电路连接图（15#2→T73a/47）","set":6},
+  {"id":"n310","module":"车身电气","type":"断路","title":"J533 动力CAN-L T20e/6 断路","setup":"退出T20e/6端子并悬空","restore":"恢复T20e/6端子","symptoms":["发动机、ABS、转向偶发同时失联，非全瘫","多个动力模块报 U 码（单线故障）","EPC 偶亮，动力受限","网关本身可正常诊断"],"answer":"动力 CAN-L 单线断，动力网络容错运行但偶发丢帧","tip":"静态测 T20e/6、T20e/16 应各约 2.5V，缺一路即单线断","ref":"J533 T20e 针脚表 + 2019—2023真题故障表","set":6},
+  {"id":"n311","module":"车身电气","type":"对地","title":"J533 动力CAN-H T20e/16 对地短路","setup":"将T20e/16端子对搭铁短接","restore":"拆除短接线，恢复T20e/16端子","symptoms":["动力 CAN 瘫痪：发动机、ABS、转向同时失联","EPC/多个故障灯点亮，车辆可能无法起动","T20e/16 对搭铁≈0V，T20e/6 仍约 2.5V","网关可进，但动力模块全部离线"],"answer":"动力 CAN-H 被拉低，差分消失，动力总线瘫痪","tip":"分段断开找短路点，别逐个换模块；先断网关再逐段恢复","ref":"J533 T20e 针脚表 + 2019—2023真题故障表","set":6},
+  {"id":"n312","module":"发动机","type":"对地","title":"J623 起动请求 T91/68 对地短路","setup":"将T91/68端子对搭铁短接","restore":"拆除短接线，恢复T91/68端子","symptoms":["按启动按钮可上电（仪表亮），但起动机不转","J623 数据流“起动请求”恒为低","可能无故障码，或报“起动请求不可信”","J965 侧 T40/15 按按钮仍有 12V"],"answer":"起动请求线被拉低，J623 收不到有效起动请求，不驱动起动机","tip":"按按钮瞬间测 T91/68 有无 12V；区分 T40/15（J965 输出）与 T91/68（J623 输入）","ref":"J623 T91 针脚表（T91/68 来自 J965 起动请求）","set":6},
+  {"id":"n313","module":"发动机","type":"电源","title":"J623 5V基准 T91/32 对电源短路","setup":"将T91/32端子对 12V 短接","restore":"拆除短接线，恢复T91/32端子","symptoms":["多个传感器同时报“信号超上限”（节气门/油门/进气温度等）","实测 5V 基准≈12V","EPC 灯亮、加速无力、怠速异常","故障码一大片，像“多个传感器同时坏”"],"answer":"5V 基准被 12V 抬高，挂在该基准上的传感器全部判为信号过高","tip":"一个 5V 基准带多个传感器，同时多路异常先查基准，不要换件","ref":"J623 T91 针脚表（T91/32 = 5V 基准）","set":6},
+  {"id":"n314","module":"车身电气","type":"虚接","title":"J387 车外后视镜 T16s/5 虚接","setup":"退出T16s/5端子，串接 {R}Ω 电阻后复原","restore":"拆除电阻，恢复T16s/5端子","symptoms":["右侧后视镜调节偶发失效/动作迟缓","折叠、加热功能正常","带载（调节时）测 T16s/5 压降偏大","空载电压看似正常"],"answer":"电机供电/控制线虚接，带载跌落导致动作无力或不动","tip":"空载 12V 正常要带载测；对照 T16s 其他针脚排除开关问题","ref":"J387 T16s 针脚表 + 2019—2023真题故障表","rList":[500,200,100],"set":6},
+  {"id":"n315","module":"发动机","type":"对地","title":"节气门信号 T105/34 对地短路","setup":"将T105/34端子对搭铁短接","restore":"拆除短接线，恢复T105/34端子","symptoms":["节气门信号恒定≈0V，EPC 灯亮","怠速不稳、加速无力，进入应急模式","报“节气门位置传感器信号过低”","T105/34 对搭铁电阻≈0Ω"],"answer":"节气门位置信号被拉死为 0V，J623 判为信号过低并限扭","tip":"与 G187 断路现象相似，靠“对地电阻是否为 0Ω”区分断路与对地","ref":"J623 T105 针脚表（T105/34 节气门 G187 信号）","set":6}
+);
+
+/* ================= 工具 ================= */
+function toast(msg){
+  const t = $('toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(t._tm); t._tm = setTimeout(()=>t.classList.remove('show'), 1800);
+}
+function esc(s){ return String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+function pick(arr){ return arr[Math.floor(Math.random()*arr.length)]; }
+function replaceR(text, r){ return String(text).replace(/\{R\}/g, r); }
+
+/* ============ 针脚性质分类（依据《针脚常量变量分类与出题映射》） ============
+   常量：30常电 / 搭铁 / 5V基准 / 15电 / 87a（条件常量）
+   变量：开关量输入输出 / 脉冲PWM / 模拟量 / 总线
+   出题原则：变量×变量、常量×变量、变量单脚；常量×常量不出题             */
+const PIN_CLASS = {
+  /* J623 T91 */
+  'T91/1':'常量','T91/2':'常量','T91/32':'常量','T91/50':'常量','T91/5':'常量','T91/6':'常量','T91/86':'常量',
+  'T91/37':'变量','T91/60':'变量','T91/68':'变量','T91/67':'变量','T91/87':'变量','T91/88':'变量','T91/7':'变量','T91/8':'变量','T91/9':'变量','T91/79':'变量','T91/80':'变量',
+  /* J623 T105 */
+  'T105/76':'变量','T105/79':'变量','T105/55':'变量','T105/34':'变量','T105/28':'变量','T105/23':'变量','T105/64':'变量','T105/35':'常量','T105/53':'变量',
+  /* 高功率表补充：29=G163 接地、38=G163 5V、77=G28 接地、70=G28 信号、30=G40 信号 */
+  'T105/29':'常量','T105/38':'常量','T105/77':'常量','T105/70':'变量','T105/30':'变量','T105/1':'变量','T105/2':'变量',
+  /* 车身辅助针脚（灯组/门模块/后视镜/天线插头） */
+  'T46b/2':'变量','T46b/20':'变量','T46b/3':'变量','T8au/8':'变量','T8be/7':'变量','T2gc/1':'变量','T2gc/2':'变量',
+  'T32/28':'变量','T32/30':'变量','T16s/5':'变量','T20a/5':'变量','T20a/13':'变量','T20a/15':'变量','T4dg/1':'变量','T4dg/2':'变量',
+  /* J519 */
+  'T73a/13':'变量','T73a/14':'常量','T73a/44':'常量','T73a/47':'常量','T73a/54':'变量','T73a/60':'变量','T73a/64':'变量','T73a/58':'变量','T73a/16':'变量','T73a/17':'变量',
+  'T73c/58':'变量','T73c/14':'变量','T73c/28':'变量','T73c/5':'变量','T73c/6':'变量','T73c/42':'变量',
+  /* J965 T40（依据《J965的接线端子》） */
+  'T40/2':'常量','T40/30':'常量','T40/17':'常量','T40/26':'变量','T40/27':'变量','T40/35':'变量','T40/15':'变量','T40/40':'变量','T40/5':'变量','T40/6':'变量','T40/7':'变量','T40/8':'变量','T40/11':'变量','T40/12':'变量','T40/19':'变量','T40/22':'变量','T40/24':'变量','T40/21':'变量','T40/32':'变量','T40/4':'变量','T40/25':'变量','T40/28':'变量','T40/29':'变量','T40/3':'变量','T40/13':'变量','T40/33':'变量','T40/34':'变量','T40/31':'变量','T40/36':'变量','T40/37':'变量','T40/38':'变量','T40/39':'变量','T40/16':'变量','T40/23':'变量',
+  /* J533 网关 T20 / T20e（依据《J965的接线端子》J533 针脚表） */
+  'T20/1':'常量','T20/11':'常量','T20/12':'常量','T20/14':'常量','T20/3':'变量','T20/13':'变量','T20/5':'变量','T20/6':'变量','T20/7':'变量','T20/8':'变量','T20/9':'变量','T20/10':'变量','T20/15':'变量','T20/16':'变量','T20/17':'变量','T20/18':'变量','T20/19':'变量','T20/20':'变量',
+  'T20e/1':'常量','T20e/11':'常量','T20e/12':'常量','T20e/14':'常量','T20e/3':'变量','T20e/13':'变量','T20e/5':'变量','T20e/6':'变量','T20e/7':'变量','T20e/8':'变量','T20e/9':'变量','T20e/10':'变量','T20e/15':'变量','T20e/16':'变量','T20e/17':'变量','T20e/18':'变量','T20e/19':'变量','T20e/20':'变量'
+};
+const CONST_PINS = { 'T91/86':1,'T91/1':1,'T91/2':1,'T91/32':1,'T91/50':1,'T91/5':1,'T91/6':1,
+  'T73a/14':1,'T73a/44':1,'T73a/47':1,'T40/2':1,'T40/30':1,'T40/17':1,
+  'T20/1':1,'T20/11':1,'T20/12':1,'T20/14':1,'T20e/1':1,'T20e/11':1,'T20e/12':1,'T20e/14':1 };
+function classOfPin(p){ if(!p) return '未知'; if(CONST_PINS[p]) return '常量'; return PIN_CLASS[p] || '变量'; }
+
+/* 判定一道题属于哪种出题组合（出题矩阵） */
+function comboOf(f){
+  const txt = String(f.title||'') + ' ' + String(f.setup||'');
+  const pins = Array.from(new Set(txt.match(/T\d+[a-zA-Z]*\/\d+/g) || []));
+  const t = f.type || '断路';
+  // 对地/对电源：单脚短路类，按针脚性质归到“常量单脚”或“变量对地”
+  const isGround = (t === '对地' || t === '电源' || t === '对源') ||
+                   /对(搭铁|地|\+?正极|\d+V?)\s*短?接|对搭铁|对地短/.test(txt);
+  if(isGround) return classOfPin(pins[0]) === '常量' ? '常量单脚' : '变量单脚';
+  // 两脚互接：互短/互接/跨接/交叉/互换
+  const isCouple = /互短|互接|跨接|交叉|互换|用短接线连接|跨接线/.test(txt) && pins.length >= 2;
+  if(isCouple){
+    const cs = pins.map(classOfPin);
+    const hasConst = cs.includes('常量'), hasVar = cs.includes('变量');
+    if(hasConst && hasVar) return '常量×变量';
+    if(hasConst && !hasVar) return '常量×常量';
+    return '变量×变量';
+  }
+  if(t === '保险' || t === '器件') return '元器件/保险';
+  // 标题里没有具体端子号的线路题（如“油泵 SB10 虚接”），按供电/线束单脚故障归类
+  if(!pins.length) return '常量单脚';
+  return classOfPin(pins[0]) === '常量' ? '常量单脚' : '变量单脚';
+}
+const COMBO_HINT = {
+  '常量×变量':'用常电/15电/搭铁把变量拉死',
+  '变量×变量':'两路信号互接，动作互相串',
+  '变量单脚':'变量针脚单点故障：对地/对电源、断路、虚接',
+  '常量单脚':'供电、搭铁、基准电压断路或虚接',
+  '元器件/保险':'继电器、传感器、保险本身损坏',
+  '常量×常量':'等电位，无诊断价值，不出题'
+};
+
+/* ============ 首测点 + 判据（每题给"先测哪里、标准值多少"） ============ */
+function probeOf(f){
+  const t = f.type || '断路';
+  const title = String(f.title||''), txt = title + ' ' + String(f.setup||'');
+  const pins = Array.from(new Set(txt.match(/T\d+[a-zA-Z]*\/\d+/g) || []));
+  const a = pins[0] || '', b = pins[1] || '';
+  const R = f.r || (f.rList && f.rList.length ? f.rList[0] : 500);
+  const fuse = (title.match(/(SA\d+|SB\d+|SC\d+)/) || [])[1] || '';
+  const can = /CAN/i.test(title);
+  const ant = /天线/.test(title);
+  const gnd = /搭铁|接地|G300/.test(title);
+  const pwr = /30|15#?[12]?|正电|供电|电源|基准|常电/.test(title);
+
+  if(t === '保险') return {
+    first: '带电测' + (fuse || '该保险') + '两端电压，再断电测两端通断',
+    std: '两端压差 >0.3V 或通断 ∞ 即保险开路；下游悬空时两端可能都显示 12V，别误判为正常'
+  };
+  if(t === '器件') return {
+    first: '测器件线圈电阻与触点通断（或用同型号替换验证）',
+    std: '线圈一般几十 Ω、触点应导通；线圈 ∞ 或触点不导通即器件损坏'
+  };
+  if(t === '虚接') return {
+    first: '带载测 ' + (a || '故障段') + ' 压降（空载电压正常不算通过）',
+    std: '带载压降 >0.5V 即虚接；串接 ' + R + 'Ω 时该段电阻应≈' + R + 'Ω'
+  };
+  if(t === '对地') return {
+    first: '断开两端插头，测 ' + (a || '该线') + ' 对搭铁电阻',
+    std: '信号线标准 >1kΩ、搭铁线≈0Ω；信号线实测≈0Ω 即对地短路'
+  };
+  if(t === '电源') return {
+    first: '断开模块，测 ' + (a || '该线') + ' 电压',
+    std: '信号线标准 0V；实测≈12V 即对电源短路'
+  };
+  if(t === '短路') return {
+    first: '断电测 ' + (a || '两脚') + (b ? '—' + b : '') + ' 之间电阻',
+    std: '标准应为几十 Ω～∞；实测≈0Ω 即互短' + (can ? '；CAN 两线电压同为 2.5V' : '') + ' 可佐证'
+  };
+  // 断路：按端子性质细分
+  if(can) return {
+    first: '测 ' + (a || '该线') + ' 对搭铁电压（CAN-H / CAN-L 静态各约 2.5V），再看数据流',
+    std: '单线断：该线无 2.5V、模块报 U 码但网络仍可容错；双线断：整段网络瘫痪'
+  };
+  if(gnd) return {
+    first: '测 ' + (a || '搭铁点') + ' 对车身搭铁的电阻与带载压降',
+    std: '标准≈0Ω、压降 <0.1V；实测 ∞ 即搭铁断路，>0.5V 即搭铁虚接'
+  };
+  if(ant) return {
+    first: '拔下天线插头，测 ' + (a || '该脚') + (b ? '—' + b : ' 与配对脚') + ' 的电阻',
+    std: '天线回路一般几 Ω～几十 Ω；∞ 即天线断路，≈0Ω 即互短'
+  };
+  if(pwr) return {
+    first: '测 ' + (a || '该脚') + ' 对搭铁电压，再查上游保险两端',
+    std: '标准≈12V（30 电常电、15 电开钥匙有电）；0V 且保险两端有电 → 该段断路'
+  };
+  return {
+    first: '按按钮/拉手瞬间测 ' + (a || '该脚') + ' 电压跳变',
+    std: '应有 0↔12V（或 0↔5V）跳变；无跳变即该信号断路'
+  };
+}
+
+/* 出题与电路依据（迈腾B8L） */
+const BASIS = {
+  'J965无钥匙': '《J965的接线端子》T40 针脚表 + 迈腾B8L电路图·08 进入及起动许可（P118–127）',
+  '车身电气': '《J965的接线端子》J533 T20 针脚表 + 迈腾B8L电路图·01 基本装备（P1–22）、02 舒适便捷系统（P23–55）、04 保险丝配置（P56–90）+ J519、J386/J387 针脚表',
+  '发动机': '迈腾B8L电路图·64 2.0TSI 发动机（P214–235）、28 数据总线联网（P150–168）+ J623 T91/T105 针脚表',
+  '新能源': '纯电车型资料（2023国赛A模块）；B8L图册不含高压系统'
+};
+function basisOf(f){ return f.ref || BASIS[f.module] || ''; }
+
+/* 参考工单：按标准答案生成 6 项，供答案页/套卷答案对照 */
+function pinsOf(f){
+  const t = (f.title || '') + ' ' + (f.setup || '');
+  const m = Array.from(new Set(t.match(/T\d+[a-zA-Z]*\/\d+/g) || []));
+  return m.length ? {a: m[0], b: m[1] || null} : {a: '相关端子', b: null};
+}
+function refSheet(f){
+  const p = pinsOf(f), t = f.type || '断路';
+  const rv = (String(f.title||'').match(/(\d+)\s*Ω/) || [])[1] || f.r || (f.rList && f.rList.length ? f.rList[0] : '');
+  const causes = {
+    '断路': '① 线路/插头端子断路或退针；② 保险、继电器触点断开；③ 控制单元供电或信号丢失',
+    '虚接': '① 端子/插头接触电阻过大；② 线束压接或保险座氧化；③ 搭铁点接触不良',
+    '短路': '① 线间/端子间短接；② 绝缘破损搭铁或搭电源；③ 控制单元进入保护',
+    '对地': '① 线路对搭铁短路；② 用电器内部搭铁；③ 线束磨破',
+    '对源': '① 线路对正极短路；② 用电器内部短路；③ 线束与电源线磨破',
+    '电源': '① 线路对正极短路；② 用电器内部短路；③ 线束与电源线磨破',
+    '器件': '① 继电器线圈/触点损坏；② 传感器/执行器内部故障；③ 保险熔断',
+    '保险': '① 保险熔断；② 下游线路对地短路；③ 用电器过载'
+  };
+  const data = {
+    '断路': '① 测 ' + (p.b ? p.a + '—' + p.b : p.a) + ' 电阻：∞（标准 <1Ω）；② 测 ' + p.a + ' 对搭铁电压：0V；③ 跨接验证功能恢复',
+    '虚接': '① 空载电压约12V；② 带载（21W试灯/加载电阻）压降 >0.5V；③ 接触电阻 ' + (rv || '') + 'Ω（标准 <0.5Ω）',
+    '短路': '① 两端子间电阻 ≈0Ω（标准 >100Ω）；② 两线电压相同；③ 分段断开后短路消失',
+    '对地': '① 对搭铁电阻 ≈0Ω；② 该线电压被拉低至 0V；③ 分段断开定位',
+    '对源': '① 对正极电压 ≈12V；② 断电测对正极电阻 ≈0Ω；③ 分段断开',
+    '电源': '① 对正极电压 ≈12V；② 断电测对正极电阻 ≈0Ω；③ 分段断开',
+    '器件': '① 线圈电阻/触点通断；② 通电试动作；③ 同型号替换验证',
+    '保险': '① 测保险两端通断：∞；② 测保险下游对搭铁电阻：≈0Ω；③ 换保险后复测'
+  };
+  return {
+    sym: (f.symptoms || []).join('；'),
+    cause: causes[t] || causes['断路'],
+    chart: '迈腾B8L电路图：' + basisOf(f) + '（端子 ' + (p.b ? p.a + '—' + p.b : p.a) + '）',
+    data: data[t] || data['断路'],
+    point: f.title + '（' + (f.type || '') + '）',
+    mech: f.answer + (f.tip ? '；排查提示：' + f.tip : '')
+  };
+}
+function moduleOf(f){
+  const t = String(f.title||'') + ' ' + String(f.setup||'');
+  const m = t.match(/J\d{3}/);
+  if(m) return m[0];
+  if(/T40\//.test(t)) return 'J965';
+  if(/T20e\//.test(t)) return 'J533';
+  if(/T91\/|T105\//.test(t)) return 'J623';
+  if(/T73a\/|T73c\//.test(t)) return 'J519';
+  return String(f.title||'').includes('CAN') ? 'CAN 线束' : '相关模块';
+}
+function circuitSVG(f, mode){
+  const p = pinsOf(f), t = f.type || '断路';
+  if(mode === 'stu'){
+    const mod = moduleOf(f);
+    const isBus = mod.indexOf('线束') >= 0;
+    const rl = p.b ? ('端子 ' + p.b) : '用电器/线束';
+    const dot = function(x, n){
+      return '<circle cx="'+x+'" cy="86" r="7" fill="#fff" stroke="#2f5f98" stroke-width="2"/>' +
+             '<text x="'+x+'" y="90" text-anchor="middle" font-size="9" fill="#2f5f98">'+n+'</text>' +
+             '<text x="'+x+'" y="116" text-anchor="middle" font-size="10" fill="#6b8199">测点'+n+'</text>';
+    };
+    return '<svg viewBox="0 0 560 180" xmlns="http://www.w3.org/2000/svg" role="img">' +
+      '<text x="10" y="20" font-size="13" fill="#0b3e6b">控制电路原理图（测点图）</text>' +
+      '<text x="550" y="20" text-anchor="end" font-size="11" fill="#8a6d3b">在图上标注实测值 · 端子号以电路图为准</text>' +
+      '<rect x="8" y="55" width="132" height="62" rx="8" fill="#eef4ff" stroke="#2f5f98" stroke-width="1.5"/>' +
+      '<text x="74" y="80" text-anchor="middle" font-size="13" fill="#123c66">' + (isBus ? '线束节点' : '控制单元') + '</text>' +
+      '<text x="74" y="101" text-anchor="middle" font-size="13" font-weight="700" fill="#123c66">' + esc(mod) + '</text>' +
+      '<text x="150" y="78" font-size="12" fill="#2f5f98">' + esc(p.a) + '</text>' +
+      '<line x1="140" y1="86" x2="420" y2="86" stroke="#2f5f98" stroke-width="2"/>' +
+      dot(210, '1') + dot(280, '2') + dot(350, '3') +
+      '<rect x="420" y="55" width="132" height="62" rx="8" fill="#fff8e6" stroke="#b98900" stroke-width="1.5"/>' +
+      '<text x="486" y="92" text-anchor="middle" font-size="12" fill="#6b4e00">' + esc(rl) + '</text>' +
+      '<text x="10" y="160" font-size="10" fill="#8aa0b6">测点①②③：分别记录电压（V）/ 电阻（Ω）实测值与标准值；虚线框内可补画保险、继电器、搭铁点。</text>' +
+      '</svg>';
+  }
+  const mod = moduleOf(f);
+  const isBus = mod.indexOf('线束') >= 0;
+  const isG = (t === '对地');
+  const isP = (t === '对源' || t === '电源');
+  const isS = (t === '短路');
+  // 阻值优先取题目自带的（如“虚接100Ω”），没有再用随机阻值，避免图示与设置方法不一致
+  const _rt = (String(f.title||'').match(/(\d+)\s*Ω/) || [])[1];
+  const R = _rt || f.r || (f.rList && f.rList.length ? f.rList[0] : '');
+  let marker = '', tail = '';
+  if (t === '断路') {
+    marker = '<line x1="238" y1="86" x2="256" y2="86" stroke="#c0392b" stroke-width="3"/>' +
+      '<line x1="284" y1="86" x2="302" y2="86" stroke="#c0392b" stroke-width="3"/>' +
+      '<text x="270" y="70" text-anchor="middle" font-size="12" fill="#c0392b">断路</text>';
+  } else if (t === '虚接') {
+    marker = '<polyline points="238,86 246,76 254,96 262,76 270,96 278,76 286,96 294,86 302,86" fill="none" stroke="#c0392b" stroke-width="3"/>' +
+      '<text x="270" y="70" text-anchor="middle" font-size="12" fill="#c0392b">虚接 ' + (R || '') + 'Ω</text>';
+  } else if (isS) {
+    marker = '<line x1="140" y1="106" x2="420" y2="106" stroke="#2f5f98" stroke-width="2"/>' +
+      '<line x1="270" y1="86" x2="270" y2="106" stroke="#c0392b" stroke-width="3"/>' +
+      '<text x="270" y="66" text-anchor="middle" font-size="12" fill="#c0392b">端子互短</text>';
+  } else if (isG) {
+    marker = '<line x1="302" y1="86" x2="302" y2="126" stroke="#c0392b" stroke-width="3"/>' +
+      '<line x1="280" y1="126" x2="324" y2="126" stroke="#c0392b" stroke-width="3"/>' +
+      '<line x1="288" y1="133" x2="316" y2="133" stroke="#c0392b" stroke-width="3"/>' +
+      '<line x1="296" y1="140" x2="308" y2="140" stroke="#c0392b" stroke-width="3"/>' +
+      '<text x="270" y="66" text-anchor="middle" font-size="12" fill="#c0392b">对搭铁短路</text>';
+  } else if (isP) {
+    marker = '<line x1="302" y1="86" x2="302" y2="40" stroke="#c0392b" stroke-width="3"/>' +
+      '<line x1="282" y1="40" x2="322" y2="40" stroke="#c0392b" stroke-width="3"/>' +
+      '<line x1="290" y1="32" x2="314" y2="32" stroke="#c0392b" stroke-width="3"/>' +
+      '<text x="302" y="22" text-anchor="middle" font-size="12" fill="#c0392b">对正极短路</text>';
+  } else {
+    marker = '<rect x="246" y="72" width="48" height="28" rx="4" fill="#fff" stroke="#c0392b" stroke-width="2"/>' +
+      '<text x="270" y="91" text-anchor="middle" font-size="11" fill="#c0392b">' + esc(t) + '</text>';
+  }
+  if (isG || isP) {
+    tail = '';
+  } else {
+    const rl = p.b ? ('端子 ' + p.b) : (isS ? '端子 ' + p.a : '用电器/线束');
+    tail = '<line x1="302" y1="86" x2="420" y2="86" stroke="#2f5f98" stroke-width="2"/>' +
+      '<rect x="420" y="55" width="132" height="62" rx="8" fill="#fff8e6" stroke="#b98900" stroke-width="1.5"/>' +
+      '<text x="486" y="92" text-anchor="middle" font-size="12" fill="#6b4e00">' + esc(rl) + '</text>';
+  }
+  return '<svg viewBox="0 0 560 180" xmlns="http://www.w3.org/2000/svg" role="img">' +
+    '<text x="10" y="20" font-size="13" fill="#0b3e6b">控制电路原理图（示意）</text>' +
+    '<text x="550" y="20" text-anchor="end" font-size="11" fill="#8a6d3b">故障点标红 · 端子号以电路图为准</text>' +
+    '<rect x="8" y="55" width="132" height="62" rx="8" fill="#eef4ff" stroke="#2f5f98" stroke-width="1.5"/>' +
+    '<text x="74" y="80" text-anchor="middle" font-size="13" fill="#123c66">' + (isBus ? '线束节点' : '控制单元') + '</text>' +
+    '<text x="74" y="101" text-anchor="middle" font-size="13" font-weight="700" fill="#123c66">' + esc(mod) + '</text>' +
+    '<text x="150" y="78" font-size="12" fill="#c0392b">' + esc(p.a) + '</text>' +
+    '<line x1="140" y1="86" x2="' + ((isG || isP) ? 302 : 238) + '" y2="86" stroke="#2f5f98" stroke-width="2"/>' +
+    marker +
+    tail +
+    '</svg>';
+}
+function refSheetHTML(f){
+  const s = refSheet(f);
+  return '<div class="refsheet"><div class="rh">参考工单（标准答案填写，供对照讲评）</div><table>' +
+    SHEET_FIELDS.map(function(x){ return '<tr><td class="k">' + x[1] + '</td><td class="p">' + x[2] + '分</td><td>' + esc(s[x[0]] || '') + '</td></tr>'; }).join('') +
+    '</table><div class="circuit">' + circuitSVG(f) + '</div></div>';
+}
+
+/* ================= 筛选与生成 ================= */
+function getFilters(){
+  const ms = [...document.querySelectorAll('.mcheck')].filter(c=>c.checked).map(c=>c.value);
+  const ts = [...document.querySelectorAll('.tcheck')].filter(c=>c.checked).map(c=>c.value);
+  const cs = [...document.querySelectorAll('.ccheck')].filter(c=>c.checked).map(c=>c.value);
+  const ks = [...document.querySelectorAll('.kcheck')].filter(c=>c.checked).map(c=>c.value);
+  const cAll = document.querySelectorAll('.ccheck').length;
+  const kAll = document.querySelectorAll('.kcheck').length;
+  return {ms, ts, cs, ks, cAll, kAll};
+}
+function connsOf(f){
+  const t = String(f.title||'') + ' ' + String(f.setup||'');
+  const out = [];
+  if(/T91\//.test(t)) out.push('T91');
+  if(/T105\//.test(t)) out.push('T105');
+  if(/T73a\//.test(t)) out.push('T73a');
+  if(/T73c\//.test(t)) out.push('T73c');
+  if(/T46b\//.test(t)) out.push('T46b');
+  if(/T40\//.test(t)) out.push('T40');
+  if(/T20e?\//.test(t)) out.push('T20e');
+  if(!out.length){
+    if(f.module === '车身电气') out.push('T73a');
+    else if(f.module === 'J965无钥匙') out.push('T40');
+    else if(f.module === '发动机') out.push('T91');
+  }
+  return out;
+}
+
+/* 新增：推演题（现象按B8L针脚表与电路逻辑推演，实车核对端子） */
+BANK.push(
+{
+  "id": "n101",
+  "module": "车身电气",
+  "type": "电源",
+  "title": "J519 制动信号 T73c/58 对正极短路",
+  "setup": "将 T73c/58（来自刹车灯开关F的制动信号）对 12V 短接",
+  "restore": "拆除 12V 短接线",
+  "symptoms": [
+    "制动灯常亮（不踩也亮），后车易误判",
+    "不踩制动也能从 P 挡移出（挂挡冲击）；EPC 灯点亮",
+    "定速巡航/自动启停不可用",
+    "诊断仪报“制动信号对正极短路/不可信”"
+  ],
+  "answer": "J519 持续收到“踩制动”信号：制动灯常亮、P挡互锁被绕过、巡航失效",
+  "tip": "先测 T73c/58 踩/不踩时 0↔12V 跳变；拔下制动开关插头看常亮是否消失"
+},
+{
+  "id": "n102",
+  "module": "车身电气",
+  "type": "虚接",
+  "title": "J519 制动信号 T73c/58 虚接 500Ω",
+  "setup": "退出 T73c/58 端子后串接 500Ω 电阻",
+  "restore": "恢复 T73c/58 端子",
+  "symptoms": [
+    "偶发制动灯不亮，或偶发常亮",
+    "偶发无法从 P 挡移出，重新踩刹车偶发恢复",
+    "EPC 偶亮，报“制动信号不可信”",
+    "数据流制动踏板状态在“踩/未踩”间跳变"
+  ],
+  "answer": "信号回路串入 500Ω，J519 判据落在边缘，偶发误判",
+  "tip": "空载电压可能正常，带载测压降并看数据流跳变"
+},
+{
+  "id": "n103",
+  "module": "车身电气",
+  "type": "断路",
+  "title": "J519 制动信号 T73c/58 断路",
+  "setup": "退出 T73c/58 端子并悬空",
+  "restore": "恢复 T73c/58 端子",
+  "symptoms": [
+    "踩制动踏板，两侧制动灯均不亮",
+    "自动挡无法从 P 挡移出（不踩制动不能挂挡）",
+    "定速巡航/ACC 不可用，EPC 灯可能点亮",
+    "诊断仪报“制动灯开关信号不可信/断路”"
+  ],
+  "answer": "制动灯开关信号未送达 J519，制动灯不亮且挂挡/巡航互锁",
+  "tip": "先测 T73c/58 踩/不踩时的电压变化（应有 0↔12V 跳变），再查开关与保险"
+},
+{
+  "id": "n104",
+  "module": "发动机",
+  "type": "断路",
+  "title": "J623 制动灯开关 T91/37 断路",
+  "setup": "退出 T91/37 端子并悬空",
+  "restore": "恢复 T91/37 端子",
+  "symptoms": [
+    "制动灯正常点亮（J519 侧信号独立，不受影响）",
+    "起动一般正常（整车互锁以实车配置为准），制动灯正常",
+    "EPC 可能点亮，报“制动信号不可信”",
+    "定速巡航/自动启停可能不可用；J623 数据流制动踏板状态始终“未踩”"
+  ],
+  "answer": "J623 收不到制动开关信号，影响扭矩/巡航逻辑；制动灯由 J519 另一路信号点亮",
+  "tip": "这题专治“灯亮=开关正常”的误判：灯路与 J623 信号路是两路，能启动不代表信号没断"
+},
+{
+  "id": "n105",
+  "module": "车身电气",
+  "type": "断路",
+  "title": "J519 倒车灯输出 T73a/64 断路",
+  "setup": "退出 T73a/64 端子并悬空",
+  "restore": "恢复 T73a/64 端子",
+  "symptoms": [
+    "挂 R 挡，左右两侧倒车灯都不亮",
+    "倒车影像/倒车雷达正常（倒车信号走 CAN）",
+    "仪表无故障灯，诊断仪可能无故障码",
+    "T73a/64 处测不到倒车灯 12V"
+  ],
+  "answer": "倒车灯输出断路；该脚同时供左右倒车灯，故两侧都不亮",
+  "tip": "左右同时不亮先查 J519 输出 T73a/64，不要分别换两个灯泡"
+},
+{
+  "id": "n106",
+  "module": "车身电气",
+  "type": "断路",
+  "title": "J519 左后转向灯 T73a/60 断路",
+  "setup": "退出 T73a/60 端子并悬空",
+  "restore": "恢复 T73a/60 端子",
+  "symptoms": [
+    "打左转向，左后转向灯不亮，前/侧转向正常",
+    "仪表左转向指示箭头快闪（灯泡故障提示）",
+    "开双闪时左后不亮，其余三角正常",
+    "诊断仪报左后转向灯断路/对地"
+  ],
+  "answer": "左后转向输出断路，J519 检测到负载缺失，仪表快闪提示",
+  "tip": "快闪=灯泡监测报警；先换灯泡排除，再测 T73a/60 输出"
+},
+{
+  "id": "n107",
+  "module": "发动机",
+  "type": "对地",
+  "title": "N70 点火线圈控制 T105/76 对地短路",
+  "setup": "将 T105/76（1 缸点火控制）对搭铁短接",
+  "restore": "拆除搭铁短接线",
+  "symptoms": [
+    "怠速抖动、加速无力，报 1 缸失火 P0301",
+    "1 缸点火线圈明显发热，持续可能烧点火保险 SB16",
+    "若保险烧断：发动机熄火/无法起动，多缸失火",
+    "T105/76 对地电阻≈0Ω，初级线圈常通"
+  ],
+  "answer": "点火控制线被搭铁，初级线圈常通过流，线圈过热并可能烧点火保险",
+  "tip": "先测控制线对地电阻再换线圈；保险烧断时别只换保险不查短路"
+}
+);
+/* 新增：信号互接题（不同功能信号交叉短接，实车核对端子） */
+BANK.push(
+{
+  "id": "n109",
+  "module": "发动机",
+  "type": "短路",
+  "title": "互接：T91/37 制动灯开关 与 T91/68 起动请求",
+  "setup": "用短接线跨接 T91/37 与 T91/68（两路信号互接）",
+  "restore": "拆除跨接线",
+  "symptoms": [
+    "P/N 挡踩下制动踏板，起动机直接转动（不按启动按钮），松踏板停",
+    "按启动按钮时，J623 数据流“制动踏板”变为已踩",
+    "报“起动请求信号不可信/制动信号不可信”，EPC 可能点亮",
+    "制动灯正常（J519 走 T73c/58 另一路）"
+  ],
+  "answer": "两路信号互接：踩制动等于给起动请求，按按钮等于给制动信号",
+  "tip": "先测两脚电压随动作的变化；两路本应独立，互接后“踩刹车就点火”"
+},
+{
+  "id": "n110",
+  "module": "发动机",
+  "type": "短路",
+  "title": "互接：T91/68 起动请求 与 T91/50 15号电",
+  "setup": "用短接线跨接 T91/68 与 T91/50（15电信号）",
+  "restore": "拆除跨接线",
+  "symptoms": [
+    "打开 15 电，起动请求即为高电平，起动机持续转动/常啮合",
+    "不按启动按钮也起动，按按钮无变化",
+    "起动机/线路发热，长时间可能损坏起动机",
+    "报“起动请求信号对正极短路”，EPC 点亮"
+  ],
+  "answer": "起动请求被 15 电拉高，J623 持续执行起动",
+  "tip": "这类题先断跨接线再上电；测 T91/68 在未按按钮时是否为 12V"
+},
+{
+  "id": "n111",
+  "module": "发动机",
+  "type": "短路",
+  "title": "互接：T91/37 与 T91/60 两路制动信号",
+  "setup": "用短接线跨接 T91/37（制动灯开关）与 T91/60（制动踏板开关）",
+  "restore": "拆除跨接线",
+  "symptoms": [
+    "制动灯正常，但报“制动信号不可信/信号冗余故障”",
+    "定速巡航、自动启停不可用",
+    "J623 两路制动信号同时为高，判据异常",
+    "急加速/换挡品质可能受影响（扭矩限制）"
+  ],
+  "answer": "两路制动信号被短接，冗余校验失效，ECM 判不可信",
+  "tip": "两路信号本应一先一后、可互相校验；短接后同时变化，重点看数据流两路是否同步"
+},
+{
+  "id": "n112",
+  "module": "发动机",
+  "type": "短路",
+  "title": "互接：T91/37 制动信号 与 T91/86 30号常电",
+  "setup": "用短接线跨接 T91/37 与 T91/86（30 常电）",
+  "restore": "拆除跨接线",
+  "symptoms": [
+    "打开点火开关，J623 即判“制动踏板已踩”",
+    "EPC 点亮，报“制动信号对正极短路”",
+    "定速巡航不可用，扭矩/换挡逻辑异常",
+    "制动灯正常（J519 侧独立），踩刹车无明显变化"
+  ],
+  "answer": "制动信号被 30 常电拉死，ECM 一直认为在踩刹车",
+  "tip": "与 T73c/58 对正极的区别：这题动的是 J623 侧信号，制动灯不受影响"
+},
+{
+  "id": "n113",
+  "module": "J965无钥匙",
+  "type": "短路",
+  "title": "互接：J965 T40/15 起动请求 与 T40/27 15#1",
+  "setup": "用短接线跨接 T40/15（起动请求）与 T40/27（15#1 请求）",
+  "restore": "拆除跨接线",
+  "symptoms": [
+    "一打开 15 电，J965 就向 J623 发出起动请求",
+    "P/N 挡时车辆自行起动，不按启动按钮",
+    "按启动按钮无额外变化，遥控/无钥匙进入正常",
+    "报“起动请求信号不可信”，可能伴随起动机常转"
+  ],
+  "answer": "15#1 请求把起动请求线拉高，J965 误发起动请求",
+  "tip": "先分清 T40/15 与 T40/27 的功能，再测两根线在不同工况下的电压"
+}
+);
+/* 新增：常量/变量互接题（低边控制、30常电、信号脚混合，实车核对端子） */
+BANK.push(
+{
+  "id": "n114",
+  "module": "发动机",
+  "type": "对地",
+  "title": "J906 起动继电器控制 T91/87 对地短路",
+  "setup": "将 T91/87（J906 线圈控制）对搭铁短接",
+  "restore": "拆除搭铁短接线",
+  "symptoms": [
+    "打开点火开关，起动继电器即吸合，起动机常转（P/N 挡）",
+    "不按启动按钮也转，按按钮无变化",
+    "起动机/线路发热，长时间损坏起动机",
+    "报“起动继电器对地短路”，EPC 点亮"
+  ],
+  "answer": "低边控制线被搭铁，J906 线圈常通，起动机被持续驱动",
+  "tip": "低边控制脚对地=继电器常吸合；先断搭铁再上电，避免起动机空转"
+},
+{
+  "id": "n115",
+  "module": "发动机",
+  "type": "对地",
+  "title": "J907 起动机继电器控制 T91/88 对地短路",
+  "setup": "将 T91/88（J907 线圈控制）对搭铁短接",
+  "restore": "拆除搭铁短接线",
+  "symptoms": [
+    "起动机常转/常啮合（P/N 挡），松按钮不停",
+    "起动机 50 反馈 T91/67 常为高",
+    "起动机齿圈异响、发热，可能烧起动机",
+    "报“起动机继电器对地短路”"
+  ],
+  "answer": "J907 控制线被搭铁，起动机继电器常吸合，50 反馈异常",
+  "tip": "J906/J907 是两个继电器，先分清哪个吸合，再看 50 反馈"
+},
+{
+  "id": "n116",
+  "module": "发动机",
+  "type": "短路",
+  "title": "互接：T91/87 与 T91/88 两个起动继电器控制",
+  "setup": "用短接线跨接 T91/87（J906 控制）与 T91/88（J907 控制）",
+  "restore": "拆除跨接线",
+  "symptoms": [
+    "起动时两个继电器被同时拉低、一起吸合",
+    "起动机异响/连续转动，起动后不易脱开",
+    "报“起动继电器故障/起动电路故障”",
+    "可能烧起动保险或起动机"
+  ],
+  "answer": "两路低边控制被并联，任一拉低另一个也低，双继电器联动",
+  "tip": "两个控制脚本应独立动作；互接后看两继电器是否同时吸合"
+},
+{
+  "id": "n117",
+  "module": "发动机",
+  "type": "短路",
+  "title": "互接：T91/68 起动请求 与 T91/87 起动继电器控制",
+  "setup": "用短接线跨接 T91/68（起动请求输入）与 T91/87（J906 控制）",
+  "restore": "拆除跨接线",
+  "symptoms": [
+    "按启动按钮，起动机“动一下就停”，反复",
+    "J623 拉低 87 时把 68 也拉低，起动请求瞬间丢失",
+    "报“起动请求不可信/起动继电器故障”",
+    "不按按钮时起动机不动"
+  ],
+  "answer": "输入脚被输出脚带低，请求刚建立就被撤销，起动中断",
+  "tip": "输入/输出互接会出现“刚起动就断”；用示波器看 68 与 87 同步跳变"
+},
+{
+  "id": "n118",
+  "module": "发动机",
+  "type": "短路",
+  "title": "互接：T91/37 制动信号 与 T91/88 起动机继电器控制",
+  "setup": "用短接线跨接 T91/37（制动灯开关信号）与 T91/88（J907 控制）",
+  "restore": "拆除跨接线",
+  "symptoms": [
+    "踩制动踏板时，12V 加在 J907 控制线上，起动机不转",
+    "按启动按钮时，88 被拉低把制动信号也拉低，报“制动信号不可信”",
+    "表现为“踩刹车打不着、按按钮制动报错”",
+    "制动灯正常（J519 另一路）"
+  ],
+  "answer": "制动信号与起动继电器控制互相拉扯，两个功能同时紊乱",
+  "tip": "这是典型的“动作互相串”：看踩刹车/按按钮两种工况下 37、88 的电压"
+},
+{
+  "id": "n119",
+  "module": "发动机",
+  "type": "短路",
+  "title": "互接：T91/86 30常电 与 T91/88 起动机继电器控制",
+  "setup": "用短接线跨接 T91/86（30 常电）与 T91/88（J907 控制）",
+  "restore": "拆除跨接线",
+  "symptoms": [
+    "控制线被 30 常电拉高，J907 永不吸合",
+    "按启动按钮起动机不转，无起动迹象",
+    "报“起动继电器对正极短路”",
+    "制动灯、灯光、防盗均正常"
+  ],
+  "answer": "低边控制脚被常电拉高，继电器无法吸合，起动机不工作",
+  "tip": "低边控制“对正极”=继电器不动作；与“对地”现象相反"
+},
+{
+  "id": "n120",
+  "module": "发动机",
+  "type": "短路",
+  "title": "互接：T91/7 主继电器控制 与 T91/87 起动继电器控制",
+  "setup": "用短接线跨接 T91/7（J271 线圈控制）与 T91/87（J906 控制）",
+  "restore": "拆除跨接线",
+  "symptoms": [
+    "打开点火开关，主继电器吸合时起动继电器也被拉低",
+    "起动机随 15 电接通而转动（P/N 挡），不按按钮",
+    "按启动按钮时主继电器控制被拉低，供电逻辑异常",
+    "报“主继电器/起动继电器故障”，可能无法熄火"
+  ],
+  "answer": "主继电器与起动继电器控制并联，上电即互相带动",
+  "tip": "主继电器控制是常拉低（上电吸合），与起动控制互接会“一上电就转”"
+}
+);
+/* ---------- 补充：按《J965的接线端子》针脚表补足“有针脚无题”的位置 ---------- */
+BANK.push(
+  /* J965 无钥匙进入：四个门把手天线/传感器、S 触点、J938 LIN、室内天线 */
+  F('n201','J965无钥匙','断路','副驾驶门把手天线 T40/21 断路',
+    '退出T40/21端子并悬空','恢复T40/21端子',
+    ['副驾门无钥匙进入失效，其余三门正常','遥控解锁、一键启动正常，仪表无提示','诊断仪报副驾门把手天线故障','T40/21 与 T40/32 之间电阻 ∞（标准为数百 mH 线圈）'],
+    '副驾门把手天线线圈断路，该门感应区失效，J965 收不到该门拉手请求',
+    '门把手是“天线（两线线圈）+ 传感器（单线信号）”两套，先量线圈再定件'),
+  F('n202','J965无钥匙','虚接','左后门把手天线 T40/4 虚接',
+    '退出T40/4端子，串接 {R}Ω 电阻后复原','拆除电阻，恢复T40/4端子',
+    ['左后门无钥匙进入偶发失效，需多次拉手','其余三门正常，遥控正常','数据流左后门天线信号偏弱','空载量通断正常，带载后不动作'],
+    'T40/4 串接 {R}Ω，天线感应信号减弱，J965 偶发判不到该门',
+    '四个门把手线圈阻值应接近，用电阻档横向比对最快'),
+  F('n203','J965无钥匙','短路','右后门把手天线 T40/28 与 T40/29 互短',
+    '用短接线连接T40/28与T40/29','拆除短接线',
+    ['右后门无钥匙进入完全失效','其余门正常，遥控正常','诊断仪报右后门天线短路','T40/28—T40/29 间电阻≈0Ω'],
+    '天线两根线被短接，线圈被旁路，感应场消失，该门彻底失效',
+    '天线两端互短与线圈内部短路现象一致，先拔插头分段量'),
+  F('n204','J965无钥匙','对地','左后门把手传感器 T40/13 对地短路',
+    '将T40/13对搭铁短接','拆除短接线',
+    ['左后门被持续判为“有进入请求”，门锁反复动作','可能反复解锁并触发防盗报警','其余门与遥控正常','诊断仪报左后门把手传感器对地'],
+    '传感器信号被常拉低，J965 认为该门一直有人拉手',
+    '“一直触发”是对地，“完全不触发”是断路，现象相反别弄混'),
+  F('n205','J965无钥匙','断路','右后门把手传感器 T40/3 断路',
+    '退出T40/3端子并悬空','恢复T40/3端子',
+    ['右后门拉手无钥匙进入无任何反应','其余门正常，遥控正常','诊断仪报右后门把手传感器信号不可信','拉手时 T40/3 无电压跳变'],
+    '传感器信号断，J965 收不到该门的进入请求',
+    '传感器是开关量，拉手瞬间看 0↔12V（或 0↔5V）跳变'),
+  F('n206','J965无钥匙','断路','S 触点信号 T40/40 断路',
+    '退出T40/40端子并悬空','恢复T40/40端子',
+    ['插钥匙/按按钮后 15 电不建立，仪表不点亮','遥控与无钥匙进入正常','诊断仪报 S 触点信号不可信','数据流 S 触点始终为“未插入”'],
+    'S 触点信号缺失，J519 得不到钥匙已插入的许可，不建立 15 电',
+    'S 触点、15#1、15#2 是三路独立请求，任一路缺失都可能不上电'),
+  F('n207','J965无钥匙','短路','S 触点信号 T40/40 对正极短路',
+    '将T40/40对正极短接','拆除短接线',
+    ['关钥匙后 15 电仍保持，仪表常亮','遥控锁车后部分功能不休眠，蓄电池亏电','数据流 S 触点常为“已插入”','诊断仪报 S 触点对正极短路'],
+    'S 触点被常拉高，系统误判钥匙一直插着，15 电无法断开',
+    '对正极表现为“关不掉电”，与断路的“上不了电”正好相反'),
+  F('n208','J965无钥匙','断路','行李箱天线 R137+ T40/23 断路',
+    '退出T40/23端子并悬空','恢复T40/23端子',
+    ['行李箱内钥匙识别失效：钥匙落在后备箱附近时识别不到','其余天线、遥控与门把手进入正常','数据流中行李箱天线 R137 信号异常','T40/23 与 T40/33 之间电阻 ∞（R137 线圈正常为几 Ω）'],
+    'R137 正极线断，行李箱内天线失效，该区域钥匙定位丢失',
+    'R137 两线为 T40/23（+）与 T40/33（-）；单线断与线圈断现象相同，先量线圈'),
+  F('n209','J965无钥匙','虚接','室内天线2 T40/39 虚接',
+    '退出T40/39端子，串接 {R}Ω 电阻后复原','拆除电阻，恢复T40/39端子',
+    ['车内钥匙识别范围变小，一键启动偶发“未识别到钥匙”','需把钥匙放到杯架/感应区才能起动','门把手进入与遥控正常','数据流室内天线2 信号偏弱'],
+    '室内天线2 回路串阻，钥匙定位精度下降，舱内识别偶发失败',
+    '室内天线1（36/38）与天线2（37/39）成对，两组线圈阻值要对比'),
+  /* J965 与 J519 之间：15 号继电器控制、86S 起动请求、唤醒线 */
+  F('n210','J965无钥匙','保险','J965 的 30 电保险 SC19（7.5A）熔断',
+    '拔出 J965 供电保险 SC19（7.5A），或断开其输出端子','装回 SC19 保险',
+    ['按启动按钮无反应，仪表不点亮','遥控、无钥匙进入全部失效，只能机械钥匙开门','诊断仪进不了 J965，多个模块报“无 J965 通讯”','SC19 两端不通，T40/30 无 12V'],
+    'SC19 熔断，J965 整体失电，进入与起动全失效',
+    '2019款电路图：T40/30 的 30 电经 SC19 7.5A；换保险前先量 T40/30 对地电阻'),
+  F('n222','J965无钥匙','保险','SC19（7.5A）虚接（J965 30 电）',
+    '拔出 SC19，串接 {R}Ω 电阻后复原','拆除电阻，装回 SC19',
+    ['偶发无法启动，按压按钮时好时坏','无钥匙进入偶发失效，遥控距离变短','带载测 T40/30 电压明显下降（空载正常）','诊断仪偶发无法进入 J965'],
+    'SC19 保险座/保险片接触不良，J965 供电不稳',
+    '与 T40/30 端子虚接现象相同，先量保险两端带载压降，再动线束'),
+  F('n223','J965无钥匙','断路','J965 搭铁 T40/17 断路',
+    '退出T40/17端子并悬空','恢复T40/17端子',
+    ['J965 完全不工作：遥控、无钥匙进入、一键启动全失效','诊断仪无法与 J965 通讯','T40/17 与车身搭铁不通（标准 <1Ω）','搭铁压降异常'],
+    'T40/17 搭铁断，J965 失去工作基准，整机不工作',
+    '2019款电路图：T40/17 直接在车身搭铁；先量 T40/17 对车身电阻'),
+  F('n211','J965无钥匙','断路','S 触点输入 J519 T73a/54 断路（T40/40 → T73a/54）',
+    '断开T40/40与T73a/54之间的导线（或在J519侧退针）','恢复导线',
+    ['插钥匙/按按钮后 15 电不建立，仪表不点亮','J965 侧 T40/40 有电压跳变，J519 侧 T73a/54 无信号','遥控与无钥匙进入正常','数据流 J519 无 S 触点输入'],
+    'S 触点信号在进入 J519 前断线，J519 不建立 15 电',
+    '2019款电路图：T40/40（S 触点）接 J519 T73a/54，与 15#1、15#2 是三路独立请求'),
+  F('n212','车身电气','虚接','J519 唤醒线 T73c/14 虚接',
+    '退出T73c/14端子，串接 {R}Ω 电阻后复原','拆除电阻，恢复T73c/14端子',
+    ['拉门把手偶发不唤醒，需多次拉手','唤醒后各项功能正常','停车较久后偶发全车无反应','空载测电压正常，带载压降明显'],
+    '唤醒线串阻，J519 偶发收不到唤醒脉冲，舒适系统不激活',
+    '唤醒是脉冲信号，要用示波器或带载测，静态万用表容易漏判'),
+  /* J623 T91 / T105：5V 基准、保险、模拟量 */
+  F('n213','发动机','对地','J623 的 5V 基准 T91/32 对地短路',
+    '将T91/32对搭铁短接','拆除短接线',
+    ['节气门、油门踏板、进气压力等多个传感器同时信号异常','EPC 灯亮，加速无力/限速','诊断仪多路报“传感器信号电压过低”','拔下相关插头后 5V 恢复'],
+    '5V 基准被拉低，挂在同一基准上的传感器全部失效',
+    '多个不相关传感器同时报“电压低”，先查 5V 基准，别逐个换件'),
+  F('n214','发动机','保险','SB3 断路（87 输出无供电）',
+    '拔下SB3保险（或退出其输出端子）','装回SB3保险',
+    ['起动机运转正常，但无法着车','点火、喷油无供电，EPC 灯亮','诊断仪报主继电器 87 输出供电故障','SB3 两端不通，87 输出无 12V'],
+    '87 输出供电断，点火线圈与喷油器失电，有转速无着火',
+    '起动机转≠点火有电，先量 87 输出带载电压再查 SB3 与 J271'),
+  F('n215','发动机','保险','SC49 断路（起动继电器线圈供电）',
+    '拔下SC49保险','装回SC49保险',
+    ['按启动按钮起动机不转，继电器盒无“嗒”声','15 电正常，仪表正常','J906、J907 两个起动继电器线圈均无 12V','诊断仪无故障码'],
+    '起动继电器线圈供电断，两个继电器都不吸合，起动机不转',
+    '双继电器共用一路线圈供电，一路断则两个都不动作，别先换继电器'),
+  F('n216','发动机','虚接','节气门信号 T105/34 虚接',
+    '退出T105/34端子，串接 {R}Ω 电阻后复原','拆除电阻，恢复T105/34端子',
+    ['偶发加速无力、抖动，EPC 灯偶亮','数据流节气门位置偶发跳变','空载电压正常，带载压降大','诊断仪报节气门信号不可信'],
+    '节气门信号回路串阻，信号在边缘漂移，ECU 偶发判为不可信',
+    '模拟量故障看数据流曲线，静态万用表量不出来'),
+  /* J533 网关：30 电保险、搭铁 */
+  F('n217','车身电气','保险','J533 的 30 电保险熔断（T20/1 上游）',
+    '拔下 J533 的 30 电保险（T20/1 供电支路）','装回保险',
+    ['诊断仪进不了网关，多个控制单元报 U 码','仪表多个故障灯，车辆可能无法上电','各 CAN 总线部分失联，与网关相关的功能全停','T20/1 无 12V，保险两端不通'],
+    '网关 30 电保险熔断，J533 整体失电，全车网络失去网关',
+    '换保险前先量 T20/1 对地电阻，排除后级短路，否则新保险立刻再熔'),
+  F('n218','车身电气','虚接','J533 的 30 电保险虚接',
+    '在 J533 的 T20/1 供电保险两端串接 {R}Ω 电阻','拆除电阻，恢复保险',
+    ['网关偶发掉线，U 码时有时无','颠簸或大电流时多个系统同时报障','诊断仪通讯偶发中断','保险两端带载压降偏大（>0.3V）'],
+    'T20/1 供电保险座接触不良，网关供电不稳，通讯偶发中断',
+    '保险虚接只能靠带载压降判断，空载电压看不出来'),
+  F('n219','车身电气','断路','J533 的接地 T20/12 断路',
+    '退出T20/12端子并悬空','恢复T20/12端子',
+    ['网关不工作或工作异常，多条总线失联','诊断仪偶发进不了网关','T20/12 与车身搭铁不通','搭铁压降异常'],
+    '网关第二路搭铁断，工作基准漂移，通讯不稳定',
+    'T20/11、T20/12 两路搭铁都要量，压降应小于 0.5V'),
+  /* J965 与 J519 之间：15#1、15#2 两路请求线（J965 T40/27→T73a/44、T40/35→T73a/47） */
+  F('n220','J965无钥匙','虚接','15#2 请求线路虚接（T40/35 → T73a/47）',
+    '在T40/35与T73a/47之间串接 {R}Ω 电阻','拆除电阻，恢复导线',
+    ['15 电偶发建立失败，仪表偶发不亮，需多次按按钮','遥控与无钥匙进入正常','诊断仪无故障码，数据流 15#2 请求偶发丢失','带载测 T73a/47 电压明显下降'],
+    '15#2 请求线串阻，J519 偶发收不到第二路 15 请求，15 电建立失败',
+    '15#1（27→44）与 15#2（35→47）是两路独立请求，先看数据流丢的是哪一路'),
+  F('n221','J965无钥匙','断路','15#1 请求线路断路（T40/27 → T73a/44）',
+    '断开T40/27与T73a/44之间的连接','恢复导线',
+    ['15 电只能部分建立：依赖 15#1 的功能不上电，15#2 支路正常','仪表部分功能不工作','诊断仪无故障码','T40/27 与 T73a/44 之间不通'],
+    '15#1 请求线断，J519 只收到 15#2 请求，15#1 支路负载缺电',
+    '两路 15 请求互为冗余，单路断常表现为“部分功能不上电”，别误判成整车不上电')
+);
+BANK.forEach(function(f){ if(/^n1/.test(f.id) && !f.ref) f.ref = '推演题·B8L电路逻辑推演（实车核对端子与保险）'; });
+/* n2xx 依据：J965 题指向 2019 款 J965 电路连接图，其余按模块兜底 */
+BANK.forEach(function(f){
+  if(!/^n2/.test(f.id) || f.ref) return;
+  if(f.module === 'J965无钥匙') f.ref = '2019款J965电路连接图（T40 针脚）+ 2019—2023 真题故障表';
+  else if(/T20e|J533/.test(String(f.title)+String(f.setup))) f.ref = 'J533 网关 T20 针脚表 + B8L 19 网关电路';
+  else if(/T73/.test(String(f.title)+String(f.setup))) f.ref = '2019款J965电路连接图（J519 T73a/T73c 端）+ B8L 02 舒适便捷';
+});
+/* 归一：模块按针脚/器件号落位，题库数据与导出文件都带上正确分类 */
+for(var _bi = 0; _bi < BANK.length; _bi++){ BANK[_bi] = normalizeItem(BANK[_bi]); }
+function pool(){
+  const f0 = getFilters();
+  const {ms, ts, cs, ks} = f0;
+  return allBank().filter(f => {
+    if(!ms.includes(f.module) || !ts.includes(f.type)) return false;
+    if(ks.length && ks.length < f0.kAll && !ks.includes(comboOf(f))) return false;
+    if(cs.length === f0.cAll) return true;
+    const cc = connsOf(f);
+    if(!cc.length) return false;
+    return cc.some(c => cs.includes(c));
+  });
+}
+function generate(){
+  const p = pool();
+  if(!p.length){ toast('当前筛选条件下没有题目，请放宽筛选'); return; }
+  // 同一筛选下不连续出同一题（题库换轮次时才允许重复）
+  let cand = p;
+  if(state.current && p.length > 1){
+    const rest = p.filter(function(x){ return x.id !== state.current.id; });
+    if(rest.length) cand = rest;
+  }
+  const f = JSON.parse(JSON.stringify(pick(cand)));
+  // 虚接题统一替换 {R}：有候选阻值就随机取，没有也给默认值，避免原样显示 {R}
+  if(f.rList && f.rList.length){
+    const r = pick(f.rList);
+    f.r = r;
+    ['setup','restore','answer','tip'].forEach(k=> f[k]=replaceR(f[k], r));
+    f.symptoms = f.symptoms.map(s=>replaceR(s, r));
+  } else {
+    const r = pick(R_LIST);
+    f.r = r;
+    ['setup','restore','answer','tip'].forEach(k=> f[k]=replaceR(f[k], r));
+    f.symptoms = f.symptoms.map(s=>replaceR(s, r));
+  }
+  state.current = f; state.no++; state.errors = 0; timer.total = 900;
+  $('paperPanel').style.display='none'; $('questionCard').style.display='block';
+  if(paperTimer && paperTimer.running){ clearInterval(paperTimer.id); paperTimer.id = null; paperTimer.running = false; }
+  $('emptyState').style.display='none';
+  $('qBox').style.display='block';
+  $('qNo').textContent = '#' + state.no;
+  $('qModule').textContent = f.module;
+  $('qModule').className = 'tag mod-' + ['J965无钥匙','车身电气','发动机','新能源'].indexOf(f.module);
+  $('qType').textContent = f.type + (String(f.title).includes('互短') ? '·端子互短' : '');
+  const cb = comboOf(f);
+  $('qCombo').textContent = cb;
+  $('qCombo').title = COMBO_HINT[cb] || '';
+  $('qSym').innerHTML = f.symptoms.map(s=>'<li>'+esc(s)+'</li>').join('');
+  $('qSheet').innerHTML = sheetHTML(f.id); bindSheets($('qSheet'));
+  $('jPoint').textContent = f.title;
+  const pr = probeOf(f);
+  $('jFirst').textContent = pr.first;
+  $('jStd').textContent = pr.std;
+  $('jSetup').textContent = f.setup;
+  $('jRestore').textContent = f.restore || '恢复原状';
+  $('jAnswer').textContent = f.answer;
+  $('jTip').textContent = f.tip || '—';
+  $('jBasis').textContent = basisOf(f);
+  $('jSheet').innerHTML = refSheetHTML(f);
+  $('jCombo').textContent = cb + '（' + (COMBO_HINT[cb] || '—') + '）· 依据《针脚常量变量分类与出题映射》';
+  $('judge').classList.remove('show');
+  $('btnAnswer').textContent = '显示答案';
+  renderErrors(); renderStats();
+  resetTimer(); startTimer();
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+/* ================= 计时 ================= */
+function fmt(sec){ const m = String(Math.floor(sec/60)).padStart(2,'0'); const s = String(sec%60).padStart(2,'0'); return m+':'+s; }
+function renderTimer(){
+  const el = $('timer'); el.textContent = fmt(timer.left); el.classList.toggle('warn', timer.left <= 60);
+  const bar = $('timerBar');
+  if(bar){
+    const total = timer.total || 900;
+    const pct = Math.max(0, Math.min(100, timer.left / total * 100));
+    bar.style.width = pct + '%';
+    bar.classList.toggle('warn', timer.left <= 60);
+  }
+}
+function startTimer(){ if(timer.running) return; if(timer.left<=0) timer.left=900; timer.running = true; timer.id = setInterval(()=>{ if(timer.left>0){ timer.left--; renderTimer(); if(timer.left===0){ stopTimer(); toast('时间到'); } } },1000); }
+function stopTimer(){ timer.running = false; clearInterval(timer.id); timer.id = null; }
+function resetTimer(){ stopTimer(); timer.left = timer.total || 900; renderTimer(); }
+
+/* 套卷计时：生成后待开始，点「开始考试」才走 */
+var paperTimer = { left:3600, total:3600, running:false, started:false, id:null };
+function fmtPaper(sec){ const m = String(Math.floor(sec/60)).padStart(2,'0'); const s = String(sec%60).padStart(2,'0'); return m+':'+s; }
+function renderPaperTimer(){
+  const el = $('paperTime');
+  if(el) el.textContent = fmtPaper(Math.max(0, paperTimer.left));
+}
+function togglePaperTimer(){
+  if(paperTimer.running){
+    clearInterval(paperTimer.id); paperTimer.id = null; paperTimer.running = false;
+    $('btnPaperStart').textContent = '继续考试';
+    $('paperStat').textContent = '已暂停 · 点「继续考试」恢复计时';
+    $('paperStat').classList.remove('on');
+    return;
+  }
+  if(paperTimer.left <= 0){ paperTimer.left = paperTimer.total; renderPaperTimer(); }
+  const first = !paperTimer.started;
+  paperTimer.running = true; paperTimer.started = true;
+  $('btnPaperStart').textContent = '暂停';
+  $('paperStat').textContent = '考试中 · 计时正在走，60:00 到点自动停止';
+  $('paperStat').classList.add('on');
+  paperTimer.id = setInterval(function(){
+    if(paperTimer.left > 0){
+      paperTimer.left--; renderPaperTimer();
+      if(paperTimer.left === 0){
+        clearInterval(paperTimer.id); paperTimer.id = null; paperTimer.running = false;
+        $('btnPaperStart').textContent = '重新计时';
+        $('paperStat').textContent = '时间到 · 请停止作业并交卷';
+        $('paperStat').classList.remove('on');
+        toast('60 分钟到');
+      }
+    }
+  }, 1000);
+  if(first) toast('考试开始：60 分钟计时已启动');
+}
+
+/* ================= 交互 ================= */
+function toggleAnswer(){
+  const j = $('judge');
+  j.classList.toggle('show');
+  $('btnAnswer').textContent = j.classList.contains('show') ? '隐藏答案' : '显示答案';
+}
+function errorOnce(){
+  if(!state.current){ return; }
+  if(state.errors >= 3){ toast('本题报错机会已用完'); return; }
+  state.errors++;
+  renderErrors();
+  toast('记一次报错，本题扣 3 分');
+}
+function renderErrors(){
+  const el = $('errDots');
+  const n = Math.max(0, 3 - state.errors);
+  el.textContent = '●'.repeat(n) + '○'.repeat(3-n);
+  el.classList.toggle('empty', n===0);
+  if($('moErrN')) $('moErrN').textContent = state.errors;
+}
+function grade(ok){
+  if(!state.current){ return; }
+  state.answered++;
+  if(ok) state.correct++;
+  state.history.unshift({time:new Date().toLocaleTimeString('zh-CN',{hour12:false}), title:state.current.title, module:state.current.module, ok});
+  if(state.history.length>20) state.history.pop();
+  renderStats(); renderHistory();
+  toast(ok ? '已记录：答对' : '已记录：答错');
+}
+function renderStats(){
+  const acc = state.answered ? Math.round(state.correct/state.answered*100) : 0;
+  $('stats').innerHTML =
+    '<div><span>已出题</span><b>'+state.no+'</b></div>'+
+    '<div><span>已评分</span><b>'+state.answered+'</b></div>'+
+    '<div><span>答对</span><b>'+state.correct+'</b></div>'+
+    '<div><span>正确率</span><b>'+acc+'%</b></div>';
+}
+function renderHistory(){
+  const el = $('history');
+  if(!state.history.length){ el.innerHTML = '<div class="empty" style="padding:10px 0">暂无记录</div>'; return; }
+  el.innerHTML = state.history.map(h =>
+    '<div class="item">'+esc(h.time)+' · '+esc(h.module)+'<br>'+esc(h.title)+' <span class="'+(h.ok?'ok':'bad')+'">'+(h.ok?'答对':'答错')+'</span></div>'
+  ).join('');
+}
+function renderBank(){
+  const total = allBank().length;
+  if($('hpTotal')) $('hpTotal').textContent = total;
+  if($('qsBank')) $('qsBank').textContent = '翻题库（' + total + ' 题）';
+  const byModule = {}, byCombo = {};
+  allBank().forEach(f => byModule[f.module] = (byModule[f.module]||0)+1);
+  allBank().forEach(f => { const c = comboOf(f); byCombo[c] = (byCombo[c]||0)+1; });
+  const mrows = Object.keys(byModule).map(m => '<div><span>'+esc(m)+'</span><b>'+byModule[m]+'</b></div>').join('');
+  const crows = Object.keys(byCombo).map(c => '<div><span>'+esc(c)+'</span><b>'+byCombo[c]+'</b></div>').join('');
+  $('bankInfo').innerHTML = '<div><span>总题数</span><b>'+total+'</b></div>'+mrows+
+    '<div class="bknote">按出题组合（资料分类）</div>'+crows;
+}
+
+/* ================= 自定义题库 ================= */
+function persistCustom(){
+  try{ localStorage.setItem(CUSTOM_KEY, JSON.stringify(custom)); }
+  catch(e){ toast('本地存储不可用，本次修改仅当前页面有效'); }
+}
+function saveCustom(){
+  const item = {
+    id: 'c' + Date.now(),
+    module: $('cModule').value,
+    type: $('cType').value,
+    title: $('cTitle').value.trim(),
+    setup: $('cSetup').value.trim(),
+    restore: $('cRestore').value.trim(),
+    symptoms: $('cSym').value.split('\n').map(s=>s.trim()).filter(Boolean),
+    answer: $('cAnswer').value.trim(),
+    tip: $('cTip').value.trim(),
+    rList: null
+  };
+  if(!item.title || !item.symptoms.length){ toast('请至少填写故障点和一条现象'); return; }
+  custom.push(item);
+  persistCustom();
+  renderCustomList(); renderBank(); if($('builtinList')) renderBuiltinList(true);
+  toast('已保存到题库');
+  ['cTitle','cSetup','cRestore','cSym','cAnswer','cTip'].forEach(id=>$(id).value='');
+}
+function renderCustomList(){
+  const el = $('customList');
+  if(!custom.length){ el.innerHTML = '<div class="empty" style="padding:8px 0">暂无自定义题目</div>'; return; }
+  el.innerHTML = custom.map((f,i)=>
+    '<div class="ci"><span>'+esc(f.module)+' · '+esc(f.type)+' · '+esc(f.title)+'</span>'+
+    '<button class="ghost" data-del="'+i+'">删除</button></div>'
+  ).join('');
+  el.querySelectorAll('[data-del]').forEach(btn=>{
+    btn.onclick = ()=>{
+      custom.splice(+btn.dataset.del,1);
+      persistCustom();
+      renderCustomList(); renderBank(); if($('builtinList')) renderBuiltinList(true);
+    };
+  });
+}
+/* ================= 内置题库浏览（题库管理内展示） ================= */
+var biLimit = 80;
+function biMatches(){
+  const q = ($('biSearch').value || '').trim().toLowerCase();
+  const m = $('biModule').value || '';
+  return BANK.filter(function(f){
+    if(m && f.module !== m) return false;
+    if(!q) return true;
+    const hay = [f.id, f.module, f.type, f.title, f.setup, f.answer, f.tip, (f.symptoms||[]).join(' '), comboOf(f)].join(' ').toLowerCase();
+    return hay.indexOf(q) >= 0;
+  });
+}
+function renderBuiltinList(keepLimit){
+  if(!keepLimit) biLimit = 80;
+  const sel = $('biModule');
+  if(sel && sel.options.length <= 1){
+    Array.from(new Set(allBank().map(function(f){ return f.module; }))).forEach(function(m){
+      const o = document.createElement('option'); o.value = m; o.textContent = m; sel.appendChild(o);
+    });
+  }
+  const list = biMatches();
+  if($('biCount')) $('biCount').textContent = '共 ' + BANK.length + ' 题' + (list.length !== BANK.length ? '，筛选出 ' + list.length + ' 题' : '');
+  if($('cuCount')) $('cuCount').textContent = custom.length ? '（' + custom.length + ' 题，可删除）' : '（暂无）';
+  const el = $('builtinList');
+  if(!el) return;
+  if(!list.length){ el.innerHTML = '<div class="empty" style="padding:8px 0">没有匹配的内置题目</div>'; return; }
+  el.innerHTML = list.slice(0, biLimit).map(function(f){
+    const pr = probeOf(f);
+    return '<div class="ci"><span><b class="biid">' + esc(f.id) + '</b><span class="bimod">' + esc(f.module) + ' · ' + esc(f.type) + '</span> · ' + esc(f.title) +
+      '<span class="bimeta">' + esc(comboOf(f)) + ' ｜ ' + esc(f.setup) + '</span>' +
+      '<span class="bimeta bprobe">首测：' + esc(pr.first) + '</span></span>' +
+      '<button class="ghost" data-use="' + esc(f.id) + '">套用</button></div>';
+  }).join('') + (list.length > biLimit ? '<button class="ghost bkmore" id="biMore">还有 ' + (list.length - biLimit) + ' 题，点此加载更多</button>' : '');
+  el.querySelectorAll('[data-use]').forEach(function(btn){
+    btn.onclick = function(){ fillFormFrom(btn.dataset.use); };
+  });
+  const more = $('biMore');
+  if(more) more.onclick = function(){ biLimit += 150; renderBuiltinList(true); };
+}
+function fillFormFrom(id){
+  const f = BANK.filter(function(x){ return x.id === id; })[0];
+  if(!f) return;
+  const mods = ['J965无钥匙','车身电气','发动机','新能源'];
+  $('cModule').value = mods.indexOf(f.module) >= 0 ? f.module : '自定义';
+  $('cType').value = f.type;
+  $('cTitle').value = f.title;
+  $('cSetup').value = f.setup || '';
+  $('cRestore').value = f.restore || '';
+  $('cSym').value = (f.symptoms || []).join('\n');
+  $('cAnswer').value = f.answer || '';
+  $('cTip').value = f.tip || '';
+  if($('cTitle').scrollIntoView) $('cTitle').scrollIntoView({block:'center'});
+  toast('已填入上方表单，改好点“保存到题库”即可成为自定义题');
+}
+function copyText(txt){
+  const done = ()=>toast('设置卡已复制，可粘贴到工单或其他模块');
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(done).catch(()=>fallbackCopy(txt, done));
+  } else { fallbackCopy(txt, done); }
+}
+function fallbackCopy(txt, done){
+  const ta = document.createElement('textarea');
+  ta.value = txt; ta.style.position='fixed'; ta.style.left='-9999px';
+  document.body.appendChild(ta); ta.select();
+  try{ document.execCommand('copy'); done(); }
+  catch(e){ toast('复制失败，请打开答案后手动选中'); }
+  ta.remove();
+}
+function copySetup(){
+  const f = state.current;
+  if(!f){ toast('请先出题'); return; }
+  const pr = probeOf(f);
+  const txt = '【故障点】'+f.title+'\n【首测点】'+pr.first+'\n【判据】'+pr.std+'\n【设置方法】'+f.setup+'\n【恢复方法】'+(f.restore||'恢复原状')+'\n【故障现象】\n- '+f.symptoms.join('\n- ')+'\n【机理】'+f.answer+'\n【电路依据】'+basisOf(f);
+  copyText(txt);
+}
+function exportAll(){
+  const data = {version:2, exportedAt:new Date().toISOString(), bank:BANK, custom};
+  const blob = new Blob([JSON.stringify(data,null,2)], {type:'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'fault_bank_export.json';
+  a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href), 3000);
+}
+function importFile(file){
+  const reader = new FileReader();
+  reader.onload = () => {
+    try{
+      const data = JSON.parse(reader.result);
+      const items = Array.isArray(data) ? data : (data.custom || []);
+      if(!Array.isArray(items)) throw new Error('格式不对');
+      let added = 0;
+      items.forEach(x=>{ if(x && x.title && x.symptoms){ custom.push(x); added++; } });
+      persistCustom();
+      renderCustomList(); renderBank(); if($('builtinList')) renderBuiltinList(true);
+      toast('导入成功，共 '+added+' 条');
+    }catch(err){ toast('导入失败：文件格式不正确'); }
+  };
+  reader.readAsText(file);
+}
+
+
+/* ================= 工单书写（报告单6项） ================= */
+const SHEET_FIELDS = [
+  ['sym','故障现象描述',2],
+  ['cause','通过分析得出故障可能原因',2],
+  ['chart','维修资料查阅（控制电路图）',1],
+  ['data','过程数据记录（端子号+实测值+标准值）',3],
+  ['point','故障点和故障类型确认',1],
+  ['mech','故障机理分析',1]
+];
+let sheetData = {};
+try { sheetData = JSON.parse(localStorage.getItem('b8_sheet_v2') || '{}') || {}; } catch(e) { sheetData = {}; }
+function sheetFor(id){ if(!sheetData[id]) sheetData[id] = {}; return sheetData[id]; }
+function saveSheet(){ try { localStorage.setItem('b8_sheet_v2', JSON.stringify(sheetData)); } catch(e) {} }
+function bankById(id){ return allBank().filter(function(x){ return x.id === id; })[0] || { id:id, title:'', setup:'', type:'断路' }; }
+function sheetHTML(id){
+  const d = sheetFor(id);
+  return '<div class="sheet" data-sheet="'+id+'">'+
+    '<div class="sh"><span>工单书写（本题10分）</span><span style="font-weight:400;color:#6b7280">自动保存</span>'+
+    '<button class="ghost" data-clear="'+id+'">清空</button></div><table>'+
+    SHEET_FIELDS.map(function(x){
+      const k = x[0], label = x[1], p = x[2];
+      return '<tr><td class="k">'+label+'</td><td class="p">'+p+'分</td>'+
+        '<td><textarea data-sk="'+k+'" rows="2" placeholder="请填写：'+label+'">'+esc(d[k]||'')+'</textarea>'+
+        '<div class="pf">'+(esc(d[k]||'')||'　')+'</div>'+(k==='chart'?'<div class="circuit stu">'+circuitSVG(bankById(id), 'stu')+'</div><div class="drawbox"><span>在此补画：保险/继电器/搭铁点，并标注实测值</span></div>':'')+'</td></tr>';
+    }).join('')+'</table></div>';
+}
+function bindSheets(root){
+  (root||document).querySelectorAll('[data-sheet]').forEach(function(box){
+    const id = box.dataset.sheet, d = sheetFor(id);
+    box.querySelectorAll('textarea').forEach(function(t){
+      t.oninput = function(){ d[t.dataset.sk] = t.value; saveSheet(); };
+    });
+    const c = box.querySelector('[data-clear]');
+    if(c) c.onclick = function(){
+      SHEET_FIELDS.forEach(function(x){ d[x[0]] = ''; });
+      saveSheet();
+      box.querySelectorAll('textarea').forEach(function(t){ t.value = ''; });
+      toast('已清空本题工单');
+    };
+  });
+}
+function preparePrint(){
+  document.querySelectorAll('[data-sheet] textarea').forEach(function(t){
+    const d = t.closest('[data-sheet]'); if(!d) return;
+    const cell = t.parentNode, pf = cell.querySelector('.pf');
+    if(pf) pf.textContent = t.value || '';
+  });
+}
+
+/* ================= 事件绑定 ================= */
+$('btnGen').onclick = generate;
+/* 空状态快捷入口 */
+if($('qsGen')) $('qsGen').onclick = generate;
+if($('qsPaper')) $('qsPaper').onclick = ()=>{ $('paperModule').value = 'mix'; generatePaper(); };
+if($('qsBank')) $('qsBank').onclick = ()=>{ $('modal').classList.add('show'); renderCustomList(); renderBuiltinList(); };
+$('btnNext').onclick = generate;
+$('btnAnswer').onclick = toggleAnswer;
+$('btnError').onclick = errorOnce;
+$('btnOk').onclick = ()=>grade(true);
+$('btnBad').onclick = ()=>grade(false);
+$('btnCopy').onclick = copySetup;
+$('btnPrint').onclick = ()=>{ preparePrint(); window.print(); };
+$('btnStart').onclick = startTimer;
+$('btnPause').onclick = stopTimer;
+$('btnTimerReset').onclick = resetTimer;
+$('btnBank').onclick = ()=>{ $('modal').classList.add('show'); renderCustomList(); renderBuiltinList(); };
+$('biSearch').oninput = ()=>renderBuiltinList();
+$('biModule').onchange = ()=>renderBuiltinList();
+$('btnCloseModal').onclick = ()=>$('modal').classList.remove('show');
+$('btnSaveCustom').onclick = saveCustom;
+$('btnExport').onclick = exportAll;
+$('importFile').onchange = e => { if(e.target.files[0]) importFile(e.target.files[0]); e.target.value=''; };
+$('btnResetFilter').onclick = ()=>{
+  document.querySelectorAll('.mcheck,.tcheck,.ccheck,.kcheck').forEach(c=>{ c.checked = true; c.closest('.chip').classList.add('on'); });
+  renderBank();
+  toast('筛选已重置：全部模块 / 类型 / 针脚组 / 组合');
+};
+document.querySelectorAll('.mcheck,.tcheck,.ccheck,.kcheck').forEach(c=>{
+  c.onchange = ()=>{ c.closest('.chip').classList.toggle('on', c.checked); updateFilterSum(); };
+});
+
+/* 手机端：筛选折叠 / 底部操作条 */
+function updateFilterSum(){
+  const all = document.querySelectorAll('.mcheck,.tcheck,.ccheck,.kcheck');
+  const on = [...all].filter(c=>c.checked).length;
+  const el = $('filterSum');
+  if(el) el.textContent = on === all.length ? '全部' : '已收窄 ' + on + '/' + all.length;
+}
+if($('btnFilterToggle')){
+  $('btnFilterToggle').onclick = function(){
+    const open = document.body.classList.toggle('fopen');
+    this.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if($('fArrow')) $('fArrow').textContent = open ? '▴' : '▾';
+  };
+}
+if($('moGen')) $('moGen').onclick = ()=>{ document.body.classList.remove('fopen'); generate(); };
+if($('moNext')) $('moNext').onclick = ()=>{ document.body.classList.remove('fopen'); generate(); };
+if($('moAns')) $('moAns').onclick = ()=>toggleAnswer();
+if($('moErr')) $('moErr').onclick = ()=>errorOnce();
+updateFilterSum();
+
+/* 车身模块定位图：点热点 = 只看该系统 */
+const MODS = ['J965无钥匙','车身电气','发动机','新能源'];
+function syncLegend(mod){
+  const single = document.querySelectorAll('.mcheck:checked').length === 1 && !!mod;
+  document.querySelectorAll('#cmLegend .cml').forEach(function(el){
+    el.classList.toggle('on', single && el.dataset.mod === mod);
+  });
+}
+function focusModule(mod){
+  if(MODS.indexOf(mod) < 0){ return; }
+  document.querySelectorAll('.mcheck').forEach(function(c){
+    c.checked = (c.value === mod);
+    c.closest('.chip').classList.toggle('on', c.checked);
+  });
+  syncLegend(mod);
+  renderBank();
+  const n = pool().length;
+  toast('已只看：' + mod + '（可出 ' + n + ' 题）');
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+document.querySelectorAll('.cmhot').forEach(function(g){
+  g.addEventListener('click', function(){ focusModule(g.dataset.mod); });
+  g.addEventListener('keydown', function(e){
+    if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); focusModule(g.dataset.mod); }
+  });
+});
+document.querySelectorAll('#cmLegend .cml').forEach(function(el){
+  el.addEventListener('click', function(){ focusModule(el.dataset.mod); });
+});
+document.addEventListener('keydown', e=>{
+  const tag = e.target.tagName;
+  if(tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+  if($('modal').classList.contains('show')) return;
+  // Ctrl/⌘+P 交给浏览器：只补写工单内容，避免重复弹打印框
+  if(e.ctrlKey || e.metaKey){ if(e.key === 'p' || e.key === 'P') preparePrint(); return; }
+  if(e.altKey) return;
+  const k = e.key.toLowerCase();
+  if(k === 'n'){ generate(); }
+  if(k === 'a'){ if(state.current) toggleAnswer(); }
+  if(k === 'p'){ preparePrint(); window.print(); }
+});
+
+/* ================= 套卷模式（一次6题） ================= */
+var paperState = { items: [], n: 0 };
+function paperPool(){
+  const mod = $('paperModule').value;
+  const set = $('paperSet').value;
+  return allBank().filter(f=>{
+    if(mod !== 'mix' && f.module !== mod) return false;
+    if(mod === 'mix' && !['发动机','车身电气'].includes(f.module)) return false;
+    if(set && set !== '短' && String(f.set||'') !== set) return false;
+    if(set === '短' && !String(f.title||'').includes('互短')) return false;
+    return true;
+  });
+}
+function generatePaper(){
+  let p = paperPool();
+  let note = '';
+  if(p.length < 6){
+    const mod = $('paperModule').value;
+    const extra = allBank().filter(f => {
+      if(p.some(x => x.id === f.id)) return false;
+      if(mod !== 'mix' && f.module !== mod) return false;
+      if(mod === 'mix' && !['发动机','车身电气'].includes(f.module)) return false;
+      return true;
+    });
+    note = '该题源只有 ' + p.length + ' 题，已用同模块其它题补足 6 题';
+    p = p.concat(extra);
+  }
+  if(p.length < 6){ toast('该模块题量不足 6 题，请换模块或放宽题源'); return; }
+  const poolCopy = p.slice();
+  const out = [];
+  while(out.length < 6 && poolCopy.length){
+    const f = JSON.parse(JSON.stringify(poolCopy.splice(Math.floor(Math.random()*poolCopy.length),1)[0]));
+    const r = (f.rList && f.rList.length) ? pick(f.rList) : pick(R_LIST);
+    f.r = r;
+    ['setup','restore','answer','tip'].forEach(function(k){ f[k] = replaceR(f[k], r); });
+    f.symptoms = (f.symptoms || []).map(function(x){ return replaceR(x, r); });
+    out.push(f);
+  }
+  paperState.items = out; paperState.n++; paperState.done = {}; scoreState.uploads = [];
+  $('paperPanel').style.display = 'block';
+  $('questionCard').style.display = 'none';
+  renderPaper(); renderScore();
+  timer.total = 3600; timer.left = 3600; renderTimer();
+  if(paperTimer.running){ clearInterval(paperTimer.id); paperTimer.id = null; }
+  paperTimer.left = paperTimer.total = 3600; paperTimer.running = false; paperTimer.started = false;
+  $('paperStartBar').style.display = 'flex';
+  $('paperStat').textContent = '套卷已生成 · 选手就位后点击「开始考试」，60 分钟计时才开始';
+  $('paperStat').classList.remove('on');
+  $('btnPaperStart').textContent = '开始考试';
+  renderPaperTimer();
+  $('paperPanel').scrollIntoView({behavior:'smooth', block:'start'});
+  if(note) toast(note);
+}
+function scardHTML(f,i){
+  const sym = (f.symptoms||[]).map(x=>'<li>'+esc(x)+'</li>').join('');
+  return '<div class="scard" data-mod="'+esc(f.module)+'">'+
+    '<div class="stop">'+
+      '<span class="snum">'+(i+1)+'</span>'+
+      '<div class="stext"><div class="stitle">'+esc(f.title)+'</div>'+
+        '<div class="ssub">'+esc(f.module)+' · '+esc(f.type)+' · '+esc(comboOf(f))+(f.set?' · 题库套'+f.set:'')+(connsOf(f).length?' · '+connsOf(f).join('/'):'')+' · 10分</div></div>'+
+      '<label class="sdone"><input type="checkbox" data-done="'+i+'"> 已设置</label>'+
+    '</div>'+
+    '<div class="sgrid">'+
+      '<div class="srow"><span>设置方法</span><p>'+esc(f.setup)+'</p></div>'+
+      '<div class="srow"><span>恢复方法</span><p>'+esc(f.restore||'恢复原状')+'</p></div>'+
+    '</div>'+
+    '<div class="sref"><span>参考现象（选手看到）</span><ul>'+sym+'</ul></div>'+
+    '<div class="circuit">'+circuitSVG(f)+'</div>'+
+    '<div class="stip"><b>易错/提示</b>：'+esc(f.tip||'—')+'</div>'+
+  '</div>';
+}
+function renderSet(){
+  const box = $('setList');
+  if(!paperState.items.length){ box.innerHTML = '<div class="empty">点击「生成套卷」。</div>'; return; }
+  box.innerHTML = paperState.items.map((f,i)=>scardHTML(f,i)).join('');
+  box.querySelectorAll('[data-done]').forEach(cb=>{
+    const i = cb.dataset.done;
+    cb.checked = !!paperState.done[i];
+    cb.onchange = ()=>{ paperState.done[i] = cb.checked; updateProgress(); };
+    cb.closest('.scard').classList.toggle('done', cb.checked);
+  });
+  updateProgress();
+}
+function updateProgress(){
+  if(!paperState.items.length){ $('setCount').textContent = '0'; $('setBar').style.width = '0%'; return; }
+  const n = Object.keys(paperState.done).filter(k=>paperState.done[k]).length;
+  $('setCount').textContent = n;
+  $('setBar').style.width = Math.round(n/6*100)+'%';
+  $('setList').querySelectorAll('[data-done]').forEach(cb=>{
+    cb.closest('.scard').classList.toggle('done', cb.checked);
+  });
+}
+function renderPaper(){
+  const list = $('paperList');
+  if(!paperState.items.length){ list.innerHTML = '<div class="empty">点击「生成套卷」。</div>'; $('setList').innerHTML=''; return; }
+  list.innerHTML = paperState.items.map((f,i)=>{
+    const sym = (f.symptoms||[]).map(s=>'<li>'+esc(s)+'</li>').join('');
+    return '<div class="pcard" id="pc'+i+'">'+
+      '<div class="qhead"><span class="qno">#'+(i+1)+'</span><span class="tag">'+esc(f.module)+'</span>'+
+      '<span class="tag type">'+esc(f.type+(String(f.title).includes('互短')?'·端子互短':''))+'</span><span class="tag pin">'+esc(comboOf(f))+'</span>'+(f.set?'<span class="tag">题库套'+f.set+'</span>':'')+connsOf(f).map(function(c){return '<span class="tag">'+c+'</span>';}).join('')+'<span class="tag score">10分</span></div>'+
+      '<h3>故障 '+(i+1)+'</h3><ul class="sym">'+sym+'</ul>'+sheetHTML(f.id)+
+      '<div class="judge">'+
+        '<div><b>故障点：</b>'+esc(f.title)+'</div>'+
+        '<div><b>设置方法：</b>'+esc(f.setup)+'</div>'+
+        '<div><b>恢复方法：</b>'+esc(f.restore||'恢复原状')+'</div>'+
+        '<div><b>机理/答案：</b>'+esc(f.answer)+'</div>'+
+        '<div><b>电路依据：</b>'+esc(basisOf(f))+'</div>'+
+        '<div><b>易错点：</b>'+esc(f.tip||'—')+'</div>'+
+        refSheetHTML(f)+
+      '</div>'+
+      '<div class="btns" style="margin-top:6px"><button class="ghost" data-show="'+i+'">显示答案</button></div>'+
+    '</div>';
+  }).join('');
+  bindSheets(list);
+  list.querySelectorAll('[data-show]').forEach(b=>{
+    b.onclick = ()=>{ const c = document.getElementById('pc'+b.dataset.show); c.classList.toggle('show'); b.textContent = c.classList.contains('show') ? '隐藏答案' : '显示答案'; };
+  });
+  renderSet();
+}
+$('btnPaperMode').onclick = ()=>{ $('paperPanel').style.display='block'; $('questionCard').style.display='none'; };
+$('btnPaperGen').onclick = generatePaper;
+$('btnPaperStart').onclick = togglePaperTimer;
+$('btnPaperPrint').onclick = function(){
+  preparePrint();
+  const t = $('traineeView'), e = $('examinerView'), sc = $('scoreView');
+  const td = t.style.display, ed = e.style.display, sd = sc.style.display;
+  t.style.display = 'block'; e.style.display = 'none'; sc.style.display = 'none';
+  const done = function(){ t.style.display = td; e.style.display = ed; sc.style.display = sd; window.removeEventListener('afterprint', done); };
+  window.addEventListener('afterprint', done);
+  window.print();
+  setTimeout(done, 1200);
+};
+document.querySelectorAll('.ptab').forEach(function(b){
+  b.onclick = function(){
+    document.querySelectorAll('.ptab').forEach(function(x){ x.classList.toggle('active', x===b); });
+    const tab = b.dataset.tab;
+    $('traineeView').style.display = tab === 'trainee' ? 'block' : 'none';
+    $('examinerView').style.display = tab === 'examiner' ? 'block' : 'none';
+    $('scoreView').style.display = tab === 'score' ? 'block' : 'none';
+  };
+});
+$('btnPaperKey').onclick = function(){
+  if(!paperState.items.length){ toast('请先生成套卷'); return; }
+  preparePrint();
+  const t = $('traineeView'), e = $('examinerView'), sc = $('scoreView');
+  const td = t.style.display, ed = e.style.display, sd = sc.style.display;
+  t.style.display = 'block'; e.style.display = 'none'; sc.style.display = 'none';
+  document.body.classList.add('keyprint');
+  const done = function(){ document.body.classList.remove('keyprint'); t.style.display = td; e.style.display = ed; sc.style.display = sd; window.removeEventListener('afterprint', done); setTimeout(function(){ document.body.classList.remove('keyprint'); }, 300); };
+  window.addEventListener('afterprint', done);
+  window.print();
+  setTimeout(done, 1500);
+};
+$('btnSetPrint').onclick = function(){
+  const t = $('traineeView'), e = $('examinerView'), sc = $('scoreView');
+  const td = t.style.display, ed = e.style.display, sd = sc.style.display;
+  t.style.display = 'none'; e.style.display = 'block'; sc.style.display = 'none';
+  const done = function(){ t.style.display = td; e.style.display = ed; sc.style.display = sd; window.removeEventListener('afterprint', done); };
+  window.addEventListener('afterprint', done);
+  window.print();
+  setTimeout(done, 1200);
+};
+$('btnSetCopy').onclick = function(){
+  if(!paperState.items.length){ toast('请先生成套卷'); return; }
+  const txt = paperState.items.map(function(f,i){
+    return (i+1)+'. 【'+f.module+'】'+f.title+'\n   设置：'+f.setup+'\n   恢复：'+(f.restore||'恢复原状')+'\n   现象：'+(f.symptoms||[]).join('；');
+  }).join('\n\n');
+  copyText(txt, '设障清单已复制');
+};
+
+/* ================= 上传评分 ================= */
+var scoreState = { sig:'', scores:[], uploads:[] };
+var SCORE_FIELDS = [['sym','现象',2],['cause','原因',2],['chart','资料',1],['data','数据',3],['point','故障点',1],['mech','机理',1]];
+var SCORE_KEY = 'b8_score_v1';
+
+function blankScore(){ var o = {}; SCORE_FIELDS.forEach(function(f){o[f[0]]='';}); o.note=''; return o; }
+function scoreSig(){ return paperState.items.map(function(f){return f.id;}).join('-'); }
+function loadScoreSet(){
+  try{ var all = JSON.parse(localStorage.getItem(SCORE_KEY)||'{}'); return all[scoreSig()] || null; }catch(e){ return null; }
+}
+function persistScores(){
+  if(!paperState.items.length) return;
+  try{
+    var all = JSON.parse(localStorage.getItem(SCORE_KEY)||'{}');
+    all[scoreSig()] = {scores: scoreState.scores, savedAt: new Date().toLocaleString('zh-CN',{hour12:false})};
+    localStorage.setItem(SCORE_KEY, JSON.stringify(all));
+  }catch(e){}
+}
+function itemTotal(s){
+  return SCORE_FIELDS.reduce(function(a,f){ var v = parseFloat(s[f[0]])||0; return a + Math.min(v, f[2]); }, 0);
+}
+function updateScoreTotals(){
+  if(!paperState.items.length) return;
+  var sum = 0;
+  paperState.items.forEach(function(_,i){
+    var t = itemTotal(scoreState.scores[i]); sum += t;
+    var el = document.getElementById('tot'+i); if(el) el.textContent = (Math.round(t*10)/10);
+  });
+  var g = document.getElementById('grandTotal'); if(g) g.textContent = (Math.round(sum*10)/10) + ' / 60';
+}
+function renderScoreRef(){
+  var sel = $('refSel'); if(!sel) return;
+  sel.innerHTML = paperState.items.map(function(_,i){return '<option value="'+i+'">#'+(i+1)+'</option>';}).join('');
+  var show = function(){ var i = +sel.value||0; var f = paperState.items[i]; $('scoreRef').innerHTML = f ? refSheetHTML(f) : ''; };
+  sel.onchange = show; show();
+}
+function renderScore(){
+  var items = paperState.items;
+  if(!items.length){ $('upGrid').innerHTML = '<div class="empty" style="padding:10px 0">请先生成套卷。</div>'; $('scoreTable').innerHTML = ''; return; }
+  var saved = loadScoreSet();
+  scoreState.scores = items.map(function(_,i){
+    return (saved && saved.scores && saved.scores[i]) ? Object.assign(blankScore(), saved.scores[i]) : blankScore();
+  });
+  if(!scoreState.uploads.length){ scoreState.uploads = []; items.forEach(function(){ scoreState.uploads.push(''); }); }
+  $('upGrid').innerHTML = items.map(function(f,i){
+    return '<div class="upcard"><div class="upt"><b>#'+(i+1)+'</b> '+esc(f.title)+'</div>'+
+      '<label class="upbtn">上传工单照片<input type="file" accept="image/*" data-up="'+i+'" hidden></label>'+
+      '<div class="upprev" id="upPrev'+i+'"><span>未上传</span></div></div>';
+  }).join('');
+  var head = '<tr><th>题号</th><th>故障点</th>' + SCORE_FIELDS.map(function(f){return '<th>'+f[1]+'<small>/'+f[2]+'</small></th>';}).join('') + '<th>合计</th><th>备注</th></tr>';
+  var rows = items.map(function(f,i){
+    return '<tr data-row="'+i+'"><td class="qn">#'+(i+1)+'</td><td class="pt">'+esc(f.title)+'</td>'+
+      SCORE_FIELDS.map(function(x){ return '<td><input type="number" min="0" max="'+x[2]+'" step="0.5" data-sc="'+i+'-'+x[0]+'" value="'+esc(scoreState.scores[i][x[0]]||'')+'"></td>'; }).join('')+
+      '<td class="tot" id="tot'+i+'">0</td><td><input class="note" data-note="'+i+'" placeholder="扣分说明" value="'+esc(scoreState.scores[i].note||'')+'"></td></tr>';
+  }).join('');
+  var foot = '<tr class="sfoot"><td colspan="2">合计</td><td colspan="'+(SCORE_FIELDS.length+1)+'" id="grandTotal">0 / 60</td><td></td></tr>';
+  $('scoreTable').innerHTML = '<thead>'+head+'</thead><tbody>'+rows+foot+'</tbody>';
+  $('scoreTable').querySelectorAll('[data-sc]').forEach(function(inp){
+    inp.oninput = function(){
+      var p = inp.dataset.sc.split('-'); var i = +p[0], k = p[1];
+      var v = parseFloat(inp.value);
+      var max = SCORE_FIELDS.filter(function(x){return x[0]===k;})[0][2];
+      if(isNaN(v)){ scoreState.scores[i][k]=''; }
+      else { if(v<0) v=0; if(v>max) v=max; inp.value=v; scoreState.scores[i][k]=v; }
+      updateScoreTotals(); persistScores();
+    };
+  });
+  $('scoreTable').querySelectorAll('[data-note]').forEach(function(inp){
+    inp.oninput = function(){ scoreState.scores[+inp.dataset.note].note = inp.value; persistScores(); };
+  });
+  $('upGrid').querySelectorAll('[data-up]').forEach(function(inp){
+    inp.onchange = function(){
+      var i = +inp.dataset.up; var file = inp.files && inp.files[0]; if(!file) return;
+      var rd = new FileReader();
+      rd.onload = function(){ scoreState.uploads[i] = rd.result;
+        var box = $('upPrev'+i); box.innerHTML = '<img src="'+rd.result+'" alt="工单照片">';
+        toast('已上传第 '+(i+1)+' 题工单照片');
+      };
+      rd.readAsDataURL(file);
+    };
+  });
+  updateScoreTotals(); renderScoreRef();
+}
+function downloadScoreCsv(){
+  if(!paperState.items.length){ toast('请先生成套卷'); return; }
+  var lines = [['题号','模块','故障点','现象','原因','资料','数据','故障点分','机理','合计','备注'].join(',')];
+  paperState.items.forEach(function(f,i){
+    var x = scoreState.scores[i];
+    lines.push([i+1,f.module,f.title,x.sym,x.cause,x.chart,x.data,x.point,x.mech,itemTotal(x),x.note].map(function(v){ return '"'+String(v==null?'':v).replace(/"/g,'""')+'"'; }).join(','));
+  });
+  var blob = new Blob(['\ufeff'+lines.join('\r\n')], {type:'text/csv;charset=utf-8'});
+  var a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+  a.download = '工单评分_'+new Date().toISOString().slice(0,10)+'.csv'; a.click();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); }, 3000);
+  toast('评分 CSV 已导出');
+}
+$('btnScoreSave').onclick = function(){ persistScores(); toast('评分已保存到本机浏览器'); };
+$('btnScoreCsv').onclick = downloadScoreCsv;
+$('btnScorePrint').onclick = function(){
+  if(!paperState.items.length){ toast('请先生成套卷'); return; }
+  document.body.classList.add('scoreprint');
+  var done = function(){ document.body.classList.remove('scoreprint'); window.removeEventListener('afterprint', done); };
+  window.addEventListener('afterprint', done);
+  window.print(); setTimeout(done, 1600);
+};
+
+/* ================= 应用化：玥辰汽修（可安装 / 可离线） ================= */
+(function(){
+  var isFile = location.protocol === 'file:';
+  var standalone = false;
+  try{
+    standalone = window.matchMedia('(display-mode: standalone)').matches ||
+                 window.matchMedia('(display-mode: fullscreen)').matches ||
+                 navigator.standalone === true;
+  }catch(e){}
+
+  /* 注册 Service Worker：仅 http/https 有效，file:// 直接跳过 */
+  if(!isFile && 'serviceWorker' in navigator){
+    window.addEventListener('load', function(){
+      navigator.serviceWorker.register('sw.js').catch(function(){});
+    });
+  }
+
+  var btn = $('btnInstall');
+  var deferred = null;
+
+  function showBtn(){ if(btn) btn.hidden = false; }
+
+  /* Android / 桌面 Chrome·Edge：可走系统安装弹窗 */
+  window.addEventListener('beforeinstallprompt', function(e){
+    e.preventDefault(); deferred = e; showBtn();
+  });
+  window.addEventListener('appinstalled', function(){
+    if(btn) btn.hidden = true;
+    toast('玥辰汽修 已安装到桌面');
+  });
+
+  /* iPhone / 无安装接口的浏览器：给出“添加到主屏幕”步骤 */
+  function showGuide(){
+    var ua = navigator.userAgent || '';
+    var ios = /iPhone|iPad|iPod/i.test(ua);
+    var steps = ios
+      ? ['点 Safari 底部中间的「分享」按钮（方框带向上箭头）',
+         '在弹出菜单里向下找，选「添加到主屏幕」',
+         '名称保持「玥辰汽修」，点右上角「添加」',
+         '回桌面就有图标了，点开全屏运行，和 App 一样']
+      : ['点浏览器右上角「⋮」或「⋯」菜单',
+         '选择「安装应用」/「添加到主屏幕」/「创建快捷方式」',
+         '名称填「玥辰汽修」，确认即可',
+         '桌面图标点开即为全屏 App 界面'];
+    var mask = document.createElement('div');
+    mask.style.cssText = 'position:fixed;inset:0;background:rgba(8,20,32,.62);backdrop-filter:blur(3px);z-index:9999;display:flex;align-items:center;justify-content:center;padding:18px';
+    var box = document.createElement('div');
+    box.style.cssText = 'box-sizing:border-box;background:#fff;border-radius:16px;max-width:420px;width:100%;padding:20px 20px 14px;box-shadow:0 18px 50px rgba(0,0,0,.35);font-size:14px;color:#1f2937';
+    var title = isFile
+      ? '先通过网址打开，才能安装'
+      : (ios ? 'iPhone：添加到主屏幕' : '安装「玥辰汽修」');
+    var tip = isFile
+      ? '<div style="background:#fff5f5;border-left:3px solid #e01f38;padding:9px 11px;border-radius:6px;margin:10px 0 12px;font-size:13px;line-height:1.6">当前是本地文件（file://）打开，浏览器不允许安装。请双击同目录的 <b>手机打开.bat</b>，用手机上显示的那个网址打开本页，再点此按钮。</div>'
+      : '<div style="color:#6b7280;font-size:12.5px;margin:6px 0 10px">装好后从桌面图标进入，全屏无地址栏，断网也能用。</div>';
+    box.innerHTML = '<div style="font-size:17px;font-weight:800;margin-bottom:4px">'+title+'</div>' + tip +
+      '<ol style="margin:0 0 14px;padding-left:20px;line-height:1.95">' +
+      steps.map(function(s){ return '<li>'+s+'</li>'; }).join('') + '</ol>' +
+      '<div style="text-align:right"><button type="button" style="font-family:inherit;font-size:14px;padding:9px 20px;border-radius:9px;border:0;background:#0d2b45;color:#fff;cursor:pointer">知道了</button></div>';
+    mask.appendChild(box);
+    mask.addEventListener('click', function(ev){ if(ev.target === mask) mask.remove(); });
+    box.querySelector('button').addEventListener('click', function(){ mask.remove(); });
+    document.body.appendChild(mask);
+  }
+
+  if(btn){
+    btn.addEventListener('click', function(){
+      if(deferred){ deferred.prompt(); deferred = null; btn.hidden = true; return; }
+      showGuide();
+    });
+    /* 已安装（独立窗口运行）就不再显示按钮；其余情况先显示，点了给引导 */
+    if(!standalone) showBtn();
+  }
+})();
+
+/* ================= 数据备份中心（本机快照 + 导出/导入） ================= */
+(function(){
+  var SNAP_KEY = 'b8_backup_v1', MAX_SNAP = 8, AUTO_GAP = 3 * 60 * 1000;
+  var K_CUSTOM = 'fault_quiz_custom_v2', K_SHEET = 'b8_sheet_v2', K_SCORE = 'b8_score_v1';
+
+  function lsGet(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+  function lsSet(k,v){ try{ localStorage.setItem(k,v); return true; }catch(e){ return false; } }
+  function parse(s,d){ try{ return s ? JSON.parse(s) : d; }catch(e){ return d; } }
+  function pad(n){ return n < 10 ? '0' + n : '' + n; }
+  function fmt(t){ var d = new Date(t); return pad(d.getMonth()+1) + '-' + pad(d.getDate()) + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes()); }
+  function stamp(){ var d = new Date(); return d.getFullYear() + pad(d.getMonth()+1) + pad(d.getDate()) + '_' + pad(d.getHours()) + pad(d.getMinutes()); }
+  function kb(n){ return n > 1048576 ? (n/1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(n/1024)) + ' KB'; }
+  function bytes(o){ try{ return JSON.stringify(o).length; }catch(e){ return 0; } }
+
+  function collect(){
+    return {
+      app: '玥辰汽修', schema: 1, savedAt: new Date().toISOString(),
+      custom: parse(lsGet(K_CUSTOM), []),
+      sheet: parse(lsGet(K_SHEET), {}),
+      scores: parse(lsGet(K_SCORE), {}),
+      recent: (typeof state !== 'undefined' && state.history) ? state.history.slice(0, 20) : []
+    };
+  }
+  function sigOf(d){ return JSON.stringify([d.custom || [], d.sheet || {}, d.scores || {}]); }
+
+  function snaps(){ var a = parse(lsGet(SNAP_KEY), []); return Array.isArray(a) ? a : []; }
+  function saveSnaps(a){
+    if(lsSet(SNAP_KEY, JSON.stringify(a))) return true;
+    while(a.length > 1){
+      a.shift();
+      if(lsSet(SNAP_KEY, JSON.stringify(a))) return true;
+    }
+    return false;
+  }
+
+  function takeSnapshot(kind){
+    var d = collect();
+    var a = snaps();
+    var s = sigOf(d);
+    if(kind !== 'manual' && a.length && sigOf(a[a.length-1].data) === s) return false;
+    var rec = { t: Date.now(), kind: kind || 'auto', n: (d.custom || []).length, size: bytes(d), data: d };
+    a.push(rec);
+    while(a.length > MAX_SNAP) a.shift();
+    if(!saveSnaps(a)) toast('本机存储空间不足，已只保留最少快照，建议导出备份文件');
+    lastSig = s;
+    if($('bkModal') && $('bkModal').classList.contains('show')) renderBk();
+    return true;
+  }
+
+  function renderBk(){
+    var a = snaps(), last = a.length ? a[a.length-1] : null;
+    if($('bkLast')) $('bkLast').textContent = last ? fmt(last.t) : '还没有';
+    if($('bkCount')) $('bkCount').textContent = a.length ? a.length + ' 份' : '0 份';
+    if($('bkSize')) $('bkSize').textContent = last ? kb(last.size) : '—';
+    var el = $('bkList'); if(!el) return;
+    if(!a.length){
+      el.innerHTML = '<div style="padding:12px 0;font-size:12.5px;color:#8a94a6">还没有快照。点「立即备份」，或正常使用 3 分钟后自动生成。</div>';
+      return;
+    }
+    el.innerHTML = a.map(function(x, i){
+      return '<div class="bbsnap"><span class="t">' + fmt(x.t) + '</span>' +
+        '<span class="m">' + (x.kind === 'manual' ? '手动' : '自动') + ' · 自定义题 ' + x.n + ' 道 · ' + kb(x.size) + '</span>' +
+        '<span class="sp"><button class="ghost" data-restore="' + i + '">恢复</button>' +
+        '<button class="ghost" data-del="' + i + '">删除</button></span></div>';
+    }).reverse().join('');
+  }
+
+  function download(obj, name){
+    var blob = new Blob([JSON.stringify(obj, null, 2)], { type: 'application/json' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 5000);
+  }
+
+  function exportFile(){
+    var d = collect();
+    d.snapshots = snaps().map(function(x){ return { t: x.t, kind: x.kind, n: x.n, data: x.data }; });
+    var nc = (d.custom || []).length, ns = Object.keys(d.sheet || {}).length;
+    download(d, '玥辰汽修_数据备份_' + stamp() + '.json');
+    toast('已导出：自定义题 ' + nc + ' 道、工单 ' + ns + ' 份');
+  }
+
+  function applyData(d){
+    if(d.custom) lsSet(K_CUSTOM, JSON.stringify(d.custom));
+    if(d.sheet) lsSet(K_SHEET, JSON.stringify(d.sheet));
+    if(d.scores) lsSet(K_SCORE, JSON.stringify(d.scores));
+  }
+
+  function confirmApply(d, title){
+    var nc = (d.custom || []).length, ns = Object.keys(d.sheet || {}).length;
+    var when = d.savedAt ? new Date(d.savedAt).toLocaleString('zh-CN', { hour12: false }) : '未知时间';
+    if(!confirm(title + '\n\n备份时间：' + when + '\n自定义题：' + nc + ' 道\n工单：' + ns + ' 份\n\n将覆盖本机当前数据，确定继续？')) return false;
+    applyData(d);
+    toast('恢复完成，正在重新载入…');
+    setTimeout(function(){ location.reload(); }, 700);
+    return true;
+  }
+
+  function importFile(file){
+    var r = new FileReader();
+    r.onload = function(){
+      var d;
+      try{ d = JSON.parse(r.result); }catch(e){ toast('导入失败：不是有效的备份文件'); return; }
+      if(Array.isArray(d)) d = { custom: d, savedAt: null };
+      if(!d || typeof d !== 'object'){ toast('导入失败：文件内容不对'); return; }
+      if(!('custom' in d) && !('sheet' in d) && !('scores' in d)){ toast('导入失败：文件里没有题库/工单数据'); return; }
+      confirmApply(d, '即将用这份备份覆盖本机数据');
+    };
+    r.onerror = function(){ toast('读取文件失败，请重试'); };
+    r.readAsText(file);
+  }
+
+  /* 事件绑定 */
+  if($('btnBackup')) $('btnBackup').onclick = function(){ renderBk(); $('bkModal').classList.add('show'); };
+  if($('bkClose')) $('bkClose').onclick = function(){ $('bkModal').classList.remove('show'); };
+  if($('bkModal')) $('bkModal').addEventListener('click', function(e){ if(e.target === this) this.classList.remove('show'); });
+  if($('bkNow')) $('bkNow').onclick = function(){
+    var ok = takeSnapshot('manual');
+    renderBk();
+    toast(ok ? '已备份到本机快照' : '已是最新，无需重复备份');
+  };
+  if($('bkExport')) $('bkExport').onclick = exportFile;
+  if($('bkSnapAll')) $('bkSnapAll').onclick = function(){
+    var a = snaps();
+    if(!a.length){ toast('还没有快照可导出'); return; }
+    download({ app: '玥辰汽修', schema: 1, savedAt: new Date().toISOString(), snapshots: a }, '玥辰汽修_快照包_' + stamp() + '.json');
+    toast('已导出 ' + a.length + ' 份快照');
+  };
+  if($('bkImport')) $('bkImport').onchange = function(e){ if(e.target.files[0]) importFile(e.target.files[0]); e.target.value = ''; };
+  if($('bkList')) $('bkList').addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('button') : null;
+    if(!b) return;
+    var a = snaps();
+    if(b.hasAttribute('data-restore')){
+      var x = a[+b.getAttribute('data-restore')];
+      if(x) confirmApply(x.data, '用 ' + fmt(x.t) + ' 的本机快照覆盖当前数据');
+    }else if(b.hasAttribute('data-del')){
+      var i = +b.getAttribute('data-del');
+      if(!confirm('删除这份快照？（不影响当前数据）')) return;
+      a.splice(i, 1);
+      saveSnaps(a);
+      renderBk();
+      toast('已删除该快照');
+    }
+  });
+
+  /* 自动备份：数据有变化且距上次超过 3 分钟 */
+  var lastSig = sigOf(collect()), lastAuto = 0;
+  function autoTick(){
+    var d = collect(), s = sigOf(d);
+    if(s === lastSig) return;
+    if(Date.now() - lastAuto < AUTO_GAP) return;
+    lastAuto = Date.now();
+    takeSnapshot('auto');
+  }
+  setTimeout(function(){ if(snaps().length === 0) takeSnapshot('auto'); }, 1500);
+  setInterval(autoTick, 60000);
+  document.addEventListener('visibilitychange', function(){ if(document.visibilityState === 'hidden') autoTick(); });
+  window.addEventListener('pagehide', autoTick);
+})();
+
+/* ================= 初始化 ================= */
+renderTimer(); renderErrors(); renderStats(); renderHistory(); renderBank();
+</script>
+</body>
+</html>
