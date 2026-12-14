@@ -555,6 +555,26 @@ header h1 em{font-style:normal;color:#ffd9df}
   .hdpills .hpill:nth-child(n+4):not(#btnInstall){display:none}
 }
 #btnInstall[hidden]{display:none!important}
+.instbar{position:fixed;left:0;right:0;bottom:0;z-index:60;display:none;align-items:center;gap:10px;
+  background:linear-gradient(100deg,#0f2a45,#16456b);color:#fff;padding:9px 12px;
+  box-shadow:0 -8px 24px rgba(10,25,40,.30)}
+.instbar.show{display:flex}
+.instbar img{width:38px;height:38px;border-radius:10px;flex:0 0 auto;box-shadow:0 4px 12px rgba(0,0,0,.35)}
+.instbar .it{flex:1;min-width:0;font-size:12px;color:#bfd8ea;line-height:1.35}
+.instbar .it b{display:block;font-size:13.5px;color:#fff;letter-spacing:.5px}
+.instbar .go{flex:0 0 auto;background:linear-gradient(135deg,#e01f38,#b3122a);color:#fff;border:0;border-radius:9px;
+  font-family:inherit;font-weight:800;font-size:13px;padding:9px 16px;cursor:pointer}
+.instbar .go:active{transform:scale(.97)}
+.instbar .x{flex:0 0 auto;background:none;border:0;color:#8fa8bd;font-size:20px;line-height:1;padding:2px 6px;cursor:pointer}
+@media (max-width:760px){
+  .instbar{bottom:calc(62px + env(safe-area-inset-bottom))}
+  body.hasinst{padding-bottom:150px}
+}
+@media (min-width:761px){
+  .instbar{left:auto;right:22px;bottom:22px;max-width:440px;border-radius:14px;padding:12px 14px;
+    box-shadow:0 16px 40px rgba(8,20,32,.35)}
+  body.hasinst{padding-bottom:0}
+}
 .bkstat{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:4px 0 14px}
 .bkstat div{background:#f5f8fc;border:1px solid #e3ebf5;border-radius:10px;padding:9px 11px}
 .bkstat b{display:block;font-size:14px;color:#12283f;margin-top:3px;font-weight:800}
@@ -570,6 +590,55 @@ header h1 em{font-style:normal;color:#ffd9df}
   .bkstat{grid-template-columns:1fr 1fr}
   .bkstat div:last-child{grid-column:span 2}
   .bksnap .sp,.bbsnap .sp{margin-left:0;width:100%;justify-content:flex-end}
+}
+/* ================= v4 视觉打磨：字阶 / 留白 / 切场 ================= */
+/* 1. 字阶：小标签抬头 + 大正文，题目信息一眼分三层 */
+#questionCard{padding:26px 28px 24px}
+#questionCard .qhead{margin-bottom:16px;row-gap:8px}
+.qno{font-size:13px;font-weight:800;font-variant-numeric:tabular-nums;color:#8aa0b6;letter-spacing:.6px}
+.tag{border-radius:999px;padding:4px 11px;font-size:11.5px;font-weight:600;letter-spacing:.3px;
+  background:#eef3fa;color:#33507a;border:1px solid #dbe7f6}
+.tag.type{background:#fff5e8;color:#96540a;border-color:#f2ddbf}
+.tag.pin{background:#eef7ff;color:#155e8a;border-color:#cde4f6}
+.tag.score{margin-left:auto;background:#eaf7ee;color:#17803a;border-color:#cde7d6;font-weight:800;letter-spacing:.5px}
+#qTitle{margin:2px 0 15px;font-size:12.5px;font-weight:700;letter-spacing:1.8px;color:#7f92a6}
+.sym{margin:0;padding-left:22px;font-size:15.5px;line-height:1.95;color:#182c42}
+.sym li{margin:9px 0;padding-left:2px}
+.sym li::marker{color:var(--brand2);font-size:15px}
+.task{margin-top:18px;padding:13px 15px;font-size:12.5px;line-height:1.85;color:#4a5b6f;border-radius:10px}
+.judge{margin-top:18px;padding:15px 17px;font-size:13.5px;line-height:2;border-radius:10px}
+.btns{margin-top:20px;gap:12px}
+
+/* 2. 留白：卡片之间松一口气 */
+.panel{padding:22px 24px;margin:18px 0}
+.main{gap:20px}
+.empty{padding:6px 0 2px}
+
+/* 3. 切场：出题瞬间卡片轻微升起，标签依次落下（240ms，不拖沓） */
+@keyframes ycCardIn{from{opacity:0;transform:translateY(12px) scale(.994)}to{opacity:1;transform:none}}
+@keyframes ycTagIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+#questionCard.qin{animation:ycCardIn .24s cubic-bezier(.22,.68,.32,1) both}
+#questionCard .qhead.tin .tag{animation:ycTagIn .28s cubic-bezier(.22,.68,.32,1) both}
+#questionCard .qhead.tin .tag:nth-child(2){animation-delay:.02s}
+#questionCard .qhead.tin .tag:nth-child(3){animation-delay:.05s}
+#questionCard .qhead.tin .tag:nth-child(4){animation-delay:.08s}
+#questionCard .qhead.tin .tag:nth-child(5){animation-delay:.11s}
+#qSym li{animation:ycCardIn .26s cubic-bezier(.22,.68,.32,1) both}
+#qSym li:nth-child(1){animation-delay:.06s}
+#qSym li:nth-child(2){animation-delay:.1s}
+#qSym li:nth-child(3){animation-delay:.14s}
+#qSym li:nth-child(4){animation-delay:.18s}
+@media (prefers-reduced-motion:reduce){
+  #questionCard.qin,#qSym li,#questionCard .qhead.tin .tag{animation:none}
+}
+
+@media (max-width:760px){
+  #questionCard{padding:17px 15px 18px}
+  .panel{margin:12px 0;padding:14px}
+  .sym{font-size:15px;line-height:1.9}
+  .sym li{margin:8px 0}
+  #qTitle{margin:0 0 12px;letter-spacing:1.5px}
+  .tag{font-size:11px;padding:4px 10px}
 }
 
 </style>
@@ -934,6 +1003,14 @@ header h1 em{font-style:normal;color:#ffd9df}
 </div>
 
 <div id="toast"></div>
+
+<!-- 安装提示条（未安装时出现，装好或点×后不再打扰） -->
+<div class="instbar" id="instBar">
+  <img src="icon-192.png" alt="">
+  <div class="it"><b>把「玥辰汽修」装到桌面</b><span id="instSub">全屏运行 · 断网可用 · 数据存本机</span></div>
+  <button class="go" id="instGo" type="button">安装</button>
+  <button class="x" id="instX" type="button" aria-label="关闭">×</button>
+</div>
 
 <!-- 数据备份中心 -->
 <div class="modal" id="bkModal">
@@ -2816,7 +2893,24 @@ function generate(){
   $('btnAnswer').textContent = '显示答案';
   renderErrors(); renderStats();
   resetTimer(); startTimer();
+  playCardIn();
   window.scrollTo({top:0, behavior:'smooth'});
+}
+
+/* 出题切场：重放一次入场动画（重复出题也能触发） */
+function playCardIn(){
+  const card = $('questionCard');
+  if(!card) return;
+  const head = card.querySelector('.qhead');
+  card.classList.remove('qin');
+  if(head) head.classList.remove('tin');
+  void card.offsetWidth;
+  card.classList.add('qin');
+  if(head) head.classList.add('tin');
+  setTimeout(function(){
+    card.classList.remove('qin');
+    if(head) head.classList.remove('tin');
+  }, 700);
 }
 
 /* ================= 计时 ================= */
@@ -3043,8 +3137,18 @@ function copySetup(){
   const txt = '【故障点】'+f.title+'\n【首测点】'+pr.first+'\n【判据】'+pr.std+'\n【设置方法】'+f.setup+'\n【恢复方法】'+(f.restore||'恢复原状')+'\n【故障现象】\n- '+f.symptoms.join('\n- ')+'\n【机理】'+f.answer+'\n【电路依据】'+basisOf(f);
   copyText(txt);
 }
+/* 安卓安装包外壳（WebView）会注入 YueChenApp 桥；有它就没有浏览器下载通道，
+   导出改为调用系统的“保存到”对话框 */
+var IN_APP = (typeof window.YueChenApp !== 'undefined');
+function saveText(name, text, mime){
+  if(IN_APP && window.YueChenApp && window.YueChenApp.saveFile){
+    try{ window.YueChenApp.saveFile(name, text, mime || 'application/json'); return true; }catch(e){}
+  }
+  return false;
+}
 function exportAll(){
   const data = {version:2, exportedAt:new Date().toISOString(), bank:BANK, custom};
+  if(saveText('fault_bank_export.json', JSON.stringify(data,null,2))) return;
   const blob = new Blob([JSON.stringify(data,null,2)], {type:'application/json'});
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
@@ -3473,7 +3577,9 @@ function downloadScoreCsv(){
     var x = scoreState.scores[i];
     lines.push([i+1,f.module,f.title,x.sym,x.cause,x.chart,x.data,x.point,x.mech,itemTotal(x),x.note].map(function(v){ return '"'+String(v==null?'':v).replace(/"/g,'""')+'"'; }).join(','));
   });
-  var blob = new Blob(['\ufeff'+lines.join('\r\n')], {type:'text/csv;charset=utf-8'});
+  var csv = lines.join('\r\n');
+  if(saveText('工单评分_'+new Date().toISOString().slice(0,10)+'.csv', '\ufeff'+csv, 'text/csv')){ toast('评分 CSV 已导出'); return; }
+  var blob = new Blob(['\ufeff'+csv], {type:'text/csv;charset=utf-8'});
   var a = document.createElement('a'); a.href = URL.createObjectURL(blob);
   a.download = '工单评分_'+new Date().toISOString().slice(0,10)+'.csv'; a.click();
   setTimeout(function(){ URL.revokeObjectURL(a.href); }, 3000);
@@ -3509,40 +3615,89 @@ $('btnScorePrint').onclick = function(){
   var btn = $('btnInstall');
   var deferred = null;
 
-  function showBtn(){ if(btn) btn.hidden = false; }
+  var bar = $('instBar'), goBtn = $('instGo'), closeBtn = $('instX'), subTxt = $('instSub');
+  var DISMISS = 'b8_install_dismiss_v1';
+  function dismissed(){ try{ return localStorage.getItem(DISMISS) === '1'; }catch(e){ return false; } }
+  function hideBar(){ if(bar){ bar.classList.remove('show'); document.body.classList.remove('hasinst'); } }
 
-  /* Android / 桌面 Chrome·Edge：可走系统安装弹窗 */
-  window.addEventListener('beforeinstallprompt', function(e){
-    e.preventDefault(); deferred = e; showBtn();
+  /* 同时放出：顶部红色胶囊 + 底部提示条（后者更显眼，手机上不会漏看） */
+  function showBtn(){
+    if(btn) btn.hidden = false;
+    if(bar && !standalone && !IN_APP && !dismissed()){
+      bar.classList.add('show');
+      document.body.classList.add('hasinst');
+    }
+  }
+
+  /* 统一安装入口：有系统事件就直接弹，没有就等 2.5 秒再给分设备图文步骤 */
+  function doInstall(){
+    if(deferred){
+      try{ deferred.prompt(); }catch(e){}
+      deferred = null;
+      return;
+    }
+    if(isFile){ showGuide(); return; }
+    if(subTxt) subTxt.textContent = '正在准备安装…';
+    var got = false;
+    var onEv = function(){ got = true; };
+    window.addEventListener('beforeinstallprompt', onEv);
+    setTimeout(function(){
+      window.removeEventListener('beforeinstallprompt', onEv);
+      if(subTxt) subTxt.textContent = '全屏运行 · 断网可用 · 数据存本机';
+      if(deferred){ try{ deferred.prompt(); }catch(e){} deferred = null; return; }
+      if(!got) showGuide();
+    }, 2500);
+  }
+
+  if(closeBtn) closeBtn.addEventListener('click', function(){
+    try{ localStorage.setItem(DISMISS, '1'); }catch(e){}
+    hideBar();
   });
+
   window.addEventListener('appinstalled', function(){
     if(btn) btn.hidden = true;
+    hideBar();
     toast('玥辰汽修 已安装到桌面');
   });
+
+  if(standalone || IN_APP){
+    /* 已经是 App 窗口/安装包内，什么都不显示 */
+  } else {
+    showBtn();
+    if(btn) btn.addEventListener('click', doInstall);
+    if(goBtn) goBtn.addEventListener('click', doInstall);
+  }
 
   /* iPhone / 无安装接口的浏览器：给出“添加到主屏幕”步骤 */
   function showGuide(){
     var ua = navigator.userAgent || '';
     var ios = /iPhone|iPad|iPod/i.test(ua);
+    var android = /Android/i.test(ua);
     var steps = ios
       ? ['点 Safari 底部中间的「分享」按钮（方框带向上箭头）',
          '在弹出菜单里向下找，选「添加到主屏幕」',
          '名称保持「玥辰汽修」，点右上角「添加」',
          '回桌面就有图标了，点开全屏运行，和 App 一样']
-      : ['点浏览器右上角「⋮」或「⋯」菜单',
-         '选择「安装应用」/「添加到主屏幕」/「创建快捷方式」',
-         '名称填「玥辰汽修」，确认即可',
-         '桌面图标点开即为全屏 App 界面'];
+      : android
+        ? ['先在页面上随便点两下（比如点「随机出一题」）——浏览器要看到你在用，才会放出安装入口',
+           '再点底部提示条上的「安装」，或右上角「⋮」菜单 →「安装应用」',
+           '名称保持「玥辰汽修」，点「安装」确认',
+           '桌面图标点开即全屏，无地址栏']
+        : ['看地址栏最右边有没有「安装」小图标（方框/屏幕带箭头）——有就直接点它',
+           '没有的话：点右上角「⋯」菜单 → 应用 →「将此站点安装为应用」',
+           '弹窗里名称保持「玥辰汽修」，点「安装」',
+           '之后从开始菜单或桌面打开，是独立窗口，没有地址栏'];
+    var title = isFile
+      ? '先通过网址打开，才能安装'
+      : (ios ? 'iPhone：添加到主屏幕' : (android ? '安卓：安装到桌面' : '电脑 Edge / Chrome：安装为应用'));
     var mask = document.createElement('div');
     mask.style.cssText = 'position:fixed;inset:0;background:rgba(8,20,32,.62);backdrop-filter:blur(3px);z-index:9999;display:flex;align-items:center;justify-content:center;padding:18px';
     var box = document.createElement('div');
     box.style.cssText = 'box-sizing:border-box;background:#fff;border-radius:16px;max-width:420px;width:100%;padding:20px 20px 14px;box-shadow:0 18px 50px rgba(0,0,0,.35);font-size:14px;color:#1f2937';
-    var title = isFile
-      ? '先通过网址打开，才能安装'
-      : (ios ? 'iPhone：添加到主屏幕' : '安装「玥辰汽修」');
     var tip = isFile
       ? '<div style="background:#fff5f5;border-left:3px solid #e01f38;padding:9px 11px;border-radius:6px;margin:10px 0 12px;font-size:13px;line-height:1.6">当前是本地文件（file://）打开，浏览器不允许安装。请双击同目录的 <b>手机打开.bat</b>，用手机上显示的那个网址打开本页，再点此按钮。</div>'
-      : '<div style="color:#6b7280;font-size:12.5px;margin:6px 0 10px">装好后从桌面图标进入，全屏无地址栏，断网也能用。</div>';
+      : '<div style="background:#f0f7ff;border-left:3px solid #1d64b8;padding:9px 11px;border-radius:6px;margin:8px 0 12px;font-size:13px;line-height:1.65">没弹窗是正常的：浏览器对<b>第一次打开</b>的站点不会自动弹安装框，先按下面步骤走一遍，下次就顺畅了。</div>'
+        + '<div style="color:#6b7280;font-size:12.5px;margin:0 0 10px">装好后从桌面图标进入，全屏无地址栏，断网也能用。</div>';
     box.innerHTML = '<div style="font-size:17px;font-weight:800;margin-bottom:4px">'+title+'</div>' + tip +
       '<ol style="margin:0 0 14px;padding-left:20px;line-height:1.95">' +
       steps.map(function(s){ return '<li>'+s+'</li>'; }).join('') + '</ol>' +
@@ -3551,15 +3706,6 @@ $('btnScorePrint').onclick = function(){
     mask.addEventListener('click', function(ev){ if(ev.target === mask) mask.remove(); });
     box.querySelector('button').addEventListener('click', function(){ mask.remove(); });
     document.body.appendChild(mask);
-  }
-
-  if(btn){
-    btn.addEventListener('click', function(){
-      if(deferred){ deferred.prompt(); deferred = null; btn.hidden = true; return; }
-      showGuide();
-    });
-    /* 已安装（独立窗口运行）就不再显示按钮；其余情况先显示，点了给引导 */
-    if(!standalone) showBtn();
   }
 })();
 
@@ -3631,7 +3777,9 @@ $('btnScorePrint').onclick = function(){
   }
 
   function download(obj, name){
-    var blob = new Blob([JSON.stringify(obj, null, 2)], { type: 'application/json' });
+    var json = JSON.stringify(obj, null, 2);
+    if(saveText(name, json)) return;
+    var blob = new Blob([json], { type: 'application/json' });
     var a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
     a.download = name;
