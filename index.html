@@ -1379,6 +1379,134 @@ table.cmp td .dn{color:#b0241a;font-weight:700}
 .rank .sc small{font-weight:600;color:#93a6b8;font-size:9.5px}
 
 </style>
+<style id="pro3-style">
+/* ==========================================================
+   玥辰汽修 · 增强层 v3.5
+   ④ 测量台：虚拟万用表（选档位 / 点针脚 / 读数判读）
+   ⑤ 六段判分：按赛项口径 2+2+1+3+1+1 自评得分结构
+   ⑥ 题库质量：按作答记录算每题区分度
+   ========================================================== */
+
+/* ---------- 4th hub card ---------- */
+.meHub .hb.k4{border-color:#e3ddf0;background:linear-gradient(160deg,#fdfcff,#f1ecfb)}
+.meHub .hb.k4 b{color:#4b2f86}
+.meHub .hb.k4::after{background:radial-gradient(circle,rgba(88,52,158,.16),rgba(88,52,158,0) 70%)}
+@media (min-width:521px){
+  .meHub{grid-template-columns:repeat(2,1fr)}
+}
+
+/* ---------- tabs ---------- */
+.pbTabs{display:flex;gap:6px;margin:0 0 12px;background:#eaf1f8;border-radius:12px;padding:4px}
+.pbTabs button{
+  flex:1;border:0;border-radius:9px;background:transparent;padding:8px 4px;cursor:pointer;
+  font-family:inherit;font-size:11.5px;letter-spacing:.6px;color:#5d7891;transition:.18s;
+}
+.pbTabs button.on{background:#fff;color:#0f3352;font-weight:700;box-shadow:0 3px 10px rgba(15,51,82,.12)}
+
+/* ---------- common ---------- */
+.pbBlk{background:#fff;border:1px solid #e3ecf4;border-radius:14px;padding:12px 13px;margin-bottom:10px;box-shadow:0 4px 14px rgba(17,48,77,.05)}
+.pbBlk h4{margin:0 0 9px;font-size:12px;color:#12354f;letter-spacing:.8px;display:flex;align-items:center;gap:7px}
+.pbBlk h4::before{content:'';width:3px;height:12px;border-radius:2px;background:linear-gradient(180deg,#6d4bb5,#2a76ad)}
+.pbBlk h4 em{margin-left:auto;font-style:normal;font-size:9.5px;color:#9aabbd;letter-spacing:0}
+.pbHint{font-size:10.5px;line-height:1.6;color:#8b9cae;margin:8px 0 0}
+.pbTag{display:inline-block;font-size:9px;letter-spacing:.5px;padding:2px 6px;border-radius:20px;background:#eef5fb;color:#3d6c93}
+
+/* ---------- 万用表 ---------- */
+.pbMeter{
+  position:relative;border-radius:16px;padding:14px 14px 12px;margin-bottom:11px;
+  background:linear-gradient(160deg,#0d2438,#123a58 58%,#0a1e30);color:#e9f5ff;
+  box-shadow:0 10px 26px rgba(6,24,40,.32),inset 0 1px 0 rgba(255,255,255,.08);overflow:hidden;
+}
+.pbMeter::after{
+  content:'';position:absolute;inset:-40% -20% auto auto;width:180px;height:180px;border-radius:50%;
+  background:radial-gradient(circle,rgba(96,190,255,.18),rgba(96,190,255,0) 68%);pointer-events:none;
+}
+.pbMeter .lcd{
+  background:#0a1b0f;border:1px solid #14361f;border-radius:10px;padding:10px 12px;
+  font-variant-numeric:tabular-nums;display:flex;align-items:baseline;gap:8px;
+}
+.pbMeter .lcd b{font-size:30px;line-height:1;letter-spacing:1px;color:#7dffa8;text-shadow:0 0 12px rgba(80,255,150,.45);font-weight:700}
+.pbMeter .lcd u{text-decoration:none;font-size:13px;color:#59d187;letter-spacing:1px}
+.pbMeter .lcd i{font-style:normal;margin-left:auto;font-size:10px;color:#4e8f66;letter-spacing:.6px}
+.pbMeter .sub{margin-top:8px;font-size:10px;color:#8fb6d2;display:flex;gap:10px;flex-wrap:wrap}
+.pbMeter .sub b{color:#cbe6fa;font-weight:600}
+
+.pbModes{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:10px 0 0}
+.pbModes button{
+  border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:#cfe4f6;
+  border-radius:10px;padding:9px 4px;font-family:inherit;cursor:pointer;transition:.16s;
+}
+.pbModes button b{display:block;font-size:14px;letter-spacing:.5px}
+.pbModes button span{display:block;font-size:9px;color:#8fb6d2;margin-top:2px;letter-spacing:.4px}
+.pbModes button.on{background:linear-gradient(160deg,#2a76ad,#15476e);border-color:#4f9ed0;color:#fff;box-shadow:0 4px 14px rgba(42,118,173,.4)}
+.pbModes button.on span{color:#bfe0f6}
+
+.pbGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+@media (min-width:620px){.pbGrid{grid-template-columns:repeat(4,1fr)}}
+.pbPin{
+  position:relative;text-align:left;border:1px solid #dbe7f2;background:linear-gradient(165deg,#fff,#f4f9fd);
+  border-radius:11px;padding:8px 8px 7px;cursor:pointer;font-family:inherit;transition:.15s;overflow:hidden;
+}
+.pbPin b{display:block;font-size:12.5px;color:#12354f;letter-spacing:.4px}
+.pbPin span{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;font-size:8.8px;line-height:1.28;color:#8ba0b3;margin-top:2px;min-height:22px;max-height:34px;overflow:hidden}
+.pbPin.dot::after{content:'';position:absolute;right:7px;top:7px;width:6px;height:6px;border-radius:50%;background:#2a76ad;box-shadow:0 0 0 3px rgba(42,118,173,.14)}
+.pbPin.on{border-color:#3f88c0;background:linear-gradient(165deg,#f2f9ff,#e3f1fc);box-shadow:0 4px 14px rgba(42,118,173,.18)}
+.pbPin.on b{color:#0d4f7d}
+
+.pbLog{margin-top:2px}
+.pbLog .l{display:flex;gap:8px;align-items:center;font-size:10.5px;color:#3d5266;padding:6px 0;border-bottom:1px dashed #e8eff6}
+.pbLog .l:last-child{border-bottom:0}
+.pbLog .l b{font-size:10px;color:#0f3352;background:#eef5fb;border-radius:6px;padding:2px 6px;flex:0 0 auto}
+.pbLog .l u{text-decoration:none;color:#5d7891;flex:1}
+.pbLog .l i{font-style:normal;font-variant-numeric:tabular-nums;color:#0d5f3f;font-weight:700}
+
+.pbBtn{
+  width:100%;border:0;border-radius:12px;padding:12px;cursor:pointer;font-family:inherit;
+  background:linear-gradient(135deg,#123a58,#2a76ad);color:#fff;font-size:13px;letter-spacing:1px;
+  box-shadow:0 8px 20px rgba(18,58,88,.28);transition:.16s;
+}
+.pbBtn:active{transform:scale(.99)}
+.pbBtn[disabled]{background:#c9d7e3;box-shadow:none;color:#f4f8fb}
+.pbBtn.ghost{background:#fff;color:#12354f;border:1px solid #d6e4f0;box-shadow:none;margin-top:8px}
+
+.pbRes{border-radius:13px;padding:12px 13px;margin-top:10px;font-size:11.5px;line-height:1.7}
+.pbRes.ok{background:linear-gradient(160deg,#f0fbf5,#e4f6ed);border:1px solid #bfe3d2;color:#0b6a4c}
+.pbRes.bad{background:linear-gradient(160deg,#fff5f6,#fdecee);border:1px solid #f0ccd2;color:#9c1830}
+.pbRes b{display:block;font-size:12.5px;margin-bottom:5px;letter-spacing:.5px}
+.pbRes .kv{color:#3d5266;margin-top:6px}
+.pbRes .kv em{font-style:normal;color:#8b9cae}
+
+/* ---------- 六段判分 ---------- */
+.segTotal{display:flex;align-items:flex-end;gap:8px;margin:2px 0 10px}
+.segTotal b{font-size:34px;line-height:1;color:#0f3352;font-variant-numeric:tabular-nums}
+.segTotal span{font-size:11px;color:#8b9cae;padding-bottom:3px}
+.segTotal em{margin-left:auto;font-style:normal;font-size:11px;color:#5d7891}
+.segRow{display:flex;align-items:center;gap:9px;padding:9px 0;border-bottom:1px dashed #e8eff6}
+.segRow:last-child{border-bottom:0}
+.segRow .nm{flex:1;font-size:11.5px;color:#3d5266}
+.segRow .nm small{display:block;font-size:9px;color:#9aabbd;margin-top:2px;line-height:1.35}
+.segRow .pt{font-size:10px;color:#8b9cae;flex:0 0 auto}
+.segRow .tg{display:flex;gap:4px;flex:0 0 auto}
+.segRow .tg button{
+  width:34px;height:26px;border-radius:8px;border:1px solid #dbe7f2;background:#fff;cursor:pointer;
+  font-family:inherit;font-size:11px;color:#8ba0b3;transition:.15s;
+}
+.segRow .tg button.on{background:#0f3352;border-color:#0f3352;color:#fff}
+.segRow.get .nm{color:#0f3352}
+.segBar{height:9px;border-radius:5px;background:#eaf1f7;overflow:hidden;margin:10px 0 4px}
+.segBar i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,#c8102e,#e0603f 45%,#f0a03c);transition:width .35s ease}
+
+/* ---------- 题库质量 ---------- */
+.qRow{display:flex;gap:8px;align-items:center;padding:7px 0;border-bottom:1px dashed #e8eff6;font-size:10.5px;color:#3d5266}
+.qRow:last-child{border-bottom:0}
+.qRow span{flex:1;line-height:1.45;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.qRow b{flex:0 0 auto;font-size:10px;color:#0f3352;font-variant-numeric:tabular-nums}
+.qRow i{flex:0 0 auto;font-style:normal;font-size:9px;padding:2px 5px;border-radius:20px;background:#eef5fb;color:#3d6c93}
+.qRow.hot i{background:#fdecee;color:#a4142c}
+.qRow.cold i{background:#eef7f2;color:#0d6b4f}
+@media (prefers-reduced-motion: reduce){.segBar i{transition:none}}
+
+</style>
 </head>
 <body>
 <header>
@@ -4558,7 +4686,9 @@ $('btnScorePrint').onclick = function(){
       sheet: parse(lsGet(K_SHEET), {}),
       scores: parse(lsGet(K_SCORE), {}),
       recent: (typeof state !== 'undefined' && state.history) ? state.history.slice(0, 20) : [],
-      me: parse(lsGet('b8_me_v1'), {})
+      me: parse(lsGet('b8_me_v1'), {}),
+      probe: parse(lsGet('b8_probe_v1'), []),
+      seg: parse(lsGet('b8_seg_v1'), [])
     };
   }
   function sigOf(d){ return JSON.stringify([d.custom || [], d.sheet || {}, d.scores || {}]); }
@@ -4631,6 +4761,8 @@ $('btnScorePrint').onclick = function(){
     if(d.sheet) lsSet(K_SHEET, JSON.stringify(d.sheet));
     if(d.scores) lsSet(K_SCORE, JSON.stringify(d.scores));
     if(d.me) lsSet('b8_me_v1', JSON.stringify(d.me));
+    if(d.probe) lsSet('b8_probe_v1', JSON.stringify(d.probe));
+    if(d.seg) lsSet('b8_seg_v1', JSON.stringify(d.seg));
   }
 
   function confirmApply(d, title){
@@ -5753,6 +5885,470 @@ renderTimer(); renderErrors(); renderStats(); renderHistory(); renderBank();
     open: viewMe, review: viewAI, comp: viewComp,
     data: function () { return D; }, reload: function () { load(); hubSync(); }
   };
+})();
+
+</script>
+<script id="pro3-script">
+/* ==========================================================
+   玥辰汽修 · 增强层 v3.5（pro3）
+   ④ 测量台：虚拟万用表 —— 选档位 / 点针脚 / 读判据，练“3 分”的测量数据
+   ⑤ 六段判分：按赛项口径 2+2+1+3+1+1 自评，出得分结构
+   ⑥ 题库质量：按本机作答记录算每题区分度，挑出“人人都会”和“过难”的题
+   依赖：全局 state / BANK / PIN_NAMES / pinsOf() / refSheet() / toast / YCMe.data()
+   ========================================================== */
+(function () {
+  'use strict';
+
+  var KP = 'b8_probe_v1';   // 测量台记录
+  var KS = 'b8_seg_v1';     // 六段判分记录
+  var LIMIT = 600;
+
+  /* ---------------- 小工具 ---------------- */
+  function e2(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function ls(k, d) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }
+  function ss(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }
+  function T(msg) { try { if (typeof toast === 'function') toast(msg); } catch (e) { } }
+  function hash(s) {
+    var h = 2166136261, i;
+    s = String(s || '');
+    for (i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
+    return h >>> 0;
+  }
+  function seedRand(seedStr) { return (hash(String(seedStr)) % 9973) / 9973; }
+  function pad(n) { return n < 10 ? '0' + n : '' + n; }
+  function dts(t) { var d = new Date(t); return (d.getMonth() + 1) + '/' + d.getDate() + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes()); }
+  function pct(a, b) { return b ? Math.round(a / b * 100) : 0; }
+
+  function pinNames() { try { return (typeof PIN_NAMES !== 'undefined' && PIN_NAMES) ? PIN_NAMES : {}; } catch (e) { return {}; } }
+  function pinsOfQ(f) {
+    try { if (typeof pinsOf === 'function') return pinsOf(f); } catch (e) { }
+    var m = String((f && f.title) || '').match(/T\d+[a-zA-Z]*\/\d+/g) || [];
+    return { a: m[0] || '', b: m[1] || null };
+  }
+  function refOfQ(f) {
+    try { if (typeof refSheet === 'function') return refSheet(f); } catch (e) { }
+    return { sym: (f.symptoms || []).join('；'), cause: '', chart: f.ref || '', data: '', point: f.title || '', mech: f.answer || '' };
+  }
+  function curQ() { try { if (typeof state !== 'undefined' && state && state.current) return state.current; } catch (e) { } return null; }
+  function meData() { try { if (window.YCMe && typeof YCMe.data === 'function') return YCMe.data(); } catch (e) { } return null; }
+
+  /* ---------------- 读数模型（教具：按题型 + 端子语义推演） ---------------- */
+  function faultRead(type) {
+    var t = String(type || '');
+    if (/断路/.test(t)) return { V: '0.0', O: '∞', B: '不响', note: '断路：该段失电、不导通' };
+    if (/虚接/.test(t)) return { V: '9.4', O: '1.8', B: '间歇', note: '虚接：带载跌落、接触电阻偏大' };
+    if (/对地/.test(t)) return { V: '0.0', O: '0.4', B: '响', note: '对地：该点直接搭铁' };
+    if (/短路/.test(t)) return { V: '0.0', O: '0.1', B: '响', note: '互短：两端子之间近 0Ω' };
+    if (/对源|电源/.test(t)) return { V: '12.4', O: '1.2', B: '响', note: '对正极：该点常带电' };
+    if (/保险/.test(t)) return { V: '0.0', O: '∞', B: '不响', note: '保险熔断：下游侧失电' };
+    if (/器件/.test(t)) return { V: '0.0', O: '1.1', B: '响', note: '器件内部故障：阻值异常' };
+    return { V: '0.0', O: '∞', B: '不响', note: '' };
+  }
+  function normRead(name) {
+    var n = String(name || '');
+    if (/搭铁|接地|地线|车身地|地$/.test(n)) return { V: '0.0', O: '0.4', B: '响' };
+    if (/CAN|总线/.test(n)) return { V: '2.5', O: '60', B: '不响' };
+    if (/LIN/.test(n)) return { V: '7.6', O: '∞', B: '不响' };
+    if (/信号|传感|开关|霍尔|脉冲|电位/.test(n)) return { V: '5.0', O: '5.6k', B: '不响' };
+    if (/30|正电|供电|电源|常电/.test(n)) return { V: '12.4', O: '1.2k', B: '不响' };
+    return { V: '12.4', O: '1.8k', B: '不响' };
+  }
+  function readOf(pin, faults, type, name) {
+    return (faults.indexOf(pin) >= 0) ? faultRead(type) : normRead(name);
+  }
+  function vText(r, mode) {
+    if (mode === 'V') return { num: r.V, unit: 'V', lbl: '直流电压 20V' };
+    if (mode === 'O') return { num: r.O, unit: 'Ω', lbl: '电阻 20kΩ' };
+    return { num: (r.B === '响' ? '•••' : (r.B === '间歇' ? '· · ·' : '—')), unit: '', lbl: '通断 ' + r.B };
+  }
+
+  /* ---------------- 针脚集合 ---------------- */
+  function buildPins(f) {
+    var p = pinsOfQ(f), conn = String(p.a || '').split('/')[0] || '', fault = p.a || '';
+    if (!conn && fault) conn = fault.split('/')[0];
+    var names = pinNames(), pool = [], k, nm, q;
+    for (k in names) {
+      if (!Object.prototype.hasOwnProperty.call(names, k)) continue;
+      if (conn && k.indexOf(conn + '/') === 0) {
+        nm = String(names[k] || '');
+        if (nm && nm.indexOf('未占用') < 0) pool.push(k);
+      }
+    }
+    var others = pool.filter(function (x) { return x !== fault; });
+    // 针脚表没收录（如 T73a/T73c）或同排太少：按故障针脚取邻近针脚兜底，保证一排能横着比
+    if (others.length < 6) {
+      var n = parseInt((String(fault).match(/\/(\d+)/) || [])[1] || '1', 10);
+      var start = Math.max(1, n - 4), extra = [];
+      for (q = 0; q < 10; q++) extra.push(conn + '/' + (start + q));
+      others = extra.filter(function (x) { return x !== fault; });
+    }
+    var s = f.id || f.title || '';
+    others.sort(function (a, b) { return seedRand(s + a) - seedRand(s + b); });
+    var list = [fault].concat(others.slice(0, 11));
+    list = list.filter(function (x, idx) { return x && list.indexOf(x) === idx; });
+    list.sort(function (a, b) {
+      return (parseInt(String(a).split('/')[1], 10) || 0) - (parseInt(String(b).split('/')[1], 10) || 0);
+    });
+    return { conn: conn, fault: fault, list: list, names: names };
+  }
+
+  /* ---------------- 会话状态 ---------------- */
+  var PS = { qid: '', fault: '', faults: [], conn: '', list: [], names: {}, type: '', mode: 'V', pick: '', reads: [], done: false, ok: false, picks: {} };
+  function byNum(a, b) {
+    return (parseInt(String(a).split('/')[1], 10) || 0) - (parseInt(String(b).split('/')[1], 10) || 0);
+  }
+  function resetProbe(f) {
+    var b = buildPins(f), pair = pinsOfQ(f).b;
+    if (pair && b.list.indexOf(pair) < 0) { b.list.push(pair); b.list.sort(byNum); }
+    PS = {
+      qid: f.id, fault: b.fault, faults: [b.fault, pair].filter(Boolean), conn: b.conn, list: b.list,
+      names: b.names, type: f.type || '断路', mode: 'V', pick: '', reads: [], done: false, ok: false, picks: {}
+    };
+  }
+
+  /* ---------------- 抽屉 ---------------- */
+  var ovl = null, bodyEl = null, tab = 'probe';
+  function ensureOvl() {
+    if (ovl) return;
+    ovl = document.createElement('div');
+    ovl.className = 'ovl';
+    ovl.id = 'pbOvl';
+    ovl.innerHTML =
+      '<div class="sh" role="dialog" aria-modal="true">' +
+      '<div class="shHead"><div><div class="stt">测量台</div><div class="ssub">MEASURE · SCORE · QUALITY</div></div>' +
+      '<button class="sx" id="pbX" aria-label="关闭">×</button></div>' +
+      '<div class="shBody" id="pbBody"></div>' +
+      '</div>';
+    document.body.appendChild(ovl);
+    bodyEl = ovl.querySelector('#pbBody');
+    ovl.querySelector('#pbX').addEventListener('click', closeOvl);
+    ovl.addEventListener('click', function (ev) { if (ev.target === ovl) closeOvl(); });
+    document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && ovl.classList.contains('on')) closeOvl(); });
+  }
+  function openOvl(t) {
+    ensureOvl();
+    tab = t || 'probe';
+    draw();
+    ovl.classList.add('on');
+  }
+  function closeOvl() { if (ovl) ovl.classList.remove('on'); }
+
+  function tabsHtml() {
+    return '<div class="pbTabs">' +
+      '<button data-t="probe" class="' + (tab === 'probe' ? 'on' : '') + '">测量台</button>' +
+      '<button data-t="score" class="' + (tab === 'score' ? 'on' : '') + '">六段判分</button>' +
+      '<button data-t="quality" class="' + (tab === 'quality' ? 'on' : '') + '">题库质量</button>' +
+      '</div>';
+  }
+
+  function draw() {
+    if (!bodyEl) return;
+    var html = tabsHtml();
+    if (tab === 'probe') html += viewProbe();
+    else if (tab === 'score') html += viewScore();
+    else html += viewQuality();
+    bodyEl.innerHTML = html;
+    bodyEl.scrollTop = 0;
+    bind();
+  }
+
+  /* ---------------- ④ 测量台 ---------------- */
+  function viewProbe() {
+    var f = curQ();
+    if (!f) {
+      return '<div class="pbBlk"><h4>还没出题</h4><p class="pbHint">先回首页点「出题」，拿到一道故障题，再回来用万用表找异常针脚。</p></div>' +
+        '<button class="pbBtn" id="pbGo">去出题</button>';
+    }
+    if (PS.qid !== f.id) resetProbe(f);
+    var conn = PS.conn || '端子';
+    var syms = (f.symptoms || []).slice(0, 3).map(function (s) {
+      return '<div class="qRow"><span>' + e2(s) + '</span></div>';
+    }).join('');
+    var grid = PS.list.map(function (p) {
+      var nm = PS.names[p] || '未收录定义';
+      var num = String(p).split('/')[1];
+      return '<button class="pbPin' + (PS.pick === p ? ' on' : '') + (PS.picks[p] ? ' dot' : '') + '" data-pin="' + e2(p) + '">' +
+        '<b>' + e2(num) + '</b><span>' + e2(nm) + '</span></button>';
+    }).join('');
+
+    var cur = null;
+    if (PS.pick) {
+      var nm2 = PS.names[PS.pick] || '';
+      cur = readOf(PS.pick, PS.faults, PS.type, nm2);
+    }
+    var shown = cur ? vText(cur, PS.mode) : { num: '— —', unit: '', lbl: PS.mode === 'V' ? '直流电压 20V' : (PS.mode === 'O' ? '电阻 20kΩ' : '通断') };
+    var pinLbl = PS.pick ? ('表笔：' + PS.pick + (PS.names[PS.pick] ? ' · ' + String(PS.names[PS.pick]).slice(0, 16) : '')) : '表笔：未接';
+    var note = '';
+    var pickBad = PS.pick && PS.faults.indexOf(PS.pick) >= 0;
+    if (PS.pick && cur) {
+      note = pickBad ? '读数与同排其它针脚差别很大 —— 先别急着下结论，比一比再判' : '读数在同排里属于正常范围';
+      if (PS.done) note = pickBad ? (cur.note || '故障点就在这一根') : ('这根读数正常，故障在 ' + PS.faults.join(' / '));
+    }
+    var modes = [
+      { m: 'V', b: 'V', s: '直流电压' },
+      { m: 'O', b: 'Ω', s: '电阻' },
+      { m: 'B', b: '♪', s: '通断' }
+    ].map(function (x) {
+      return '<button data-m="' + x.m + '" class="' + (PS.mode === x.m ? 'on' : '') + '"><b>' + x.b + '</b><span>' + x.s + '</span></button>';
+    }).join('');
+
+    var log = PS.reads.length ? PS.reads.slice().reverse().map(function (r) {
+      var t = vText(readOf(r.pin, PS.faults, PS.type, PS.names[r.pin] || ''), r.mode);
+      return '<div class="l"><b>' + e2(String(r.pin).split('/')[1]) + '</b><u>' + e2(String(PS.names[r.pin] || '').slice(0, 18)) + '</u><i>' + e2(t.num + ' ' + t.unit) + '</i></div>';
+    }).join('') : '<div class="pbHint">还没有读数：选档位 → 点针脚。</div>';
+
+    var res = '';
+    if (PS.done) {
+      res = '<div class="pbRes ' + (PS.ok ? 'ok' : 'bad') + '">' +
+        '<b>' + (PS.ok ? '判对了：' + PS.pick + ' 就是故障针脚' : '判错了：故障针脚是 ' + PS.faults.join(' / ') + '，你选的是 ' + (PS.pick || '—')) + '</b>' +
+        '故障点：' + e2(f.answer || '') +
+        (f.tip ? '<div class="kv"><em>判据提示：</em>' + e2(f.tip) + '</div>' : '') +
+        '<div class="kv"><em>本题记录已保存：</em>测 ' + PS.reads.length + ' 次 · ' + (PS.ok ? '判对' : '判错') + '</div>' +
+        '</div>';
+    }
+
+    return '<div class="pbBlk"><h4>当前题 <em>' + e2(f.module || '') + ' · ' + e2(PS.type) + '</em></h4>' +
+      '<div style="font-size:12px;color:#12354f;font-weight:700;letter-spacing:.3px;margin-bottom:8px">' + e2(f.title || '') + '</div>' +
+      syms +
+      '<p class="pbHint">只给你现象。用下面的万用表把异常的那一根针脚找出来——先选档位，再点针脚。</p></div>' +
+
+      '<div class="pbMeter">' +
+      '<div class="lcd"><b>' + e2(shown.num) + '</b><u>' + e2(shown.unit) + '</u><i>' + e2(shown.lbl) + '</i></div>' +
+      '<div class="sub"><b>' + e2(pinLbl) + '</b><span>' + e2(note) + '</span></div>' +
+      '<div class="pbModes">' + modes + '</div>' +
+      '</div>' +
+
+      '<div class="pbBlk"><h4>端子排 <em>' + e2(conn) + ' · ' + PS.list.length + ' 针</em></h4>' +
+      '<div class="pbGrid">' + grid + '</div>' +
+      '<p class="pbHint">同排针脚要横着比：电压、电阻、通断，三项里哪一项和同排明显不一样。</p></div>' +
+
+      '<div class="pbBlk"><h4>测量记录 <em>' + PS.reads.length + ' 次</em></h4><div class="pbLog">' + log + '</div></div>' +
+
+      '<button class="pbBtn" id="pbSubmit"' + (PS.pick ? '' : ' disabled') + '>' +
+      (PS.done ? '已判定 · 重新测一遍' : (PS.pick ? '提交判定：' + PS.pick + ' 异常' : '先点一个针脚')) + '</button>' +
+      '<button class="pbBtn ghost" id="pbNextQ">换一道题</button>' +
+      res;
+  }
+
+  /* ---------------- ⑤ 六段判分 ---------------- */
+  var SEG = [
+    { k: 'sym', n: '故障现象', p: 2, d: '现象描述准不准、有没有漏项' },
+    { k: 'cause', n: '可能原因', p: 2, d: '原因分层：电源 / 接地 / 信号 / 执行器' },
+    { k: 'chart', n: '需查阅资料', p: 1, d: '电路图页码、针脚表来源' },
+    { k: 'data', n: '测量数据', p: 3, d: '端子号 + 实测值 + 标准值 三件套' },
+    { k: 'point', n: '故障点', p: 1, d: '精确到针脚与器件' },
+    { k: 'mech', n: '机理分析', p: 1, d: '为什么这根针脚坏了会出现这个现象' }
+  ];
+  var SG = null;
+
+  function viewScore() {
+    var f = curQ();
+    if (!f) return '<div class="pbBlk"><h4>还没出题</h4><p class="pbHint">先出题，再按六段给自己打分。</p></div><button class="pbBtn" id="pbGo">去出题</button>';
+    if (SG === null || SG.qid !== f.id) {
+      SG = { qid: f.id, got: {}, ref: refOfQ(f) };
+    }
+    var ref = SG.ref, total = 0, rows = '';
+    SEG.forEach(function (s) {
+      var got = !!SG.got[s.k];
+      if (got) total += s.p;
+      rows += '<div class="segRow' + (got ? ' get' : '') + '">' +
+        '<div class="nm">' + s.n + '<small>' + e2(String(ref[s.k] || '').slice(0, 90)) + '</small></div>' +
+        '<div class="pt">' + s.p + ' 分</div>' +
+        '<div class="tg"><button data-seg="' + s.k + '" data-v="0" class="' + (got ? '' : 'on') + '">没</button>' +
+        '<button data-seg="' + s.k + '" data-v="1" class="' + (got ? 'on' : '') + '">拿</button></div>' +
+        '</div>';
+    });
+    var hist = ls(KS, []);
+    var hHtml = hist.length ? hist.slice(0, 5).map(function (r) {
+      return '<div class="qRow"><span>' + e2(String(r.ti || '').slice(0, 26)) + '</span><b>' + r.score + '/10</b><i>' + dts(r.t) + '</i></div>';
+    }).join('') : '<div class="pbHint">还没有六段记录。</div>';
+
+    return '<div class="pbBlk"><h4>本题 <em>' + e2(f.module || '') + '</em></h4>' +
+      '<div style="font-size:12px;color:#12354f;font-weight:700;margin-bottom:4px">' + e2(f.title || '') + '</div>' +
+      '<p class="pbHint">对着自己的工单逐项看：这一项你写到了没有。裁判就是这么给分的。</p></div>' +
+      '<div class="pbBlk"><h4>得分结构 <em>2+2+1+3+1+1</em></h4>' +
+      '<div class="segTotal"><b>' + total + '</b><span>/ 10 分</span><em>折合 ' + (total * 10) + ' 分（百分制）</em></div>' +
+      '<div class="segBar"><i style="width:' + (total * 10) + '%"></i></div>' +
+      rows +
+      '<button class="pbBtn" id="pbSaveSeg" style="margin-top:12px">保存这次判分</button>' +
+      '</div>' +
+      '<div class="pbBlk"><h4>最近判分 <em>本机</em></h4>' + hHtml + '</div>';
+  }
+
+  /* ---------------- ⑥ 题库质量 ---------------- */
+  function viewQuality() {
+    var D = meData();
+    var at = (D && D.attempts) ? D.attempts : [];
+    var map = {}, i, a, key;
+    for (i = 0; i < at.length; i++) {
+      a = at[i];
+      key = String(a.i || a.ti || '?');
+      if (!map[key]) map[key] = { ti: a.ti || key, m: a.m || '', n: 0, ok: 0 };
+      map[key].n++;
+      if (a.ok) map[key].ok++;
+    }
+    var rows = Object.keys(map).map(function (k) { var r = map[k]; r.acc = pct(r.ok, r.n); r.key = k; return r; });
+    var tot = rows.reduce(function (s, r) { return s + r.n; }, 0);
+    var okAll = rows.reduce(function (s, r) { return s + r.ok; }, 0);
+    var hot = rows.filter(function (r) { return r.n >= 2 && r.acc >= 85; }).sort(function (x, y) { return y.acc - x.acc || y.n - x.n; }).slice(0, 8);
+    var cold = rows.filter(function (r) { return r.n >= 2 && r.acc <= 40; }).sort(function (x, y) { return x.acc - y.acc || y.n - x.n; }).slice(0, 8);
+    var probe = ls(KP, []), seg = ls(KS, []);
+
+    function list(arr, cls, empty) {
+      if (!arr.length) return '<div class="pbHint">' + empty + '</div>';
+      return arr.map(function (r) {
+        return '<div class="qRow ' + cls + '"><span>' + e2(String(r.ti).slice(0, 40)) + '</span>' +
+          '<b>' + r.acc + '%</b><i>' + r.n + ' 次</i></div>';
+      }).join('');
+    }
+
+    return '<div class="pbBlk"><h4>作答概况 <em>本机</em></h4>' +
+      '<div class="kpi" style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px">' +
+      '<div style="text-align:center"><span style="font-size:9px;color:#7d90a4">作答</span><b style="display:block;font-size:16px;color:#0f3352">' + tot + '</b></div>' +
+      '<div style="text-align:center"><span style="font-size:9px;color:#7d90a4">覆盖题</span><b style="display:block;font-size:16px;color:#0f3352">' + rows.length + '</b></div>' +
+      '<div style="text-align:center"><span style="font-size:9px;color:#7d90a4">总正确率</span><b style="display:block;font-size:16px;color:#0f3352">' + pct(okAll, tot) + '%</b></div>' +
+      '<div style="text-align:center"><span style="font-size:9px;color:#7d90a4">测量台</span><b style="display:block;font-size:16px;color:#0f3352">' + probe.length + '</b></div>' +
+      '</div>' +
+      '<p class="pbHint">区分度 = 1 − 正确率。0.2–0.7 最好；≥0.85 说明这题人人都会（对比赛没有区分作用），≤0.4 要回头查题面或答案有没有歧义。</p></div>' +
+
+      '<div class="pbBlk"><h4>区分度低（人人都会）<em>建议加干扰或降权</em></h4>' + list(hot, 'cold', '还没有 ≥2 次作答的题。') + '</div>' +
+      '<div class="pbBlk"><h4>偏难 / 可能有问题<em>先查题面与判据</em></h4>' + list(cold, 'hot', '暂无明显偏难题。') + '</div>' +
+      '<div class="pbBlk"><h4>最近测量台记录 <em>' + probe.length + ' 条</em></h4>' +
+      (probe.length ? probe.slice(0, 6).map(function (r) {
+        return '<div class="qRow"><span>' + e2(String(r.ti || '').slice(0, 34)) + '</span><b>' + (r.ok ? '判对' : '判错') + '</b><i>' + dts(r.t) + '</i></div>';
+      }).join('') : '<div class="pbHint">还没有测量记录。</div>') +
+      '</div>';
+  }
+
+  /* ---------------- 事件 ---------------- */
+  function saveProbe(ok, f, reads) {
+    var arr = ls(KP, []);
+    arr.unshift({ t: Date.now(), id: f.id, ti: f.title || '', m: f.module || '', conn: PS.conn, n: reads, ok: !!ok });
+    if (arr.length > LIMIT) arr = arr.slice(0, LIMIT);
+    ss(KP, arr);
+    hubSync();
+  }
+  function saveSeg(score, f) {
+    var arr = ls(KS, []);
+    var seg = SEG.map(function (s) { return SG.got[s.k] ? 1 : 0; });
+    arr.unshift({ t: Date.now(), id: f.id, ti: f.title || '', m: f.module || '', score: score, seg: seg });
+    if (arr.length > LIMIT) arr = arr.slice(0, LIMIT);
+    ss(KS, arr);
+    hubSync();
+  }
+
+  function bind() {
+    // 关闭 / 切页 / 去出题
+    var go = bodyEl.querySelector('#pbGo');
+    if (go) go.addEventListener('click', function () {
+      closeOvl();
+      try { var b = document.getElementById('qsGen'); if (b) b.click(); } catch (e) { }
+    });
+
+    Array.prototype.forEach.call(bodyEl.querySelectorAll('.pbTabs button'), function (b) {
+      b.addEventListener('click', function () { tab = b.getAttribute('data-t'); draw(); });
+    });
+
+    // 测量台
+    Array.prototype.forEach.call(bodyEl.querySelectorAll('.pbPin'), function (b) {
+      b.addEventListener('click', function () {
+        if (PS.done) return;
+        PS.pick = b.getAttribute('data-pin');
+        var exists = PS.reads.some(function (r) { return r.pin === PS.pick && r.mode === PS.mode; });
+        if (!exists) PS.reads.push({ pin: PS.pick, mode: PS.mode, t: Date.now() });
+        PS.picks[PS.pick] = 1;
+        draw();
+      });
+    });
+    Array.prototype.forEach.call(bodyEl.querySelectorAll('.pbModes button'), function (b) {
+      b.addEventListener('click', function () {
+        PS.mode = b.getAttribute('data-m');
+        if (PS.pick) {
+          var exists = PS.reads.some(function (r) { return r.pin === PS.pick && r.mode === PS.mode; });
+          if (!exists) PS.reads.push({ pin: PS.pick, mode: PS.mode, t: Date.now() });
+        }
+        draw();
+      });
+    });
+    var sub = bodyEl.querySelector('#pbSubmit');
+    if (sub) sub.addEventListener('click', function () {
+      var f = curQ();
+      if (!f) return;
+      if (PS.done) { resetProbe(f); draw(); return; }
+      if (!PS.pick) { T('先点一个针脚'); return; }
+      PS.ok = (PS.faults.indexOf(PS.pick) >= 0);
+      PS.done = true;
+      saveProbe(PS.ok, f, PS.reads.length);
+      T(PS.ok ? '判对了，已记录' : '判错了，看看正确答案');
+      draw();
+    });
+    var nq = bodyEl.querySelector('#pbNextQ');
+    if (nq) nq.addEventListener('click', function () {
+      closeOvl();
+      try { var b = document.getElementById('qsGen'); if (b) b.click(); } catch (e) { }
+      setTimeout(function () { openOvl('probe'); }, 500);
+    });
+
+    // 六段
+    Array.prototype.forEach.call(bodyEl.querySelectorAll('.segRow .tg button'), function (b) {
+      b.addEventListener('click', function () {
+        if (!SG) return;
+        SG.got[b.getAttribute('data-seg')] = (b.getAttribute('data-v') === '1');
+        draw();
+      });
+    });
+    var sv = bodyEl.querySelector('#pbSaveSeg');
+    if (sv) sv.addEventListener('click', function () {
+      var f = curQ(); if (!f || !SG) return;
+      var total = SEG.reduce(function (s, x) { return s + (SG.got[x.k] ? x.p : 0); }, 0);
+      saveSeg(total, f);
+      T('已保存：' + total + ' / 10');
+      draw();
+    });
+  }
+
+  /* ---------------- 首页入口卡 ---------------- */
+  var hubTries = 0;
+  function mountHub() {
+    var hub = document.getElementById('meHub');
+    if (!hub) {
+      if (hubTries++ < 40) setTimeout(mountHub, 250);
+      return;
+    }
+    if (document.getElementById('pbCard')) return;
+    var b = document.createElement('button');
+    b.className = 'hb k4';
+    b.id = 'pbCard';
+    b.type = 'button';
+    b.innerHTML = '<b>测量台 · 万用表</b><span>选档位点针脚取读数，练“测量数据”那 3 分</span><i id="pbStat">— —</i>';
+    hub.appendChild(b);
+    b.addEventListener('click', function () { openOvl('probe'); });
+    hubSync();
+  }
+  function hubSync() {
+    var el = document.getElementById('pbStat');
+    if (!el) return;
+    var p = ls(KP, []), s = ls(KS, []);
+    el.textContent = '测 ' + p.length + ' · 判分 ' + s.length;
+  }
+
+  function boot() {
+    mountHub();
+    window.YCProbe = {
+      open: openOvl,
+      probe: function () { openOvl('probe'); },
+      score: function () { openOvl('score'); },
+      quality: function () { openOvl('quality'); },
+      data: function () { return { probe: ls(KP, []), seg: ls(KS, []) }; },
+      reset: function () { ss(KP, []); ss(KS, []); hubSync(); }
+    };
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
 })();
 
 </script>
