@@ -1106,6 +1106,68 @@ header .hdart .hdCar{
 @keyframes hdIn{ 0%{ opacity:0; transform:translateX(52px); } 100%{ opacity:.92; transform:none; } }
 
 @media (max-width:900px){ header .hdart{ display:none !important; } }
+/* ---------- 15. 行驶中的迈腾：路面流动 + 速度光带 + 题眼 ---------- */
+.proCarStage{ height:158px; }
+.proCarStage .csLane,
+.proCarStage .csLane2{
+  position:absolute; left:-12%; right:-12%; bottom:10px; height:3px; border-radius:3px;
+  background:repeating-linear-gradient(90deg, rgba(214,238,255,.62) 0 22px, rgba(214,238,255,0) 22px 58px);
+  animation:laneRun 1.15s linear infinite;
+  -webkit-mask-image:linear-gradient(90deg, rgba(0,0,0,0), #000 16%, #000 84%, rgba(0,0,0,0));
+  mask-image:linear-gradient(90deg, rgba(0,0,0,0), #000 16%, #000 84%, rgba(0,0,0,0));
+}
+.proCarStage .csLane2{
+  bottom:17px; height:2px; opacity:.45; filter:blur(.5px);
+  animation-duration:.78s; animation-delay:-.28s;
+  background:repeating-linear-gradient(90deg, rgba(214,238,255,.55) 0 16px, rgba(214,238,255,0) 16px 44px);
+  background-size:44px 2px;
+}
+@keyframes laneRun{ from{ transform:translateX(0); } to{ transform:translateX(58px); } }
+
+.proCarStage .csStreak{
+  position:absolute; height:1.5px; width:38%; border-radius:2px; opacity:0; pointer-events:none;
+  background:linear-gradient(90deg, rgba(255,255,255,0), rgba(190,228,255,.6), rgba(255,255,255,0));
+  animation:csStreak 2.6s linear infinite;
+}
+.proCarStage .csStreak-a{ top:34%; left:-42%; }
+.proCarStage .csStreak-b{ top:52%; left:-42%; width:28%; animation-delay:.85s; }
+.proCarStage .csStreak-c{ top:71%; left:-42%; width:48%; animation-delay:1.6s; }
+@keyframes csStreak{
+  0%{ transform:translateX(0); opacity:0; }
+  14%{ opacity:.95; }
+  68%{ opacity:.5; }
+  100%{ transform:translateX(330%); opacity:0; }
+}
+
+.proCarStage .csMark{ display:none; }
+
+/* 行驶构图：整车入画，速度线在路面，铭牌条独立于展台 */
+.proCarStage{ height:150px; }
+.proCarStage .proCarImg{ width:94%; left:49%; bottom:11px; filter:brightness(1.16) contrast(1.08) saturate(1.04); }
+.proCarStage.run .proCarImg{ animation:carIn 1.5s cubic-bezier(.16,.84,.24,1); }
+.proCarStage.parked .proCarImg{ animation:carIdle 4.8s ease-in-out infinite; }
+
+.csSlogan{
+  display:flex; align-items:center; gap:9px; margin:-8px 0 14px;
+  padding:8px 12px; border-radius:10px;
+  background:linear-gradient(90deg, rgba(9,25,38,.96), rgba(16,45,68,.9));
+  box-shadow:0 6px 18px rgba(10,32,52,.18), inset 0 0 0 1px rgba(255,255,255,.06);
+}
+.csSlogan i{
+  width:3px; height:15px; border-radius:2px; flex:0 0 auto;
+  background:linear-gradient(180deg,#ee3450,#8d1526);
+  animation:slPulse 2.4s ease-in-out infinite;
+}
+.csSlogan b{ font-size:11.5px; font-weight:700; letter-spacing:.12em; color:#e6f3ff; }
+.csSlogan span{ margin-left:auto; font-size:7.5px; letter-spacing:.26em; color:#7ea6c5; white-space:nowrap; }
+@keyframes slPulse{ 0%,100%{ opacity:.75; } 50%{ opacity:1; } }
+@media (prefers-reduced-motion: reduce){
+  .proCarStage .csLane, .proCarStage .csLane2, .proCarStage .csStreak, .proCarStage .csBeam{ animation:none !important; }
+}
+
+@media (prefers-reduced-motion: reduce){
+  .proCarStage.run .proCarImg{ animation:none !important; transform:translate(-50%,0) !important; filter:brightness(1.2) contrast(1.1) !important; }
+}
 
 </style>
 </head>
@@ -4705,16 +4767,38 @@ renderTimer(); renderErrors(); renderStats(); renderHistory(); renderBank();
       var sky = document.createElement('i'); sky.className = 'csSky';
       var road = document.createElement('i'); road.className = 'csRoad';
       var beam = document.createElement('i'); beam.className = 'csBeam';
+      var lane = document.createElement('i'); lane.className = 'csLane';
+      var lane2 = document.createElement('i'); lane2.className = 'csLane2';
       var img = document.createElement('img');
       img.className = 'proCarImg'; img.alt = '迈腾B8L'; img.src = COVER;
 
-      stage.appendChild(sky); stage.appendChild(img); stage.appendChild(beam); stage.appendChild(road);
+      stage.appendChild(sky); stage.appendChild(img); stage.appendChild(beam);
+      stage.appendChild(lane); stage.appendChild(lane2); stage.appendChild(road);
+
+      /* 速度光带：三束，错开节奏往右掠过（车头朝左，路面与光带向右流动 = 车在前进） */
+      ['a','b','c'].forEach(function(k, i){
+        var s = document.createElement('i');
+        s.className = 'csStreak csStreak-' + k;
+        stage.appendChild(s);
+      });
+
       line.parentNode.replaceChild(stage, line);
+
+      /* 题眼：不断进步 · 勇往直前（做成车展台下的铭牌条，不压车身） */
+      var slogan = document.createElement('div');
+      slogan.className = 'csSlogan';
+      slogan.innerHTML = '<i></i><b>不断进步 · 勇往直前</b><span>ALWAYS MOVING FORWARD</span>';
+      stage.parentNode.insertBefore(slogan, stage.nextSibling);
 
       /* 卡在视口内才播入场，避免藏在下面白跑一次 */
       function play(){
-        if(stage.classList.contains('run')) return;
+        if(stage.classList.contains('run') || stage.classList.contains('parked')) return;
         stage.classList.add('run');
+        /* 入场 1.5s 后转「驻车呼吸」，避免动效卡在起手帧导致车停在画外 */
+        setTimeout(function(){
+          stage.classList.remove('run');
+          stage.classList.add('parked');
+        }, 1650);
       }
       if('IntersectionObserver' in window){
         var io = new IntersectionObserver(function(es){
