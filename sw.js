@@ -1,7 +1,7 @@
 /* 玥辰汽修 · 离线缓存（发布版：站点根目录 index.html）
    首次打开后把页面与图标存进手机缓存，之后断网也能用。
    只在 https 或 localhost 下生效；用 file:// 打开时页面会自动跳过注册。 */
-const CACHE = 'yuechen-qixiu-v2';
+const CACHE = 'yuechen-qixiu-v3';
 const BASE = new URL('./', self.location.href).href;
 const HOME = BASE + 'index.html';
 const SHELL = [
