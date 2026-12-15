@@ -3903,9 +3903,10 @@ function togglePaperTimer(){
   $('btnPaperStart').textContent = '暂停';
   $('paperStat').textContent = '考试中 · 计时正在走，60:00 到点自动停止';
   $('paperStat').classList.add('on');
+  window.__ycPDL = Date.now() + paperTimer.left * 1000;
   paperTimer.id = setInterval(function(){
     if(paperTimer.left > 0){
-      paperTimer.left--; renderPaperTimer();
+      paperTimer.left = Math.max(0, Math.round((window.__ycPDL - Date.now()) / 1000)); renderPaperTimer();
       if(paperTimer.left === 0){
         clearInterval(paperTimer.id); paperTimer.id = null; paperTimer.running = false;
         $('btnPaperStart').textContent = '重新计时';
