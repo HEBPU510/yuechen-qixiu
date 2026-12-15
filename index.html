@@ -5366,7 +5366,7 @@ renderTimer(); renderErrors(); renderStats(); renderHistory(); renderBank();
   }
   function closeSh() {
     if (C && C.tick) { clearInterval(C.tick); C.tick = null; }
-    if (C && C.on) C.on = false;
+    if (C && C.on) { C.on = false; guard(false); }
     if (ovl) ovl.classList.remove('on');
   }
 
@@ -5658,6 +5658,7 @@ renderTimer(); renderErrors(); renderStats(); renderHistory(); renderBank();
   }
 
   function startComp(nameA, nameB, qn, tlMin, mod, fixedPaper) {
+    if (C && C.tick) { clearInterval(C.tick); C.tick = null; }   // 连打两位：先停上一盘的钟，避免重复计时
     var paper = (fixedPaper && fixedPaper.length) ? fixedPaper.slice() : drawPaper(qn, mod);
     if (!paper.length) { try { window.toast && toast('该范围题库为空'); } catch (e) { } return; }
     C = {
@@ -5666,8 +5667,10 @@ renderTimer(); renderErrors(); renderStats(); renderHistory(); renderBank();
       left: tlMin * 60000, t0: Date.now(), tick: null, looked: false
     };
     renderRun();
+    guard(true);
     C.tick = setInterval(function () {
-      C.left -= 500;
+      // 按截止时间算：切后台被掐定时器，回来也不会慢／跳
+      C.left = Math.max(0, C.limit - (Date.now() - C.t0));
       var cl = document.getElementById('cClock');
       if (cl) {
         cl.textContent = hhmm(Math.max(0, C.left / 1000));
@@ -5675,6 +5678,13 @@ renderTimer(); renderErrors(); renderStats(); renderHistory(); renderBank();
       }
       if (C.left <= 0) finishComp('time');
     }, 500);
+  }
+
+  /* 作答期间：禁截屏 + 屏幕常亮（原生壳才生效，网页版自动跳过） */
+  function guard(on) {
+    try {
+      if (window.YCGuard) { YCGuard.secure(on); YCGuard.awake(on); }
+    } catch (e) { }
   }
 
   function renderRun() {
@@ -5733,6 +5743,7 @@ renderTimer(); renderErrors(); renderStats(); renderHistory(); renderBank();
     if (!C || !C.on) return;
     C.on = false;
     if (C.tick) { clearInterval(C.tick); C.tick = null; }
+    guard(false);
     var secs = Math.round((Date.now() - C.t0) / 1000);
     if (secs > C.limit / 1000) secs = C.limit / 1000;
     var score = 0, right = 0, byMod = {};
@@ -5790,7 +5801,7 @@ renderTimer(); renderErrors(); renderStats(); renderHistory(); renderBank();
     });
     bodyEl.querySelector('#cRank2').addEventListener('click', showRank);
     bodyEl.querySelector('#cCmp').addEventListener('click', showCompare);
-    bodyEl.querySelector('#cBack').addEventListener('click', function () { C = null; viewComp(); });
+    bodyEl.querySelector('#cBack').addEventListener('click', function () { guard(false); C = null; viewComp(); });
   }
 
   function showRank() {
@@ -6349,6 +6360,116 @@ renderTimer(); renderErrors(); renderStats(); renderHistory(); renderBank();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
+})();
+
+</script>
+<script id="pro4-script">
+/* ==========================================================
+   玥辰汽修 · 计时守护 v3.6（pro4）
+   ① 练习计时改成「按截止时间算」，切后台/息屏回来不丢秒、不跳秒
+   ② 竞赛作答期间：禁截屏（FLAG_SECURE）+ 屏幕常亮（原生能力，无权限）
+   ③ 网页版不调用原生接口，功能照跑（仅少禁截屏）
+   ========================================================== */
+(function () {
+  'use strict';
+
+  function nat(fn, arg) {
+    try {
+      if (window.YueChenApp && typeof YueChenApp[fn] === 'function') { YueChenApp[fn](arg); return true; }
+    } catch (e) { }
+    return false;
+  }
+  function isApp() {
+    try { return !!(window.YueChenApp && YueChenApp.isApp && YueChenApp.isApp()); } catch (e) { return false; }
+  }
+
+  /* ---------------- ① 练习计时：截止时间制 ---------------- */
+  var DL = { p: 0 };
+  function patchPractice() {
+    if (typeof window.startTimer !== 'function' || window.startTimer.__yc4) return;
+    var next = function () {
+      try {
+        if (typeof timer === 'undefined') return;
+        if (timer.running) return;
+        if (timer.left <= 0) timer.left = 900;
+        timer.running = true;
+        clearInterval(timer.id);
+        DL.p = Date.now() + timer.left * 1000;
+        timer.id = setInterval(function () {
+          var l = Math.max(0, Math.round((DL.p - Date.now()) / 1000));
+          if (l !== timer.left) timer.left = l;
+          try { renderTimer(); } catch (e) { }
+          if (timer.left <= 0) {
+            timer.running = false;
+            clearInterval(timer.id);
+            timer.id = null;
+            try { toast('时间到'); } catch (e) { }
+          }
+        }, 500);
+      } catch (e) { }
+    };
+    next.__yc4 = 1;
+    window.startTimer = next;
+  }
+
+  /* ---------------- ② 竞赛作答：禁截屏 + 常亮 ---------------- */
+  var secured = false;
+  function setSecure(on) {
+    on = !!on;
+    if (on === secured) return;
+    secured = on;
+    if (nat('secure', on)) return;
+    // 网页版：至少提示一下当前状态栏
+    try {
+      if (!on) document.body.classList.remove('ycSecure');
+      else document.body.classList.add('ycSecure');
+    } catch (e) { }
+  }
+  function setAwake(on) { nat('keepAwake', !!on); }
+
+  /* 页面可见性变化：立即校正一次（浏览器后台会掐定时器） */
+  function resync() {
+    try {
+      if (typeof timer !== 'undefined' && timer.running && DL.p) {
+        timer.left = Math.max(0, Math.round((DL.p - Date.now()) / 1000));
+        if (typeof renderTimer === 'function') renderTimer();
+      }
+    } catch (e) { }
+  }
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'visible') resync();
+  });
+  window.YCOnShow = resync;
+
+  /* 供外部（竞赛模式）调用 */
+  window.YCGuard = {
+    secure: setSecure,
+    awake: setAwake,
+    inApp: isApp,
+    resync: resync
+  };
+
+  window.addEventListener('pagehide', function () { setSecure(false); setAwake(false); });
+
+  function boot() {
+    patchPractice();
+    // 首屏可能晚于本脚本渲染出计时条：再补一次挂载
+    setTimeout(patchPractice, 800);
+    setTimeout(patchPractice, 2500);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+
+  /* 自检：地址栏带 #yc4diag 时把结论写进标题，方便离线核对 */
+  if (String(location.hash || '').indexOf('yc4diag') >= 0) {
+    setTimeout(function () {
+      var d = [];
+      try { d.push('timer=' + (typeof timer !== 'undefined' ? 'ok' : 'missing')); } catch (e) { d.push('timer=err'); }
+      try { d.push('wrapped=' + (window.startTimer && window.startTimer.__yc4 ? 'yes' : 'no')); } catch (e) { d.push('wrapped=err'); }
+      d.push('app=' + (isApp() ? 'yes' : 'no'));
+      document.title = 'YC4DIAG ' + d.join(' ');
+    }, 900);
+  }
 })();
 
 </script>
